@@ -478,6 +478,13 @@
       }
       .grid-note { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--accent); margin: 10px 0 0; }
       .grid-note[hidden] { display: none; }
+      .viewbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 2px; margin: 26px 0 18px; }
+      .vb-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .22em; color: var(--accent); }
+      .vb-switch { margin-top: 0; }
+      .tb-viewrow { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .tb-viewlabel { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .2em; color: var(--muted); }
+      .vb-btn { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; padding: 7px 14px; background: transparent; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); cursor: pointer; }
+      .vb-btn.active { background: var(--accent); border-color: var(--accent); color: #141414; font-weight: 700; }
     </style>
   </head>
   <body>
@@ -656,6 +663,7 @@
           <button class="tb-btn theme-toggle" id="themeToggle" aria-label="Switch between ivory and dark theme" aria-pressed="false">IVORY</button>
         </nav>
         <div class="tb-panel" id="stylesPanel" hidden>
+          <div class="tb-viewrow"><span class="tb-viewlabel">VIEW</span><button type="button" class="vb-btn active" id="viewCardsP">CARDS</button><button type="button" class="vb-btn" id="viewGridP">GRID</button></div>
           <div class="tb-search"><input id="styleSearch" type="search" placeholder="FILTER STYLES&hellip;" aria-label="Filter styles" autocomplete="off" /></div>
           <div class="tb-group"><h4>HOUSE STANDARDS</h4><a href="#ds-harlow">DS-HARLOW</a><a href="#ds-marmalade">DS-MARMALADE</a><a href="#longlook">LONGLOOK</a><a href="#cb-line">CB-LINE</a><a href="#cb-line-gpt">CB-LINE-GPT</a><a href="#video">DS-MOTION</a></div>
           <div class="tb-group"><h4>PAINT & INK</h4><a href="#eternia-oil">ETERNIA-OIL</a><a href="#gouache">GOUACHE</a><a href="#wash-ink">WASH-INK</a><a href="#splash">SPLASH</a><a href="#baroque-noir">BAROQUE-NOIR</a><a href="#glamour-ink">GLAMOUR-INK</a><a href="#ink-noir">INK-NOIR</a><a href="#vitrail">VITRAIL</a><a href="#papercut">PAPERCUT</a></div>
@@ -718,10 +726,6 @@
         <p class="eyebrow">Style Browser</p>
         <h2>Flip through the styles</h2>
         <p class="browser-note">The whole shelf on one deck &mdash; tap the arrows, swipe, or use your arrow keys to flip through every proven style. Tap a picture to see it big; tap a style&rsquo;s name to jump to its full card below. The full cards are all still underneath; this is just the fun way to browse them.</p>
-        <div class="browser-switch" role="group" aria-label="Browser view">
-          <button type="button" class="bs-btn active" id="viewDeck">DECK</button>
-          <button type="button" class="bs-btn" id="viewGrid">GRID</button>
-        </div>
         <div class="deck">
           <button class="deck-btn" id="deck-prev" aria-label="Previous style">&#8249;</button>
           <figure class="deck-card">
@@ -731,13 +735,21 @@
           <button class="deck-btn" id="deck-next" aria-label="Next style">&#8250;</button>
         </div>
         <p class="deck-count" id="deck-count"></p>
-        <p class="grid-note" id="gridNote" hidden>GRID VIEW &mdash; the whole shelf at a glance, full cards tucked away. Tap a style&rsquo;s name to open its card; tap a picture to see it big.</p>
-        <div class="style-grid" id="styleGrid" hidden></div>
       </section>
 
 
       
 
+
+      <div class="viewbar" id="viewBar">
+        <span class="vb-label">THE STYLES</span>
+        <div class="browser-switch vb-switch" role="group" aria-label="Styles view">
+          <button type="button" class="bs-btn active" id="viewCards">CARDS</button>
+          <button type="button" class="bs-btn" id="viewGrid">GRID</button>
+        </div>
+      </div>
+<p class="grid-note" id="gridNote" hidden>GRID VIEW &mdash; the whole shelf at a glance, full cards tucked away. Tap a style&rsquo;s name to open its card; tap a picture to see it big.</p>
+        <div class="style-grid" id="styleGrid" hidden></div>
 
       <!-- ============ 1 · DS-HARLOW ============ -->
       <article class="entry" id="ds-harlow">
@@ -3004,7 +3016,7 @@
 
       <footer class="colophon">
         <div class="rule-orn" aria-hidden="true"><span>❦</span></div>
-        <p>Art Style Library &middot; v1.32 &middot; Design pass 9 &mdash; second views, grid + lightbox, ivory/dark themes</p>
+        <p>Art Style Library &middot; v1.33 &middot; Design pass 13 &mdash; two-column desktop cards, page-level grid view, the swatch-fan mark</p>
         <p>Design work lives on the <code>design-tweaks-v1</code> branch &middot; main stays locked &middot; Steward: Trinity</p>
         <p>Full recipes live in <code>~/workspace/projects/style-library/</code> and the Book Project Kit.<br />
         Recipe copies refresh in the same pass whenever a governing original changes.</p>
@@ -3334,38 +3346,20 @@
           });
         }
         var gridNote = document.getElementById('gridNote');
+        var vBtns = { cards: [document.getElementById('viewCards'), document.getElementById('viewCardsP')],
+                      grid: [document.getElementById('viewGrid'), document.getElementById('viewGridP')] };
         function setView(gridOn) {
           if (!grid) return;
           grid.hidden = !gridOn;
           document.documentElement.classList.toggle('asl-gridmode', gridOn);
           if (gridNote) gridNote.hidden = !gridOn;
-          if (deckEl) deckEl.style.display = gridOn ? 'none' : '';
-          if (deckCount) deckCount.style.display = gridOn ? 'none' : '';
-          if (bDeck) bDeck.classList.toggle('active', !gridOn);
-          if (bGrid) bGrid.classList.toggle('active', gridOn);
+          vBtns.cards.forEach(function (b) { if (b) b.classList.toggle('active', !gridOn); });
+          vBtns.grid.forEach(function (b) { if (b) b.classList.toggle('active', gridOn); });
           try { localStorage.setItem('asl-view', gridOn ? 'grid' : 'deck'); } catch (e) {}
         }
-        if (bDeck) bDeck.addEventListener('click', function () { setView(false); });
-        if (bGrid) bGrid.addEventListener('click', function () { setView(true); });
-        /* pass 12: desktop two-column card grid (mirrors the Helping Paws page) */
-        (function () {
-          var arts = Array.prototype.slice.call(document.querySelectorAll('article.entry'));
-          var run = [];
-          function flush() {
-            if (run.length < 2) { run = []; return; }
-            var wrap = document.createElement('div');
-            wrap.className = 'entries-grid';
-            run[0].parentNode.insertBefore(wrap, run[0]);
-            run.forEach(function (a) { wrap.appendChild(a); });
-            run = [];
-          }
-          arts.forEach(function (a, i) {
-            if (i && a.previousElementSibling !== arts[i - 1] && run.length && a.parentNode !== run[0].parentNode) flush();
-            if (i && a.previousElementSibling !== arts[i - 1]) flush();
-            run.push(a);
-          });
-          flush();
-        })();
+        vBtns.cards.forEach(function (b) { if (b) b.addEventListener('click', function () { setView(false); closePanel(); }); });
+        vBtns.grid.forEach(function (b) { if (b) b.addEventListener('click', function () { setView(true); closePanel(); }); });
+        function closePanel() { var p = document.getElementById('stylesPanel'); if (p && !p.hidden) { p.hidden = true; var sb = document.getElementById('stylesBtn'); if (sb) sb.setAttribute('aria-expanded', 'false'); } }
         if (document.documentElement.classList.contains('asl-gridmode')) setView(true);
       })();
     </script>
