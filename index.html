@@ -530,6 +530,8 @@
         font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
         box-sizing: border-box; text-align: center; }
       article.entry .swap-btn { margin-top: 14px; }
+      #toTop { border-radius: 10px; }
+      body.lb-open #toTop { opacity: 0 !important; pointer-events: none !important; }
       #lb-img { transition: transform .17s ease; }
       #lb-img.flip-out { transform: rotateY(84deg); }
       .lb-flip { position: absolute; right: 18px; bottom: 86px; width: 48px; height: 48px; border-radius: 50%;
@@ -3345,7 +3347,7 @@
           if (!arr.length) return;
           li = ((n % arr.length) + arr.length) % arr.length;
           renderLb();
-          lb.hidden = false; document.body.style.overflow = 'hidden';
+          lb.hidden = false; document.body.style.overflow = 'hidden'; document.body.classList.add('lb-open');
         }
         function stepLb(d) {
           var arr = laneArr();
@@ -3364,7 +3366,7 @@
             lbImg.classList.remove('flip-out');
           }, 170);
         }
-        function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
+        function closeLb() { lb.hidden = true; document.body.style.overflow = ''; document.body.classList.remove('lb-open'); }
         document.getElementById('lb-close').addEventListener('click', closeLb);
         document.getElementById('lb-prev').addEventListener('click', function () { stepLb(-1); });
         document.getElementById('lb-next').addEventListener('click', function () { stepLb(1); });
