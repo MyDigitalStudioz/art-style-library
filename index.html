@@ -716,6 +716,12 @@
       .recipe-body .acc-head { cursor: pointer; }
       .recipe-body .acc-head:hover { color: #F3D194; }
       .recipe-body a:hover { color: #F3D194; }
+      /* pass 25 — recipe-record rows stack when the CARD is narrow, not just the viewport */
+      .entries-grid > article.entry { container-type: inline-size; }
+      @container (max-width: 400px) {
+        .meta-row { flex-direction: column; gap: 2px; }
+        .meta-row .m-key { flex: none; }
+      }
     </style>
   </head>
   <body>
