@@ -682,7 +682,7 @@
       }
       /* pass 20 — finish line: quieter and complete (no 2-line clamp); style cards only */
       .entries-grid > article.entry:has(> figure.stage) > .finish-line { font-size: 1.06rem; line-height: 1.4;
-        display: block; -webkit-line-clamp: 99; overflow: visible; min-height: 95px; }
+        display: block; -webkit-line-clamp: 99; overflow: visible; min-height: 72px; }
       /* pass 20 — codename in the gold serif voice (Cormorant), not mono */
       .entries-grid > article.entry .codename { font-family: "Cormorant Garamond", Georgia, serif;
         font-size: 1.12rem; font-weight: 600; letter-spacing: .16em; }
@@ -701,6 +701,9 @@
         .entries-grid > article.entry .swap-btn { margin-top: 10px; }
         .entries-grid > article.entry > .swap-slot { margin-top: 10px; }
       }
+      /* pass 23 — nav buttons and panel take the house rounded-rectangle radius */
+      .tb-btn, .tb-link { border-radius: 10px; }
+      .tb-panel { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; overflow: hidden; }
       /* pass 21 — status line lives at the top of the Recipe, not on the face */
       .recipe-body .status { display: block; font-family: "IBM Plex Mono", monospace;
         font-size: 11px; letter-spacing: .1em; margin: 0 0 14px; opacity: .75; }
@@ -1221,7 +1224,7 @@
           <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait + full body, Jon&rsquo;s ask</span>
         </div>
         <h2>Eternia Oil &mdash; Painterly Fantasy Oil</h2>
-        <p class="finish-line">&ldquo;1970s pulp-fantasy oil painting &mdash; heavy impasto, sculpted brushwork and an epic, legendary vibe.&rdquo;</p>
+        <p class="finish-line">&ldquo;1970s pulp-fantasy oil &mdash; heavy impasto, sculpted brushwork, an epic legendary vibe.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -1303,7 +1306,7 @@
           <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait, Jon-approved</span>
         </div>
         <h2>Digital Toon &mdash; Gloss</h2>
-        <p class="finish-line">&ldquo;Born on a computer &mdash; smooth digital gradients, glossy luminous highlights and eyes like polished glass.&rdquo;</p>
+        <p class="finish-line">&ldquo;Born on a computer &mdash; smooth gradients, glossy highlights, eyes like polished glass.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -1385,7 +1388,7 @@
           <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait, Jon-approved alongside DIGITAL-TOON</span>
         </div>
         <h2>Digital Toon &mdash; Soft</h2>
-        <p class="finish-line">&ldquo;The same digital toon, dialed back a notch &mdash; gloss down, shapes cleaner, shading in soft simple steps.&rdquo;</p>
+        <p class="finish-line">&ldquo;The same digital toon, dialed back &mdash; gloss down, shapes cleaner, soft simple shading.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -1605,7 +1608,7 @@
           <span class="status">PROTOTYPE-PROVEN &middot; Watercolor &middot; Visible Ink &middot; Codex Lane</span>
         </div>
         <h2>WASH-INK &mdash; Loose Watercolor &amp; Ink</h2>
-        <p class="finish-line">&ldquo;Loose watercolor and ink on visible paper &mdash; the portrait dissolving unfinished into bare white.&rdquo;</p>
+        <p class="finish-line">&ldquo;Loose watercolor and ink on visible paper &mdash; the portrait dissolving into bare white.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -1649,7 +1652,7 @@
           <span class="status">PROTOTYPE-PROVEN &middot; Painterly Splash &middot; Poster Proportions &middot; Codex Lane</span>
         </div>
         <h2>SPLASH &mdash; Gritty Painterly Splash Art</h2>
-        <p class="finish-line">&ldquo;AAA game splash-art finish &mdash; bold brushstrokes, weathered paint, and one oversized element.&rdquo;</p>
+        <p class="finish-line">&ldquo;AAA game splash-art &mdash; bold brushstrokes, weathered paint, one oversized element.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -1827,7 +1830,7 @@
           <span class="status">PROTOTYPE-PROVEN &middot; Flat Vector &middot; Coloring/Activity Books &middot; Codex Lane</span>
         </div>
         <h2>FLATVEC &mdash; Flat Vector Coloring-Book (Ages 8&ndash;10)</h2>
-        <p class="finish-line">&ldquo;Coloring and activity book cover art calibrated for ages 8&ndash;10: flat and printable, but with real character.&rdquo;</p>
+        <p class="finish-line">&ldquo;Coloring-book cover art for ages 8&ndash;10: flat, printable, but with real character.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -2043,7 +2046,7 @@
           <span class="status">PROTOTYPE-PROVEN &middot; Gothic Stop-Motion Puppet &middot; Tactile Maquette &middot; Codex Lane</span>
         </div>
         <h2>GRIM-PUPPET &mdash; Gothic Stop-Motion Puppet</h2>
-        <p class="finish-line">&ldquo;A hand-made Harlow, photographed in the fog &mdash; felted fur, glass eyes, and a haunted miniature set.&rdquo;</p>
+        <p class="finish-line">&ldquo;A hand-made Harlow in the fog &mdash; felted fur, glass eyes, a haunted miniature set.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -2979,7 +2982,7 @@
           <span class="status">Coloring conversion &middot; Prototype-proven Dec 4, 2026 &mdash; <em>Harlow&rsquo;s Accidental Journey</em> cover v2 + S16 Edward spread, Jon-approved</span>
         </div>
         <h2>Coloring Book Line</h2>
-        <p class="finish-line">Pure black line on white &mdash; the finished illustration redrawn as a page you can sit down and color by hand.</p>
+        <p class="finish-line">Pure black line on white &mdash; a finished illustration redrawn as a page you can color.</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">COVER</button>
@@ -3052,7 +3055,7 @@
           <span class="status">Coloring conversion &middot; ChatGPT&rsquo;s own method, supplied by Jon &mdash; trial cover + S16 Edward spread, Dec 4, 2026</span>
         </div>
         <h2>Coloring Book Line &mdash; ChatGPT Method</h2>
-        <p class="finish-line">The detailed fine-line edition &mdash; crisp contours, tapered fur strokes, generous open white, used exactly as the generator returns it.</p>
+        <p class="finish-line">The fine-line edition &mdash; crisp contours, tapered strokes, open white, used as returned.</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">COVER</button>
