@@ -534,6 +534,15 @@
       body.lb-open #toTop { opacity: 0 !important; pointer-events: none !important; }
       .viewbar { flex-wrap: wrap; row-gap: 10px; column-gap: 18px; }
       .vb-group { display: flex; align-items: center; gap: 12px; }
+      .foot-mark { display: block; width: 54px; height: 54px; border-radius: 12px; margin: 6px auto 14px; }
+      .foot-name { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.1; margin: 0 0 10px;
+        background: linear-gradient(175deg, #f7e2a0 0%, #f3d194 34%, #dfae4e 58%, #a8741c 82%, #7b572e 100%);
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+      html[data-theme="light"] .foot-name { background: linear-gradient(175deg, #caa22f 0%, #a67c14 45%, #7c5a0c 100%); -webkit-background-clip: text; background-clip: text; }
+      .foot-line { max-width: 520px; margin: 0 auto 22px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.55; }
+      .foot-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 0 0 24px; }
+      .foot-links a { font-family: "Manrope", system-ui, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; color: var(--accent); text-decoration: none; }
+      .foot-quiet { color: var(--muted); font-size: 12px; margin: 0; padding-bottom: 10px; }
       #lb-cap { max-width: min(94vw, 660px); padding-right: 70px; box-sizing: border-box; }
       body #toTop { background: rgba(13,14,16,.52); backdrop-filter: blur(14px) saturate(1.5);
         -webkit-backdrop-filter: blur(14px) saturate(1.5); border-color: rgba(227,179,65,.5);
@@ -780,7 +789,7 @@
         </div>
       </div>
 
-      <header class="masthead">
+      <header class="masthead" id="top">
         <div class="crest-wrap"><img class="crest" src="assets/icon-512.png" alt="Art Style Library mark — a fan of gold swatches rising from an open book" width="84" height="84" /></div>
         <h1 class="mast-h1"><span class="mast-title">Art Style</span><span class="mast-lib"><span class="mast-rule"></span><span class="mast-dia"></span><span class="mast-libtext">Library</span><span class="mast-dia"></span><span class="mast-rule"></span></span></h1>
         <p class="lede">Our thirty-five defined styles, on deck &mdash; still and moving. Say a style&rsquo;s name in a brief and its recipe governs.</p>
@@ -3193,10 +3202,15 @@
 
       <footer class="colophon">
         <div class="rule-orn" aria-hidden="true"><span>❦</span></div>
-        <p>Art Style Library &middot; v1.34 &middot; Design pass 16 &mdash; compact cards, Helping Paws style (branch preview)</p>
-        <p>Design work lives on the <code>design-tweaks-v1</code> branch &middot; main stays locked &middot; Steward: Trinity</p>
-        <p>Full recipes live in <code>~/workspace/projects/style-library/</code> and the Book Project Kit.<br />
-        Recipe copies refresh in the same pass whenever a governing original changes.</p>
+        <img class="foot-mark" src="assets/icon-192.png" alt="" width="54" height="54" />
+        <p class="foot-name">Art Style Library</p>
+        <p class="foot-line">The DigitalStudioz workshop&rsquo;s working library of art finishes &mdash; every one proven on a single test subject, ready to carry any character.</p>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#viewBar">THE STYLES</a>
+          <a href="#fonts">THE FONTS</a>
+          <a href="#top">BACK TO TOP</a>
+        </nav>
+        <p class="foot-quiet">Art Style Library &middot; v1.35 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
