@@ -485,6 +485,27 @@
       .tb-viewlabel { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .2em; color: var(--muted); }
       .vb-btn { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; padding: 7px 14px; background: transparent; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); cursor: pointer; }
       .vb-btn.active { background: var(--accent); border-color: var(--accent); color: #141414; font-weight: 700; }
+      /* ===== Pass 16 (compact-cards-v1): Helping Paws-style compact cards ===== */
+      article.entry { --ep: clamp(22px, 4.5vw, 44px); display: flex; flex-direction: column; overflow: hidden; }
+      article.entry figure.stage { order: -2; margin: calc(var(--ep) * -1) calc(var(--ep) * -1) 14px; }
+      article.entry .stage-frame { border: none; border-radius: 0; background: transparent; box-shadow: none; }
+      article.entry .stage-frame img { object-fit: cover; object-position: center 30%; border-radius: 0; }
+      article.entry.keep-contain .stage-frame { background: var(--stage-bg); }
+      article.entry.keep-contain .stage-frame img { object-fit: contain; }
+      article.entry.keep-layout figure.stage { order: 0; margin: 0 0 12px; }
+      article.entry.keep-layout .stage-frame { border: 1px solid var(--line); border-radius: 10px; background: var(--stage-bg); }
+      article.entry .specimen { order: -2; margin: calc(var(--ep) * -1) calc(var(--ep) * -1) 16px; border-radius: 0; }
+      article.entry h2 { font-size: 21px; line-height: 1.18; }
+      article.entry .finish-line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .view-toggle { display: none; }
+      .swap-btn, .recipe-btn { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; padding: 10px 16px; min-height: 42px; background: transparent; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); cursor: pointer; align-self: flex-start; }
+      .swap-btn { margin-top: 12px; }
+      .recipe-btn { margin-top: 12px; border-color: var(--line); color: var(--ink); }
+      .recipe-body { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 4px; }
+      .recipe-body[hidden] { display: none; }
+      .recipe-body .finish-line { -webkit-line-clamp: 99; display: block; }
+      @media (min-width: 1200px) { .entries-grid { grid-template-columns: 1fr 1fr 1fr; } }
+      @media (min-width: 700px) and (max-width: 1199px) { .entries-grid { grid-template-columns: 1fr 1fr; } }
     </style>
   </head>
   <body>
@@ -3016,7 +3037,7 @@
 
       <footer class="colophon">
         <div class="rule-orn" aria-hidden="true"><span>❦</span></div>
-        <p>Art Style Library &middot; v1.33 &middot; Design pass 13 &mdash; two-column desktop cards, page-level grid view, the swatch-fan mark</p>
+        <p>Art Style Library &middot; v1.34 &middot; Design pass 16 &mdash; compact cards, Helping Paws style (branch preview)</p>
         <p>Design work lives on the <code>design-tweaks-v1</code> branch &middot; main stays locked &middot; Steward: Trinity</p>
         <p>Full recipes live in <code>~/workspace/projects/style-library/</code> and the Book Project Kit.<br />
         Recipe copies refresh in the same pass whenever a governing original changes.</p>
@@ -3379,6 +3400,54 @@
         vBtns.grid.forEach(function (b) { if (b) b.addEventListener('click', function () { setView(true); closePanel(); }); });
         function closePanel() { var p = document.getElementById('stylesPanel'); if (p && !p.hidden) { p.hidden = true; var sb = document.getElementById('stylesBtn'); if (sb) sb.setAttribute('aria-expanded', 'false'); } }
         if (document.documentElement.classList.contains('asl-gridmode')) setView(true);
+        /* pass 16: compact cards — recipe wrap, single swap button, layout exceptions */
+        (function () {
+          ['longlook', 'cb-line', 'cb-line-gpt', 'board-standard'].forEach(function (id) {
+            var el = document.getElementById(id); if (el) el.classList.add('keep-contain');
+          });
+          var ll = document.getElementById('longlook'); if (ll) ll.classList.add('keep-layout');
+          document.querySelectorAll('article.entry').forEach(function (card) {
+            /* recipe expander: wrap everything from the first h3 / meta-rows onward */
+            var kids = Array.prototype.slice.call(card.children);
+            var start = kids.find(function (k) { return k.tagName === 'H3' || k.classList.contains('meta-rows'); });
+            if (start) {
+              var body = document.createElement('div');
+              body.className = 'recipe-body'; body.hidden = true;
+              var idx = kids.indexOf(start);
+              kids.slice(idx).forEach(function (k) { body.appendChild(k); });
+              var fl = card.querySelector('.finish-line');
+              if (fl) { var clone = fl.cloneNode(true); body.insertBefore(clone, body.firstChild); }
+              var rb = document.createElement('button');
+              rb.type = 'button'; rb.className = 'recipe-btn'; rb.textContent = 'Recipe \u25BE';
+              rb.addEventListener('click', function () {
+                body.hidden = !body.hidden;
+                rb.textContent = body.hidden ? 'Recipe \u25BE' : 'Recipe \u25B4';
+              });
+              card.appendChild(rb); card.appendChild(body);
+            }
+            /* single swap button driving the hidden vt-btn pair */
+            var tog = card.querySelector('.view-toggle');
+            var stage = card.querySelector('.stage');
+            if (tog && stage && stage.getAttribute('data-view-b')) {
+              var btns = Array.prototype.slice.call(tog.querySelectorAll('.vt-btn'));
+              var sb = document.createElement('button');
+              sb.type = 'button'; sb.className = 'swap-btn';
+              function label() {
+                var act = btns.find(function (b) { return b.classList.contains('active'); });
+                var other = btns.find(function (b) { return b !== act; });
+                if (!other) return;
+                var t = other.textContent.trim().toLowerCase();
+                sb.textContent = 'Show ' + t.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+              }
+              sb.addEventListener('click', function () {
+                var other = btns.find(function (b) { return !b.classList.contains('active'); });
+                if (other) { other.click(); setTimeout(label, 30); }
+              });
+              label();
+              tog.parentNode.insertBefore(sb, tog);
+            }
+          });
+        })();
       })();
     </script>
 </body>
