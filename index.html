@@ -530,6 +530,15 @@
         font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
         box-sizing: border-box; text-align: center; }
       article.entry .swap-btn { margin-top: 14px; }
+      /* theme switch (Jon's reference): gold track, ivory knob, no text */
+      .topbar button.theme-toggle { border: none; background: none; padding: 4px 2px; height: auto; min-height: 0; letter-spacing: 0; }
+      .ts-track { display: block; width: 46px; height: 26px; border-radius: 999px; position: relative;
+        background: linear-gradient(160deg, #a8741c 0%, #7b572e 100%);
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.45), inset 0 -1px 1px rgba(255,235,180,.25); transition: background .25s ease; }
+      .ts-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+        background: #f8f2e2; box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: transform .25s ease; }
+      html[data-theme="light"] .ts-track { background: linear-gradient(160deg, #f3d194 0%, #dfae4e 55%, #c9962e 100%); }
+      html[data-theme="light"] .ts-knob { transform: translateX(20px); background: #ffffff; }
       .mast-libtext { background: linear-gradient(175deg, #f7e2a0 0%, #f3d194 30%, #dfae4e 58%, #a8741c 82%, #7b572e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
       html[data-theme="light"] .tb-word { background: linear-gradient(175deg, #caa22f 0%, #a67c14 55%, #7c5a0c 100%); -webkit-background-clip: text; background-clip: text; }
       html[data-theme="light"] .mast-libtext { background: linear-gradient(175deg, #caa22f 0%, #a67c14 55%, #7c5a0c 100%); -webkit-background-clip: text; background-clip: text; }
@@ -714,7 +723,7 @@
           <button class="tb-btn" id="stylesBtn" aria-expanded="false" aria-haspopup="true">STYLES <span class="tb-caret">&#9662;</span></button>
           <a class="tb-link" href="#fonts">FONTS</a>
           <a class="tb-link" href="#board-standard">BOARD STANDARD</a>
-          <button class="tb-btn theme-toggle" id="themeToggle" aria-label="Switch between ivory and dark theme" aria-pressed="false">IVORY</button>
+          <button class="tb-btn theme-toggle" id="themeToggle" aria-label="Switch between ivory and dark theme" aria-pressed="false"><span class="ts-track"><span class="ts-knob"></span></span></button>
         </nav>
         <div class="tb-panel" id="stylesPanel" hidden>
           <div class="tb-viewrow"><span class="tb-viewlabel">VIEW</span><button type="button" class="vb-btn active" id="viewCardsP">CARDS</button><button type="button" class="vb-btn" id="viewGridP">GRID</button></div>
@@ -3347,7 +3356,7 @@
         function syncThemeBtn() {
           if (!tBtn) return;
           var light = root.getAttribute('data-theme') === 'light';
-          tBtn.textContent = light ? 'DARK' : 'IVORY';
+          /* switch knob position is CSS-driven off data-theme */
           tBtn.setAttribute('aria-pressed', String(light));
         }
         if (tBtn) {
