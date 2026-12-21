@@ -655,6 +655,24 @@
       html[data-theme="light"] .mast-dia { background: #a67c14; }
       @media (min-width: 1200px) { .entries-grid { grid-template-columns: 1fr 1fr 1fr; } }
       @media (min-width: 700px) and (max-width: 1199px) { .entries-grid { grid-template-columns: 1fr 1fr; } }
+      /* pass 17 — card alignment: one skeleton for every card. Header zones are
+         reserved at the tallest measured line counts, every stage frame is the
+         same 4/5 box, and the download + recipe buttons pin to the card foot,
+         so rows line up at the swap button, the image, and the bottom buttons. */
+      @media (min-width: 700px) {
+        .entries-grid { align-items: stretch; }
+        .entries-grid > article.entry { height: 100%; }
+        .entries-grid > article.entry > .entry-top { min-height: 77px; }
+        .entries-grid > article.entry > h2 { min-height: 50px; }
+        .entries-grid > article.entry > .finish-line { min-height: 62px; }
+        .entries-grid > article.entry .stage-frame { aspect-ratio: 4 / 5; }
+        .entries-grid > article.entry > a.dl-link { margin-top: auto; }
+        .entries-grid > article.entry:not(:has(> a.dl-link)) > .recipe-btn { margin-top: auto; }
+      }
+      @media (min-width: 1200px) {
+        .entries-grid > article.entry > .entry-top { min-height: 113px; }
+        .entries-grid > article.entry > h2 { min-height: 74px; }
+      }
     </style>
   </head>
   <body>
@@ -1114,6 +1132,7 @@
             <div class="stage-frame"><img src="assets/longlook-harlow-ochre.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, painted in Long Look gouache against an ochre gold field with dry-brushed edges" width="887" height="1774" loading="lazy" /></div>
             <figcaption><span class="cap-a">Harlow on the ochre field &mdash; warmer, softer, more book plate.</span><span class="cap-b" hidden>The full body &mdash; the long angular proportions carried head to tail, all four paws planted, tail curled on the ochre field.</span></figcaption>
           </figure>
+        <a class="dl-link" href="assets/longlook-harlow-ochre.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Style DNA</h3>
         <ul>
