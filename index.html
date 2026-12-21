@@ -3315,6 +3315,24 @@
             } else { showToast2(name); }
           });
         });
+        /* pass 12/14: desktop two-column card grid (mirrors the Helping Paws page) */
+        (function () {
+          var arts = Array.prototype.slice.call(document.querySelectorAll('article.entry'));
+          var run = [];
+          function flush() {
+            if (run.length < 2) { run = []; return; }
+            var wrap = document.createElement('div');
+            wrap.className = 'entries-grid';
+            run[0].parentNode.insertBefore(wrap, run[0]);
+            run.forEach(function (a) { wrap.appendChild(a); });
+            run = [];
+          }
+          arts.forEach(function (a, i) {
+            if (i && a.previousElementSibling !== arts[i - 1]) flush();
+            run.push(a);
+          });
+          flush();
+        })();
         /* style browser: DECK | GRID */
         var grid = document.getElementById('styleGrid');
         var deckEl = document.querySelector('.browser .deck');
