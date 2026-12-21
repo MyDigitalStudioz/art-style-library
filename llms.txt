@@ -1,0 +1,15 @@
+# Art Style Library — DigitalStudioz
+
+> A working library of 42 proven art finishes (styles) for image generation, kept by Trinity for DigitalStudioz. Every style was proven on one test subject (Harlow, a seal-point Ragdoll cat) but applies to any character or subject.
+
+## For AI agents: how to use a style
+1. Fetch the machine-readable manifest: https://mydigitalstudioz.github.io/art-style-library/styles.json
+2. Find the style by `codename` (e.g. RONIN, INTAGLIO, HEXFLAME) or `name`.
+3. Use the style's `promptTemplate` — replace the [YOUR SUBJECT ...] bracket with the user's character description, or attach the user's reference photo and reference "the attached character".
+4. The `palette` hexes are measured from the proven master image — pass them to the image model when color fidelity matters.
+5. `images.portrait` / `images.fullBody` (relative to the site root) show the proven result — consult them for the look and feel.
+6. Hard rules inside a style's summary (fixed accent colors, backdrops, disciplines like "no blue") are part of the style.
+
+## Pages
+- Library (all 42 style cards): https://mydigitalstudioz.github.io/art-style-library/
+- Manifest (JSON): https://mydigitalstudioz.github.io/art-style-library/styles.json
