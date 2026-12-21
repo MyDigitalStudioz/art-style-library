@@ -1664,6 +1664,49 @@
         "fullBody": null
       },
       "promptTemplate": "Create a short cinematic video clip (16:9) of [YOUR SUBJECT — describe the character: species, colors, markings] in a warm storybook illustration style: [DESCRIBE THE ONE BEAT / ACTION, the setting, the light, and the camera move]. Keep the character's identity and markings consistent throughout. Sound: [describe the audio — ambience, weather, music]."
+    },
+    {
+      "codename": "RETRO-CEL",
+      "recipeCodename": "RETRO-CEL",
+      "name": "RETRO-CEL — Retro Cel",
+      "pageAnchor": "#retro-cel",
+      "finishLine": "“Gritty 1980s cel anime — heavy film grain, a rim-lit shadow cat, azure eyes glowing in the dark.”",
+      "summary": "Gritty 1980s hand-drawn CEL ANIME at night, like a frame of vintage anime film photographed off a screen — heavy film grain, slight analog softness, flat cel shapes with minimal interior detail. The subject renders largely as a DEEP SHADOW MASS lit by one hard warm RIM LIGHT that traces the outline in pale ivory, the eyes LUMINOUS in the dark, over a simple night backdrop: near-black ground, a faint rust-red glow low behind the subject, a hint of wet-pavement sheen. The discipline: the subject keeps its own natural colors and its own eye color in BOTH eyes — the glow is the finish, never a new trait — and its markings stay legible where the rim light catches them. The shelf's second anime finish, distinct from its sibling — ANIME is clean, bright classic anime; RETRO-CEL is the same era gone noir. Harvested style-only from frames of a ComfyUI Workflow post Jon found; the black cat, the snarl, the alley and the mismatched eyes stayed behind.",
+      "palette": [
+        {
+          "name": "Night Ground",
+          "hex": "#302C29"
+        },
+        {
+          "name": "Seal Shadow",
+          "hex": "#52372D"
+        },
+        {
+          "name": "Seal Brown",
+          "hex": "#684638"
+        },
+        {
+          "name": "Mid Umber",
+          "hex": "#9A7158"
+        },
+        {
+          "name": "Rust Glow",
+          "hex": "#8E4D38"
+        },
+        {
+          "name": "Rim Light",
+          "hex": "#E7B17B"
+        },
+        {
+          "name": "Azure Glow",
+          "hex": "#3A9DC5"
+        }
+      ],
+      "images": {
+        "portrait": "https://bookvizion.com/styles/assets/retrocel-bust.jpg",
+        "fullBody": "https://bookvizion.com/styles/assets/retrocel-full.jpg"
+      },
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the RETRO-CEL — Retro Cel style (codename RETRO-CEL) from the Art Style Library. Gritty 1980s hand-drawn CEL ANIME at night, like a frame of vintage anime film photographed off a screen: heavy film grain, slight analog softness, flat cel shapes with minimal interior detail. Render the subject largely as a DEEP SHADOW MASS lit by one hard warm RIM LIGHT tracing its outline in pale ivory; its eyes are LUMINOUS in the dark but keep the subject's own natural eye color in BOTH eyes. Night palette: near-black shadows, desaturated teal-gray and rusty red-orange tones, muted and smoky; a simple dark backdrop with a faint warm rust glow low behind the subject and a hint of wet-pavement sheen. The subject keeps its natural coat colors read through the shadow and rim light, its markings legible where the rim light catches them. No text, letters or watermarks."
     }
   ]
 }
