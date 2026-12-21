@@ -530,6 +530,13 @@
         font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
         box-sizing: border-box; text-align: center; }
       article.entry .swap-btn { margin-top: 14px; }
+      #lb-img { transition: transform .17s ease; }
+      #lb-img.flip-out { transform: rotateY(84deg); }
+      .lb-flip { position: absolute; right: 18px; bottom: 86px; width: 48px; height: 48px; border-radius: 50%;
+        border: 1px solid rgba(227,179,65,.65); background: rgba(16,17,19,.72); color: #e3b341; z-index: 5;
+        display: flex; align-items: center; justify-content: center; cursor: pointer;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      .lb-flip[hidden] { display: none; }
       .sp-label { font-family: "Manrope", system-ui, sans-serif; font-size: 11.5px; font-weight: 700;
         letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 18px 0 0; }
       /* deck flip (HHP-style): tap the picture or the gold button to see the other view */
@@ -3208,6 +3215,7 @@
       <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous picture">&#8249;</button>
       <img id="lb-img" src="" alt="" />
       <button class="lb-btn lb-next" id="lb-next" aria-label="Next picture">&#8250;</button>
+      <button class="lb-flip" id="lb-flip" aria-label="Flip between portrait and full body" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg></button>
       <p id="lb-cap"></p>
     </div>
 
@@ -3264,8 +3272,9 @@
           if (dFlip) dFlip.addEventListener('click', function (ev) { ev.stopPropagation(); flipDeck(); });
           dImg.addEventListener('click', function () {
             if (Date.now() - lastSwipe < 400) return;
-            var gi = gallery.findIndex(function (g) { return g.src === dImg.getAttribute('src'); });
-            if (gi >= 0) openLb(gi);
+            var e = entries[di]; var p = e && cardLane[e.id];
+            if (!p) return;
+            if (e.paired && dView === 'b' && p.b !== null) openLb('b', p.b); else openLb('a', p.a);
           });
           document.getElementById('deck-prev').addEventListener('click', function () { showDeck(di - 1); });
           document.getElementById('deck-next').addEventListener('click', function () { showDeck(di + 1); });
@@ -3280,43 +3289,97 @@
           }, { passive: true });
           showDeck(0);
         }
-        var gallery = [];
-        document.querySelectorAll('article.entry figure').forEach(function (f) {
-          var img = f.querySelector('img');
-          if (!img) return;
-          if (f.getAttribute('data-view-b')) {
-            var capA = f.querySelector('.cap-a'), capB = f.querySelector('.cap-b');
-            gallery.push({ src: f.getAttribute('data-view-a'), alt: f.getAttribute('data-alt-a') || '', cap: capA ? capA.textContent.trim() : '' });
-            gallery.push({ src: f.getAttribute('data-view-b'), alt: f.getAttribute('data-alt-b') || '', cap: capB ? capB.textContent.trim() : '' });
-          } else {
-            var cap = f.querySelector('figcaption');
-            gallery.push({ src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', cap: cap ? cap.textContent.trim() : '' });
+        /* Lightbox lanes (Jon, Dec 21): the lightbox scrolls within the view you opened
+           it from — portraits with portraits, full bodies with full bodies — and its
+           own flip button crosses to the same card's other view. Recipe-only figures
+           (scene tests, standing studies) are not lightbox stops. */
+        var laneA = [], laneB = [], cardLane = {};
+        document.querySelectorAll('article.entry').forEach(function (a) {
+          /* Card-face figures only: stop at the first section head / meta rows (the
+             recipe transform claims everything from there on), and mirror its
+             longlook rule — that card's second figure is a recipe figure. */
+          var figs = [];
+          var kids = Array.prototype.slice.call(a.children);
+          for (var k = 0; k < kids.length; k++) {
+            var el = kids[k];
+            if (el.tagName === 'H3' || el.classList.contains('meta-rows')) break;
+            if (el.tagName === 'FIGURE') figs.push(el);
+            else figs = figs.concat(Array.prototype.slice.call(el.querySelectorAll('figure')));
           }
-          img.addEventListener('click', function () { openLb(gallery.indexOf(gallery.find(function (g) { return g.src === img.getAttribute('src'); }))); });
+          if (a.id === 'longlook') figs = figs.filter(function (f, i) { return !!f.getAttribute('data-view-b') || i === 0; });
+          figs.forEach(function (f) {
+            var img = f.querySelector('img');
+            if (!img) return;
+            if (f.getAttribute('data-view-b')) {
+              var capA = f.querySelector('.cap-a'), capB = f.querySelector('.cap-b');
+              cardLane[a.id] = { a: laneA.length, b: laneB.length };
+              laneA.push({ src: f.getAttribute('data-view-a'), alt: f.getAttribute('data-alt-a') || '', cap: capA ? capA.textContent.trim() : '', card: a.id });
+              laneB.push({ src: f.getAttribute('data-view-b'), alt: f.getAttribute('data-alt-b') || '', cap: capB ? capB.textContent.trim() : '', card: a.id });
+              img.addEventListener('click', function () {
+                var p = cardLane[a.id];
+                if (img.getAttribute('src') === f.getAttribute('data-view-b')) openLb('b', p.b); else openLb('a', p.a);
+              });
+            } else {
+              var cap = f.querySelector('figcaption');
+              if (!cardLane[a.id]) cardLane[a.id] = { a: laneA.length, b: null };
+              (function (idx) {
+                laneA.push({ src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', cap: cap ? cap.textContent.trim() : '', card: a.id });
+                img.addEventListener('click', function () { openLb('a', idx); });
+              })(laneA.length);
+            }
+          });
         });
-        var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap'), li = 0;
-        function openLb(n) {
-          if (!gallery.length) return;
-          li = ((n % gallery.length) + gallery.length) % gallery.length;
-          lbImg.src = gallery[li].src; lbImg.alt = gallery[li].alt; lbCap.textContent = gallery[li].cap;
+        var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap'), li = 0, lbLane = 'a';
+        var lbFlip = document.getElementById('lb-flip');
+        function laneArr() { return lbLane === 'b' ? laneB : laneA; }
+        function renderLb() {
+          var it = laneArr()[li];
+          if (!it) return;
+          lbImg.src = it.src; lbImg.alt = it.alt; lbCap.textContent = it.cap;
+          var p = cardLane[it.card];
+          if (lbFlip) lbFlip.hidden = !(p && p.b !== null && p.b !== undefined);
+        }
+        function openLb(lane, n) {
+          lbLane = lane === 'b' ? 'b' : 'a';
+          var arr = laneArr();
+          if (!arr.length) return;
+          li = ((n % arr.length) + arr.length) % arr.length;
+          renderLb();
           lb.hidden = false; document.body.style.overflow = 'hidden';
         }
+        function stepLb(d) {
+          var arr = laneArr();
+          if (!arr.length) return;
+          li = ((li + d) % arr.length + arr.length) % arr.length;
+          renderLb();
+        }
+        function flipLb() {
+          var it = laneArr()[li];
+          var p = it && cardLane[it.card];
+          if (!p || p.b === null || p.b === undefined) return;
+          lbImg.classList.add('flip-out');
+          setTimeout(function () {
+            if (lbLane === 'a') { lbLane = 'b'; li = p.b; } else { lbLane = 'a'; li = p.a; }
+            renderLb();
+            lbImg.classList.remove('flip-out');
+          }, 170);
+        }
         function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
-/* deck tap is handled by the flip/lightbox router above */
         document.getElementById('lb-close').addEventListener('click', closeLb);
-        document.getElementById('lb-prev').addEventListener('click', function () { openLb(li - 1); });
-        document.getElementById('lb-next').addEventListener('click', function () { openLb(li + 1); });
+        document.getElementById('lb-prev').addEventListener('click', function () { stepLb(-1); });
+        document.getElementById('lb-next').addEventListener('click', function () { stepLb(1); });
+        if (lbFlip) lbFlip.addEventListener('click', flipLb);
         lb.addEventListener('click', function (ev) { if (ev.target === lb) closeLb(); });
         document.addEventListener('keydown', function (ev) {
           if (!lb.hidden) {
             if (ev.key === 'Escape') closeLb();
-            if (ev.key === 'ArrowLeft') openLb(li - 1);
-            if (ev.key === 'ArrowRight') openLb(li + 1);
+            if (ev.key === 'ArrowLeft') stepLb(-1);
+            if (ev.key === 'ArrowRight') stepLb(1);
           } else if (dImg && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) {
             showDeck(di + (ev.key === 'ArrowRight' ? 1 : -1));
           }
         });
-        window.__aslOpenLb = openLb; window.__aslGallery = gallery; window.__aslEntries = entries;
+        window.__aslOpenLb = openLb; window.__aslLanes = { a: laneA, b: laneB }; window.__aslEntries = entries;
       })();
     </script>
 
