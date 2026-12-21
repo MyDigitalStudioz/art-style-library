@@ -516,6 +516,20 @@
       .topbar span.tb-brand { display: inline-flex; align-items: center; gap: 8px; }
       .tb-word { background: linear-gradient(175deg, #f7e2a0 0%, #f3d194 30%, #dfae4e 58%, #a8741c 82%, #7b572e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
       .tb-word { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: .05em; line-height: 1; text-transform: none; }
+      /* pass 16b: Manrope for reading text; mono keeps codenames + hex only */
+      .status, article.entry h3, .eyebrow, .deck-count, .grid-note, .tb-viewlabel, .vb-btn,
+      .swap-btn, .recipe-btn, .tb-btn, .tb-link, .dl-link, .m-key, .toast, .swatch,
+      .tb-search, footer .colophon, .font-links a, .panel-label, .deck-note {
+        font-family: "Manrope", system-ui, sans-serif; }
+      .codename, #deck-code, .sw-hex, .grid-tile .gt-name { font-family: "IBM Plex Mono", monospace; }
+      .topbar .tb-btn, .topbar .tb-link, article.entry a.dl-link { font-family: "Manrope", system-ui, sans-serif; }
+      /* pass 16c: one even button system — swap, download, recipe */
+      article.entry .swap-btn, article.entry a.dl-link, article.entry .recipe-btn {
+        display: flex; align-items: center; justify-content: center; width: 100%;
+        height: 48px; min-height: 48px; padding: 0 16px; margin-top: 10px;
+        font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
+        box-sizing: border-box; text-align: center; }
+      article.entry .swap-btn { margin-top: 14px; }
       .mast-libtext { background: linear-gradient(175deg, #f7e2a0 0%, #f3d194 30%, #dfae4e 58%, #a8741c 82%, #7b572e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
       html[data-theme="light"] .tb-word { background: linear-gradient(175deg, #caa22f 0%, #a67c14 55%, #7c5a0c 100%); -webkit-background-clip: text; background-clip: text; }
       html[data-theme="light"] .mast-libtext { background: linear-gradient(175deg, #caa22f 0%, #a67c14 55%, #7c5a0c 100%); -webkit-background-clip: text; background-clip: text; }
