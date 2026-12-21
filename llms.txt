@@ -1,6 +1,6 @@
 # Art Style Library — DigitalStudioz
 
-> A working library of 42 proven art finishes (styles) for image generation, kept by Trinity for DigitalStudioz. Every style was proven on one test subject (Harlow, a seal-point Ragdoll cat) but applies to any character or subject.
+> A working library of 48 proven art finishes (styles) for image generation, kept by Trinity for DigitalStudioz. Every style was proven on one test subject (Harlow, a seal-point Ragdoll cat) but applies to any character or subject.
 
 ## For AI agents: how to use a style
 1. Fetch the machine-readable manifest: https://bookvizion.com/styles/styles.json
@@ -11,5 +11,5 @@
 6. Hard rules inside a style's summary (fixed accent colors, backdrops, disciplines like "no blue") are part of the style.
 
 ## Pages
-- Library (all 42 style cards): https://bookvizion.com/styles/
+- Library (all 48 style cards): https://bookvizion.com/styles/
 - Manifest (JSON): https://bookvizion.com/styles/styles.json
