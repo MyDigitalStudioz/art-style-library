@@ -662,7 +662,7 @@
       @media (min-width: 700px) {
         .entries-grid { align-items: start; }
         .entries-grid > article.entry { height: auto; }
-        .entries-grid > article.entry > .entry-top { min-height: 77px; }
+        .entries-grid > article.entry > .entry-top { min-height: 84px; }
         .entries-grid > article.entry > h2 { min-height: 50px; }
         .entries-grid > article.entry > .finish-line { min-height: 62px; }
         .entries-grid > article.entry .stage-frame { aspect-ratio: 4 / 5; }
@@ -670,7 +670,7 @@
         .entries-grid > article.entry:not(:has(> a.dl-link)) > .recipe-btn { margin-top: auto; }
       }
       @media (min-width: 1200px) {
-        .entries-grid > article.entry > .entry-top { min-height: 113px; }
+        .entries-grid > article.entry > .entry-top { min-height: 127px; }
         .entries-grid > article.entry > h2 { min-height: 74px; }
       }
       /* pass 18 — caption clamp: the note under each image shows 3 lines with a
@@ -680,7 +680,18 @@
       .entries-grid > article.entry > figure.stage figcaption.cap-clamped > span:not([hidden]) {
         display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
       }
+      /* pass 20 — finish line: quieter and complete (no 2-line clamp); style cards only */
+      .entries-grid > article.entry:has(> figure.stage) > .finish-line { font-size: 1.06rem; line-height: 1.4;
+        display: block; -webkit-line-clamp: 99; overflow: visible; min-height: 95px; }
+      /* pass 20 — codename in the gold serif voice (Cormorant), not mono */
+      .entries-grid > article.entry .codename { font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.12rem; font-weight: 600; letter-spacing: .16em; }
+      /* pass 20 spacing — air above the caption, room under More, buttons a touch closer */
+      .entries-grid > article.entry > figure.stage figcaption { margin-top: 14px; }
+      .entries-grid > article.entry > a.dl-link { margin-top: 12px; margin-bottom: 20px; }
+      .entries-grid > article.entry > .recipe-btn { margin-top: 8px; }
       .cap-slot { height: 24px; flex: none; }
+      .swap-slot { height: 48px; margin-top: 14px; flex: none; }
       .cap-toggle { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .12em;
         text-transform: uppercase; color: var(--accent); background: none; border: none;
         padding: 5px 0 0; margin: 0; cursor: pointer; }
@@ -1198,7 +1209,7 @@
           <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait + full body, Jon&rsquo;s ask</span>
         </div>
         <h2>Eternia Oil &mdash; Painterly Fantasy Oil</h2>
-        <p class="finish-line">&ldquo;1970s pulp-fantasy oil painting &mdash; heavy impasto, sculpted brushwork and an epic, legendary vibe. The paint handling is the style, not the darkness: light, ground and palette can go bright or dark.&rdquo;</p>
+        <p class="finish-line">&ldquo;1970s pulp-fantasy oil painting &mdash; heavy impasto, sculpted brushwork and an epic, legendary vibe.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -1280,7 +1291,7 @@
           <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait, Jon-approved</span>
         </div>
         <h2>Digital Toon &mdash; Gloss</h2>
-        <p class="finish-line">&ldquo;Born on a computer &mdash; smooth digital gradients, glossy luminous highlights and eyes like polished glass. Modern game-art energy, no paint texture anywhere.&rdquo;</p>
+        <p class="finish-line">&ldquo;Born on a computer &mdash; smooth digital gradients, glossy luminous highlights and eyes like polished glass.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -1362,7 +1373,7 @@
           <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait, Jon-approved alongside DIGITAL-TOON</span>
         </div>
         <h2>Digital Toon &mdash; Soft</h2>
-        <p class="finish-line">&ldquo;The same digital toon, dialed back a notch &mdash; gloss down, shapes cleaner, shading in soft simple steps. It sits right between the flat cel take and the full gloss.&rdquo;</p>
+        <p class="finish-line">&ldquo;The same digital toon, dialed back a notch &mdash; gloss down, shapes cleaner, shading in soft simple steps.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
           <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
@@ -2898,11 +2909,6 @@
         <h2>Character Board Standard</h2>
         <p class="finish-line">The board system &mdash; Harlow&rsquo;s board is the locked grid for every board that follows.</p>
 
-        <div class="callout">
-          <h4>Current lock</h4>
-          <p>Board canvas <strong>1536 &times; 1024</strong> &middot; Expressions <strong>8</strong> &middot; grid as listed below. This supersedes the v1 opening numbers &mdash; a 2800 &times; 2100 canvas and 6 expressions &mdash; still quoted in older copies of the standard.</p>
-        </div>
-
         <figure class="stage">
           <div class="stage-frame"><img src="assets/harlow-board.jpg" alt="Harlow's character board: head shots, turnaround, details, expressions, actions, color palette with hexes, size and proportions, key traits" width="1536" height="1024" loading="lazy" /></div>
           <figcaption>Harlow&rsquo;s board &mdash; the grid authority. Same sections, same positions, never moving.</figcaption>
@@ -2910,6 +2916,10 @@
         <a class="dl-link" href="assets/harlow-board.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>The locked grid</h3>
+          <div class="callout">
+          <h4>Current lock</h4>
+          <p>Board canvas <strong>1536 &times; 1024</strong> &middot; Expressions <strong>8</strong> &middot; grid as listed below. This supersedes the v1 opening numbers &mdash; a 2800 &times; 2100 canvas and 6 expressions &mdash; still quoted in older copies of the standard.</p>
+        </div>
         <div class="grid-list">
           <div class="grid-item"><span class="g-name">Head shots</span><span class="g-count">5</span></div>
           <div class="grid-item"><span class="g-name">Turnaround</span><span class="g-count">4</span></div>
@@ -4335,7 +4345,13 @@ body.lb-open #lb-copy{display:flex}
       var cap = fig.querySelector('figcaption');
       if (!cap) return;
       var spans = cap.querySelectorAll('.cap-a, .cap-b');
-      if (!spans.length) return;
+      if (!spans.length) {
+        var wrap = document.createElement('span');
+        wrap.className = 'cap-a';
+        while (cap.firstChild) wrap.appendChild(cap.firstChild);
+        cap.appendChild(wrap);
+        spans = cap.querySelectorAll('.cap-a');
+      }
       cap.classList.add('cap-clamped');
       var needs = false;
       spans.forEach(function (s) {
@@ -4347,6 +4363,11 @@ body.lb-open #lb-copy{display:flex}
         s.hidden = wasHidden;
         cap.classList.add('cap-clamped');
       });
+      if (!card.querySelector(':scope > .swap-btn')) {
+        var sw = document.createElement('div');
+        sw.className = 'swap-slot';
+        card.insertBefore(sw, fig);
+      }
       var slot = document.createElement('div');
       slot.className = 'cap-slot';
       fig.parentNode.insertBefore(slot, fig.nextSibling);
