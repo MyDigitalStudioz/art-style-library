@@ -4269,8 +4269,8 @@ body.lb-open #lb-copy{display:flex}
 </script>
 
 <style>
-#use{position:relative}
-.scroll-cue{position:absolute;top:100%;left:0;right:0;margin-top:10px;display:flex;justify-content:center;transition:opacity .5s ease;z-index:5}
+#use>div{position:relative}
+.scroll-cue{position:absolute;top:100%;left:0;right:0;margin-top:10px;display:flex;justify-content:center;opacity:.72;transition:opacity .5s ease;z-index:5}
 .scroll-cue button{background:none;border:none;padding:6px 10px;cursor:pointer;animation:asl-bob 2.4s ease-in-out infinite}
 .scroll-cue svg{width:26px;height:26px;stroke:#E3B341;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .scroll-cue.gone{opacity:0;pointer-events:none}
@@ -4284,7 +4284,8 @@ body.lb-open #lb-copy{display:flex}
   var cue = document.createElement('div');
   cue.className = 'scroll-cue';
   cue.innerHTML = '<button type="button" aria-label="Scroll down to the styles"><svg viewBox="0 0 24 24"><path d="M4 5l8 8 8-8"/><path d="M4 12l8 8 8-8"/></svg></button>';
-  sec.appendChild(cue);
+  var box = sec.querySelector('div') || sec;
+  box.appendChild(cue);
   cue.querySelector('button').addEventListener('click', function(){
     var t = document.getElementById('viewBar') || document.querySelector('.browser') || document.querySelector('article.entry');
     if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
