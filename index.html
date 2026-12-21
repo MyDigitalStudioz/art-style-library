@@ -4169,5 +4169,102 @@
         window.__aslSetCardView = setCardView;
       })();
     </script>
+
+<style>
+.stage-frame{position:relative}
+.copy-img-btn{position:absolute;top:10px;right:10px;z-index:6;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(13,14,16,.52);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(227,179,65,.45);color:#E3B341;cursor:pointer;padding:0}
+.copy-img-btn:hover{background:#E3B341;color:#141414}
+.copy-img-btn svg{width:19px;height:19px;display:block}
+html[data-theme="light"] .copy-img-btn{background:rgba(247,238,218,.55);color:#8a6a1d;border-color:rgba(138,106,29,.4)}
+html[data-theme="light"] .copy-img-btn:hover{background:#E3B341;color:#141414}
+#lb-copy{position:absolute;right:64px;bottom:18px;z-index:8;width:46px;height:46px;border-radius:50%;display:none;align-items:center;justify-content:center;background:rgba(13,14,16,.52);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(227,179,65,.45);color:#E3B341;cursor:pointer;padding:0}
+body.lb-open #lb-copy{display:flex}
+#lb-copy:hover{background:#E3B341;color:#141414}
+#lb-copy svg{width:20px;height:20px;display:block}
+</style>
+<script>
+(function(){
+  var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+  function downloadFallback(src){
+    try{ var a=document.createElement('a'); a.href=src; a.download=src.split('/').pop(); document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+  }
+  function copyImage(src){
+    if(!src){ return; }
+    function done(){ if(window.showToast) showToast('Image copied \u2014 paste it into your chat'); }
+    function fail(){ if(window.showToast) showToast('Copy not available here \u2014 downloading instead'); downloadFallback(src); }
+    if(!navigator.clipboard || !window.ClipboardItem){ fail(); return; }
+    fetch(src).then(function(r){ return r.blob(); }).then(function(blob){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+          c.getContext('2d').drawImage(img, 0, 0);
+          c.toBlob(function(png){
+            if(!png){ fail(); return; }
+            navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+          }, 'image/png');
+        }catch(e){ fail(); }
+      };
+      img.onerror = fail;
+      img.src = URL.createObjectURL(blob);
+    }).catch(fail);
+  }
+  document.querySelectorAll('article.entry .stage-frame').forEach(function(frame){
+    if(frame.querySelector('.copy-img-btn')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'copy-img-btn'; b.setAttribute('aria-label', 'Copy this image'); b.title = 'Copy image';
+    b.innerHTML = SVG;
+    b.addEventListener('click', function(ev){
+      ev.stopPropagation(); ev.preventDefault();
+      var img = frame.querySelector('img');
+      copyImage(img ? (img.getAttribute('src') || img.src) : null);
+    });
+    frame.appendChild(b);
+  });
+  var flip = document.getElementById('lb-flip');
+  if(flip && !document.getElementById('lb-copy')){
+    var lb = document.createElement('button');
+    lb.type = 'button'; lb.id = 'lb-copy'; lb.setAttribute('aria-label', 'Copy this image'); lb.title = 'Copy image';
+    lb.innerHTML = SVG;
+    lb.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var img = document.querySelector('#lightbox img, .lightbox img, #lb-img');
+      copyImage(img ? (img.getAttribute('src') || img.src) : null);
+    });
+    flip.parentNode.insertBefore(lb, flip);
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var sec = document.getElementById('use');
+  if(!sec || sec.querySelector('.use-toggle')) return;
+  var box = sec.querySelector('div');
+  if(!box) return;
+  var h2 = box.querySelector('h2');
+  if(!h2) return;
+  var body = document.createElement('div');
+  body.className = 'use-body'; body.hidden = true;
+  var kids = Array.prototype.slice.call(box.childNodes);
+  kids.forEach(function(n){ if(n !== h2) body.appendChild(n); });
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'use-toggle'; btn.setAttribute('aria-expanded', 'false');
+  btn.style.cssText = 'display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left';
+  var label = document.createElement('span'); label.textContent = h2.textContent;
+  label.style.cssText = 'font-size:clamp(22px,4.5vw,30px);font-weight:700';
+  var chev = document.createElement('span'); chev.textContent = '\u25B8'; chev.className = 'use-chev';
+  chev.style.cssText = 'color:#E3B341;font-size:20px;transition:transform .25s ease;margin-left:12px';
+  btn.appendChild(label); btn.appendChild(chev);
+  h2.replaceWith(btn);
+  box.appendChild(body);
+  btn.addEventListener('click', function(){
+    var open = body.hidden;
+    body.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    chev.style.transform = open ? 'rotate(90deg)' : '';
+  });
+})();
+</script>
 </body>
 </html>
