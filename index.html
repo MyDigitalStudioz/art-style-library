@@ -464,13 +464,16 @@
       .duo.solo { display: block; }
       .duo.solo figure { max-width: 330px; margin: 0 auto; }
     </style>
-    <script>try { var t = localStorage.getItem('asl-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+    <script>try { var t = localStorage.getItem('asl-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); if (localStorage.getItem('asl-view') === 'grid') document.documentElement.classList.add('asl-gridmode'); } catch (e) {}</script>
       <style id="pass-10-logo">
       .tb-brand { display: inline-flex; align-items: center; gap: 8px; }
       .tb-mark { border-radius: 5px; display: block; }
       .crest-wrap { text-align: center; margin: 0 auto 10px; }
       .crest { border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(227,179,65,.25); }
       html[data-theme="light"] .crest { box-shadow: 0 10px 26px rgba(90,60,10,.28), 0 0 0 1px rgba(156,116,16,.35); }
+      html.asl-gridmode article.entry { display: none; }
+      .grid-note { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--accent); margin: 10px 0 0; }
+      .grid-note[hidden] { display: none; }
     </style>
   </head>
   <body>
@@ -724,6 +727,7 @@
           <button class="deck-btn" id="deck-next" aria-label="Next style">&#8250;</button>
         </div>
         <p class="deck-count" id="deck-count"></p>
+        <p class="grid-note" id="gridNote" hidden>GRID VIEW &mdash; the whole shelf at a glance, full cards tucked away. Tap a style&rsquo;s name to open its card; tap a picture to see it big.</p>
         <div class="style-grid" id="styleGrid" hidden></div>
       </section>
 
@@ -3315,24 +3319,30 @@
             code.className = 'grid-code';
             code.textContent = e.code;
             code.addEventListener('click', function () {
+              if (document.documentElement.classList.contains('asl-gridmode')) setView(false);
               var t = document.getElementById(e.id);
-              if (t) t.scrollIntoView({ behavior: 'smooth' });
+              if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth' }); }, 60);
             });
             tile.appendChild(im);
             tile.appendChild(code);
             grid.appendChild(tile);
           });
         }
+        var gridNote = document.getElementById('gridNote');
         function setView(gridOn) {
           if (!grid) return;
           grid.hidden = !gridOn;
+          document.documentElement.classList.toggle('asl-gridmode', gridOn);
+          if (gridNote) gridNote.hidden = !gridOn;
           if (deckEl) deckEl.style.display = gridOn ? 'none' : '';
           if (deckCount) deckCount.style.display = gridOn ? 'none' : '';
           if (bDeck) bDeck.classList.toggle('active', !gridOn);
           if (bGrid) bGrid.classList.toggle('active', gridOn);
+          try { localStorage.setItem('asl-view', gridOn ? 'grid' : 'deck'); } catch (e) {}
         }
         if (bDeck) bDeck.addEventListener('click', function () { setView(false); });
         if (bGrid) bGrid.addEventListener('click', function () { setView(true); });
+        if (document.documentElement.classList.contains('asl-gridmode')) setView(true);
       })();
     </script>
 </body>
