@@ -507,6 +507,16 @@
       .recipe-body { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 4px; }
       .recipe-body[hidden] { display: none; }
       .recipe-body .finish-line { -webkit-line-clamp: 99; display: block; }
+      .mast-h1 { margin: 12px 0 6px; }
+      .mast-title { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(58px, 10vw, 104px); line-height: .95; background: linear-gradient(175deg, #f6dd8f 0%, #e3b341 38%, #c1912a 62%, #8a5f10 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .mast-lib { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+      .mast-rule { height: 1px; width: min(180px, 24vw); background: linear-gradient(90deg, transparent, #c9a24a); }
+      .mast-lib .mast-rule:last-child { background: linear-gradient(90deg, #c9a24a, transparent); }
+      .mast-dia { width: 7px; height: 7px; background: #e3b341; transform: rotate(45deg); flex: none; }
+      .mast-libtext { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(19px, 3.4vw, 27px); letter-spacing: .52em; text-indent: .52em; text-transform: uppercase; color: #e3b341; }
+      html[data-theme="light"] .mast-title { background: linear-gradient(175deg, #caa22f 0%, #a67c14 45%, #7c5a0c 100%); -webkit-background-clip: text; background-clip: text; }
+      html[data-theme="light"] .mast-libtext { color: #8a5f10; }
+      html[data-theme="light"] .mast-dia { background: #a67c14; }
       @media (min-width: 1200px) { .entries-grid { grid-template-columns: 1fr 1fr 1fr; } }
       @media (min-width: 700px) and (max-width: 1199px) { .entries-grid { grid-template-columns: 1fr 1fr; } }
     </style>
@@ -701,7 +711,7 @@
 
       <header class="masthead">
         <div class="crest-wrap"><img class="crest" src="assets/icon-512.png" alt="Art Style Library mark — a fan of gold swatches rising from an open book" width="84" height="84" /></div>
-        <h1>Art Style Library</h1>
+        <h1 class="mast-h1"><span class="mast-title">Art Style</span><span class="mast-lib"><span class="mast-rule"></span><span class="mast-dia"></span><span class="mast-libtext">Library</span><span class="mast-dia"></span><span class="mast-rule"></span></span></h1>
         <p class="lede">Our thirty-five defined styles, on deck &mdash; still and moving. Say a style&rsquo;s name in a brief and its recipe governs.</p>
         <p class="subject-line">Every finish in this library is <strong>subject-agnostic</strong> &mdash; Harlow is simply the test subject. Say a style&rsquo;s name in any character&rsquo;s brief and its recipe governs.</p>
         <p class="deck-note">A style earns its place here only once it is prototype-proven &mdash; a real test piece, not a description. Tap any swatch to copy its hex. Video entries play right on the card &mdash; sound on for the full test.</p>
