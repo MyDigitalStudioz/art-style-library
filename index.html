@@ -530,6 +530,12 @@
         font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
         box-sizing: border-box; text-align: center; }
       article.entry .swap-btn { margin-top: 14px; }
+      /* font source link: a first-class bar on the card face, not buried in the recipe */
+      article.entry .font-links { width: 100%; margin: 10px 0 0; display: block; }
+      article.entry .font-links .src-link { display: flex; align-items: center; justify-content: center; width: 100%;
+        height: 48px; padding: 0 16px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px;
+        font-family: "Manrope", system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--accent); text-decoration: none; }
       /* theme switch (Jon's reference): gold track, ivory knob, no text */
       .topbar button.theme-toggle { border: none; background: none; padding: 4px 2px; height: auto; min-height: 0; letter-spacing: 0; }
       .ts-track { display: block; width: 46px; height: 26px; border-radius: 999px; position: relative;
@@ -3534,6 +3540,8 @@
                 rb.textContent = body.hidden ? 'Recipe \u25BE' : 'Recipe \u25B4';
               });
               card.appendChild(rb); card.appendChild(body);
+              var fl2 = body.querySelector('.font-links');
+              if (fl2) card.insertBefore(fl2, rb);
             }
             /* single swap button driving the hidden vt-btn pair */
             var tog = card.querySelector('.view-toggle');
