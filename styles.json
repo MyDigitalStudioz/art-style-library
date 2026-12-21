@@ -1,6 +1,6 @@
 {
   "library": "Art Style Library — DigitalStudioz",
-  "version": "v1.39",
+  "version": "v1.40",
   "updated": "2026-12-21",
   "count": 42,
   "about": "A working library of proven art finishes. Every style was tested on one subject (Harlow, a seal-point Ragdoll cat) but applies to ANY character or subject. Kept by Trinity for DigitalStudioz.",
@@ -1590,7 +1590,7 @@
       ],
       "images": {
         "portrait": "https://bookvizion.com/styles/assets/cbline-cover.png",
-        "fullBody": null
+        "fullBody": "https://bookvizion.com/styles/assets/cbline-full.png"
       },
       "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line style (codename CB-LINE) from the Art Style Library. A conversion style: it turns a finished color illustration — a book cover or spread — into a traditional hand-colorable coloring page. Pure black lines on white, every region closed and colorable, no gray shading anywhere. Tonal areas become line texture or stay open white. The conversion changes the rendering only — composition, character identity, markings and layout come from the source art, never re-composed. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
     },
@@ -1613,7 +1613,7 @@
       ],
       "images": {
         "portrait": "https://bookvizion.com/styles/assets/cbgpt-cover.png",
-        "fullBody": null
+        "fullBody": "https://bookvizion.com/styles/assets/cbgpt-full.png"
       },
       "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line — ChatGPT Method style (codename CB-LINE-GPT) from the Art Style Library. The alternate lane to CB-LINE, from ChatGPT’s own documented recipe — a separate option to choose between, never merged with Trinity’s method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
     },
