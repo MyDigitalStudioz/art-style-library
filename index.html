@@ -471,7 +471,11 @@
       .crest-wrap { text-align: center; margin: 0 auto 10px; }
       .crest { border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(227,179,65,.25); }
       html[data-theme="light"] .crest { box-shadow: 0 10px 26px rgba(90,60,10,.28), 0 0 0 1px rgba(156,116,16,.35); }
-      html.asl-gridmode article.entry { display: none; }
+      html.asl-gridmode article.entry.style-entry { display: none; }
+      @media (min-width: 1024px) {
+        .entries-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; margin-bottom: 26px; }
+        .entries-grid > article.entry { margin-bottom: 0; }
+      }
       .grid-note { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--accent); margin: 10px 0 0; }
       .grid-note[hidden] { display: none; }
     </style>
@@ -3306,6 +3310,7 @@
         var bDeck = document.getElementById('viewDeck'), bGrid = document.getElementById('viewGrid');
         if (grid && window.__aslEntries) {
           window.__aslEntries.forEach(function (e) {
+            var card = document.getElementById(e.id); if (card) card.classList.add('style-entry');
             var tile = document.createElement('div');
             tile.className = 'grid-tile';
             var im = document.createElement('img');
@@ -3342,6 +3347,25 @@
         }
         if (bDeck) bDeck.addEventListener('click', function () { setView(false); });
         if (bGrid) bGrid.addEventListener('click', function () { setView(true); });
+        /* pass 12: desktop two-column card grid (mirrors the Helping Paws page) */
+        (function () {
+          var arts = Array.prototype.slice.call(document.querySelectorAll('article.entry'));
+          var run = [];
+          function flush() {
+            if (run.length < 2) { run = []; return; }
+            var wrap = document.createElement('div');
+            wrap.className = 'entries-grid';
+            run[0].parentNode.insertBefore(wrap, run[0]);
+            run.forEach(function (a) { wrap.appendChild(a); });
+            run = [];
+          }
+          arts.forEach(function (a, i) {
+            if (i && a.previousElementSibling !== arts[i - 1] && run.length && a.parentNode !== run[0].parentNode) flush();
+            if (i && a.previousElementSibling !== arts[i - 1]) flush();
+            run.push(a);
+          });
+          flush();
+        })();
         if (document.documentElement.classList.contains('asl-gridmode')) setView(true);
       })();
     </script>
