@@ -109,31 +109,43 @@
       "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Dimensional Storybook — Marmalade Finish style (codename DS-MARMALADE) from the Art Style Library. Wash language, scoped: as on the Harlow finish card, any watercolor, gouache or paper wording in this finish describes the world and the paper only — never a wash over the character, whose fur stays silky, grouped and dimensionally lit. The rejected counterexample is this book’s own v1, turned away as “too painterly.” The NEVER list below governs every brief written from this card. Palette: Marmalade Orange #D66A17, Saddle Bronze #A84103, Deep Stripe #8A3503, Ruff Cream #F3D4B9, Tail Cream #FDE6BE, White Fur #F3E2D7, Eyes #BA8929, Nose #E3A28E. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
     },
     {
-      "codename": "LONGLOOK",
-      "recipeCodename": "LONG-LOOK-GOUACHE",
-      "name": "Long Look Gouache",
-      "pageAnchor": "#longlook",
-      "finishLine": "Angular gouache caricature — understated and cinematic.",
-      "summary": "Angular gouache caricature — understated and cinematic: planar faces, graphic shadow shapes, fine hatching, one bold color field per portrait (the indigo field gives the strongest contrast for orange subjects; ochre is warm-on-warm and softer), dry-brushed edges revealing warm ivory paper.",
+      "codename": "SNOW-CINE",
+      "recipeCodename": "SNOW-CINE",
+      "name": "SNOW-CINE — Cinematic Photorealism",
+      "pageAnchor": "#snow-cine",
+      "finishLine": "“Cinematic photorealism — the high-end figure-photography look.”",
+      "summary": "Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from Jon’s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces.",
       "palette": [
         {
-          "name": "Indigo Field",
-          "hex": "#1D2C53"
+          "name": "Storm Charcoal",
+          "hex": "#1f2222"
         },
         {
-          "name": "Ochre Field",
-          "hex": "#D58417"
+          "name": "Weathered Taupe",
+          "hex": "#4c4643"
         },
         {
-          "name": "Ivory Paper",
-          "hex": "#FEE1B2"
+          "name": "Snow Gray",
+          "hex": "#a79e98"
+        },
+        {
+          "name": "Cold Stone",
+          "hex": "#746e6b"
+        },
+        {
+          "name": "Warm Fur Tan",
+          "hex": "#928176"
+        },
+        {
+          "name": "Snowlight",
+          "hex": "#c6c1be"
         }
       ],
       "images": {
-        "portrait": "https://bookvizion.com/styles/assets/longlook-harlow-ochre.jpg",
-        "fullBody": "https://bookvizion.com/styles/assets/longlook-harlow-full.jpg"
+        "portrait": "https://bookvizion.com/styles/assets/snow-cine.jpg",
+        "fullBody": "https://bookvizion.com/styles/assets/snow-cine-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Long Look Gouache style (codename LONGLOOK) from the Art Style Library. Angular gouache caricature — understated and cinematic: planar faces, graphic shadow shapes, fine hatching, one bold color field per portrait (the indigo field gives the strongest contrast for orange subjects; ochre is warm-on-warm and softer), dry-brushed edges revealing warm ivory paper. Palette: Indigo Field #1D2C53, Ochre Field #D58417, Ivory Paper #FEE1B2. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SNOW-CINE — Cinematic Photorealism style (codename SNOW-CINE) from the Art Style Library. Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from Jon’s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces. Palette: Storm Charcoal #1f2222, Weathered Taupe #4c4643, Snow Gray #a79e98, Cold Stone #746e6b, Warm Fur Tan #928176, Snowlight #c6c1be. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
     },
     {
       "codename": "ETERNIA-OIL",
@@ -261,43 +273,31 @@
       "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Digital Toon — Soft style (codename DIGITAL-TOON-SOFT) from the Art Style Library. When the gloss take (DIGITAL-TOON, previous card) landed, Jon liked it and asked to see it dialed back a notch. This is that version: less gloss, cleaner shapes, simpler shading — and when both were on the table he kept both. The two cards are siblings, not rivals: full gloss for sparkle, soft for calm. Palette: Ground Glow #FED192, Iris Azure #30A1E5, Seal Mask #884523, Cheek Caramel #F0A26A, Ruff Cream #F8D9C4, Nose Rose #E58373. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
     },
     {
-      "codename": "SNOW-CINE",
-      "recipeCodename": "SNOW-CINE",
-      "name": "SNOW-CINE — Cinematic Photorealism",
-      "pageAnchor": "#snow-cine",
-      "finishLine": "“Cinematic photorealism — the high-end figure-photography look.”",
-      "summary": "Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from Jon’s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces.",
+      "codename": "LONGLOOK",
+      "recipeCodename": "LONG-LOOK-GOUACHE",
+      "name": "Long Look Gouache",
+      "pageAnchor": "#longlook",
+      "finishLine": "Angular gouache caricature — understated and cinematic.",
+      "summary": "Angular gouache caricature — understated and cinematic: planar faces, graphic shadow shapes, fine hatching, one bold color field per portrait (the indigo field gives the strongest contrast for orange subjects; ochre is warm-on-warm and softer), dry-brushed edges revealing warm ivory paper.",
       "palette": [
         {
-          "name": "Storm Charcoal",
-          "hex": "#1f2222"
+          "name": "Indigo Field",
+          "hex": "#1D2C53"
         },
         {
-          "name": "Weathered Taupe",
-          "hex": "#4c4643"
+          "name": "Ochre Field",
+          "hex": "#D58417"
         },
         {
-          "name": "Snow Gray",
-          "hex": "#a79e98"
-        },
-        {
-          "name": "Cold Stone",
-          "hex": "#746e6b"
-        },
-        {
-          "name": "Warm Fur Tan",
-          "hex": "#928176"
-        },
-        {
-          "name": "Snowlight",
-          "hex": "#c6c1be"
+          "name": "Ivory Paper",
+          "hex": "#FEE1B2"
         }
       ],
       "images": {
-        "portrait": "https://bookvizion.com/styles/assets/snow-cine.jpg",
-        "fullBody": "https://bookvizion.com/styles/assets/snow-cine-full.jpg"
+        "portrait": "https://bookvizion.com/styles/assets/longlook-harlow-ochre.jpg",
+        "fullBody": "https://bookvizion.com/styles/assets/longlook-harlow-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SNOW-CINE — Cinematic Photorealism style (codename SNOW-CINE) from the Art Style Library. Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from Jon’s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces. Palette: Storm Charcoal #1f2222, Weathered Taupe #4c4643, Snow Gray #a79e98, Cold Stone #746e6b, Warm Fur Tan #928176, Snowlight #c6c1be. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Long Look Gouache style (codename LONGLOOK) from the Art Style Library. Angular gouache caricature — understated and cinematic: planar faces, graphic shadow shapes, fine hatching, one bold color field per portrait (the indigo field gives the strongest contrast for orange subjects; ochre is warm-on-warm and softer), dry-brushed edges revealing warm ivory paper. Palette: Indigo Field #1D2C53, Ochre Field #D58417, Ivory Paper #FEE1B2. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
     },
     {
       "codename": "BAROQUE-NOIR",
