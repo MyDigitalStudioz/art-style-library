@@ -4269,12 +4269,12 @@ body.lb-open #lb-copy{display:flex}
 </script>
 
 <style>
-.scroll-cue{display:flex;justify-content:center;margin:12px auto 0}
-.scroll-cue button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(227,179,65,.45);background:rgba(13,14,16,.45);backdrop-filter:blur(8px);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:asl-bob 2.2s ease-in-out infinite;transition:opacity .5s ease}
-.scroll-cue svg{width:17px;height:17px;stroke:#E3B341;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#use{position:relative}
+.scroll-cue{position:absolute;top:100%;left:0;right:0;margin-top:10px;display:flex;justify-content:center;transition:opacity .5s ease;z-index:5}
+.scroll-cue button{background:none;border:none;padding:6px 10px;cursor:pointer;animation:asl-bob 2.4s ease-in-out infinite}
+.scroll-cue svg{width:26px;height:26px;stroke:#E3B341;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .scroll-cue.gone{opacity:0;pointer-events:none}
-html[data-theme="light"] .scroll-cue button{background:rgba(247,238,218,.55)}
-@keyframes asl-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes asl-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion: reduce){.scroll-cue button{animation:none}}
 </style>
 <script>
@@ -4283,9 +4283,8 @@ html[data-theme="light"] .scroll-cue button{background:rgba(247,238,218,.55)}
   if(!sec || document.querySelector('.scroll-cue')) return;
   var cue = document.createElement('div');
   cue.className = 'scroll-cue';
-  cue.innerHTML = '<button type="button" aria-label="Scroll down to the styles"><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></button>';
-  var box = sec.querySelector('div') || sec;
-  box.appendChild(cue);
+  cue.innerHTML = '<button type="button" aria-label="Scroll down to the styles"><svg viewBox="0 0 24 24"><path d="M4 5l8 8 8-8"/><path d="M4 12l8 8 8-8"/></svg></button>';
+  sec.appendChild(cue);
   cue.querySelector('button').addEventListener('click', function(){
     var t = document.getElementById('viewBar') || document.querySelector('.browser') || document.querySelector('article.entry');
     if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
