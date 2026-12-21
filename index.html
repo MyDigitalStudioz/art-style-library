@@ -812,7 +812,7 @@
       <section class="browser" id="style-browser">
         <p class="eyebrow">Style Browser</p>
         <h2>Flip through the styles</h2>
-        <p class="browser-note">The whole shelf on one deck &mdash; tap the arrows, swipe, or use your arrow keys to flip through every proven style. Tap a picture to flip between its portrait and its full body; tap a style&rsquo;s name to jump to its full card below. The full cards are all still underneath; this is just the fun way to browse them.</p>
+        <p class="browser-note">The whole shelf on one deck &mdash; tap the arrows, swipe, or use your arrow keys to flip through every proven style. Tap the gold button on a picture to flip between its portrait and its full body; tap the picture itself to see it big; tap a style&rsquo;s name to jump to its full card below. The full cards are all still underneath; this is just the fun way to browse them.</p>
         <div class="deck">
           <button class="deck-btn" id="deck-prev" aria-label="Previous style">&#8249;</button>
           <figure class="deck-card">
@@ -3237,8 +3237,8 @@
           dImg.src = src; dImg.alt = alt;
           dCode.textContent = e.code; dTitle.textContent = e.title;
           if (dFlip) dFlip.hidden = !e.paired;
-          dCount.textContent = (di + 1) + ' / ' + entries.length + ' \u00b7 swipe or tap the arrows to flip \u00b7 ' +
-            (e.paired ? 'tap the picture to flip between portrait and full body' : 'tap the picture to see it big');
+          dCount.textContent = (di + 1) + ' / ' + entries.length + ' \u00b7 swipe or tap the arrows to flip \u00b7 tap the picture to see it big' +
+            (e.paired ? ' \u00b7 gold button flips portrait / full body' : '');
         }
         function showDeck(n) {
           if (!entries.length) return;
@@ -3260,8 +3260,6 @@
           if (dFlip) dFlip.addEventListener('click', function (ev) { ev.stopPropagation(); flipDeck(); });
           dImg.addEventListener('click', function () {
             if (Date.now() - lastSwipe < 400) return;
-            var e = entries[di];
-            if (e && e.paired) { flipDeck(); return; }
             var gi = gallery.findIndex(function (g) { return g.src === dImg.getAttribute('src'); });
             if (gi >= 0) openLb(gi);
           });
