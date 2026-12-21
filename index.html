@@ -4253,9 +4253,9 @@ body.lb-open #lb-copy{display:flex}
   btn.type = 'button'; btn.className = 'use-toggle'; btn.setAttribute('aria-expanded', 'false');
   btn.style.cssText = 'display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left';
   var label = document.createElement('span'); label.textContent = h2.textContent;
-  label.style.cssText = 'font-size:clamp(22px,4.5vw,30px);font-weight:700';
+  label.style.cssText = 'font-size:16.5px;font-weight:650;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
   var chev = document.createElement('span'); chev.textContent = '\u25B8'; chev.className = 'use-chev';
-  chev.style.cssText = 'color:#E3B341;font-size:20px;transition:transform .25s ease;margin-left:12px';
+  chev.style.cssText = 'color:#E3B341;font-size:15px;line-height:1;transition:transform .25s ease;margin-left:12px;flex:none;align-self:center';
   btn.appendChild(label); btn.appendChild(chev);
   h2.replaceWith(btn);
   box.appendChild(body);
