@@ -2373,11 +2373,11 @@
         <p class="finish-line">&ldquo;Harlow as a 16-bit hero sprite &mdash; chunky pixels, brave stance, ready player one.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn" data-view="a">PORTRAIT</button>
-          <button type="button" class="vt-btn active" data-view="b">FULL BODY</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
         <figure class="stage" data-view-a="assets/bit16-face.jpg" data-view-b="assets/bit16.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, as a chunky 16-bit pixel-art game sprite &mdash; close portrait on a dark teal character-select backdrop" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, as a chunky 16-bit pixel-art game sprite on a dark teal character-select backdrop">
-          <div class="stage-frame"><img src="assets/bit16.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, as a chunky 16-bit pixel-art game sprite on a dark teal character-select backdrop" width="1122" height="1402" loading="lazy" /></div>
+          <div class="stage-frame"><img src="assets/bit16-face.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, as a chunky 16-bit pixel-art game sprite &mdash; close portrait on a dark teal character-select backdrop" width="1122" height="1402" loading="lazy" /></div>
           <figcaption><span class="cap-a" hidden>The portrait view &mdash; Harlow&rsquo;s face at character-select scale, 16-bit chunky pixels and all.</span><span class="cap-b">The master &mdash; Harlow the 16-bit sprite.</span></figcaption>
         </figure>
         <a class="dl-link" href="assets/bit16.jpg" download>DOWNLOAD IMAGE &darr;</a>
@@ -2416,11 +2416,11 @@
         <p class="finish-line">&ldquo;Harlow as a 32-bit rendered sprite &mdash; mid-90s gloss, mascot build, select-screen poise.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn" data-view="a">PORTRAIT</button>
-          <button type="button" class="vt-btn active" data-view="b">FULL BODY</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
         <figure class="stage" data-view-a="assets/bit32-face.jpg" data-view-b="assets/bit32.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, as a glossy pre-rendered 32-bit game character &mdash; close portrait on a violet gradient backdrop" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, as a glossy pre-rendered 32-bit game character on a violet gradient backdrop">
-          <div class="stage-frame"><img src="assets/bit32.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, as a glossy pre-rendered 32-bit game character on a violet gradient backdrop" width="1145" height="1374" loading="lazy" /></div>
+          <div class="stage-frame"><img src="assets/bit32-face.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, as a glossy pre-rendered 32-bit game character &mdash; close portrait on a violet gradient backdrop" width="1145" height="1374" loading="lazy" /></div>
           <figcaption><span class="cap-a" hidden>The portrait view &mdash; Harlow&rsquo;s face at character-select scale, pre-rendered 32-bit gloss and all.</span><span class="cap-b">The master &mdash; Harlow the 32-bit rendered sprite.</span></figcaption>
         </figure>
         <a class="dl-link" href="assets/bit32.jpg" download>DOWNLOAD IMAGE &darr;</a>
@@ -3246,7 +3246,7 @@
           if (img && code) {
             var va = fig ? fig.getAttribute('data-view-a') : null;
             var vb = fig ? fig.getAttribute('data-view-b') : null;
-            entries.push({ id: a.id, img: img.getAttribute('src'), alt: img.getAttribute('alt') || '',
+            entries.push({ id: a.id, img: va || img.getAttribute('src'), alt: (fig && fig.getAttribute('data-alt-a')) || img.getAttribute('alt') || '',
               code: code.textContent.trim(), title: h2 ? h2.textContent.trim() : '',
               a: va, b: vb, altA: fig ? (fig.getAttribute('data-alt-a') || '') : '', altB: fig ? (fig.getAttribute('data-alt-b') || '') : '',
               paired: !!(va && vb) });
