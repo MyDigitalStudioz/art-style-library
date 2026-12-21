@@ -3395,7 +3395,7 @@
             showDeck(di + (ev.key === 'ArrowRight' ? 1 : -1));
           }
         });
-        window.__aslOpenLb = openLb; window.__aslLanes = { a: laneA, b: laneB }; window.__aslEntries = entries;
+        window.__aslOpenLb = openLb; window.__aslLanes = { a: laneA, b: laneB }; window.__aslCardLane = cardLane; window.__aslEntries = entries;
       })();
     </script>
 
@@ -3609,12 +3609,18 @@
             var card = document.getElementById(e.id); if (card) card.classList.add('style-entry');
             var tile = document.createElement('div');
             tile.className = 'grid-tile';
+            tile.setAttribute('data-card', e.id);
             var im = document.createElement('img');
             im.src = e.img; im.alt = e.alt; im.loading = 'lazy';
             im.addEventListener('click', function () {
-              var g = window.__aslGallery || [];
-              var k = g.findIndex(function (x) { return x.src === e.img; });
-              if (window.__aslOpenLb) window.__aslOpenLb(k >= 0 ? k : 0);
+              var p = window.__aslCardLane && window.__aslCardLane[e.id];
+              if (!p || !window.__aslOpenLb) return;
+              var card = document.getElementById(e.id);
+              var fig = card && card.querySelector('figure.stage[data-view-b]');
+              var onB = false;
+              if (fig) { var ci = fig.querySelector('img'); onB = !!ci && ci.getAttribute('src') === fig.getAttribute('data-view-b'); }
+              if (onB && p.b !== null && p.b !== undefined) window.__aslOpenLb('b', p.b);
+              else window.__aslOpenLb('a', p.a);
             });
             var code = document.createElement('span');
             code.className = 'grid-code';
@@ -3722,6 +3728,14 @@
               var sb = card && card.querySelector('.swap-btn');
               if (sb) sb.click();
             }
+          });
+          document.querySelectorAll('#styleGrid .grid-tile').forEach(function (t) {
+            var id = t.getAttribute('data-card'); if (!id) return;
+            var card = document.getElementById(id); if (!card) return;
+            var fig = card.querySelector('figure.stage[data-view-b]'); if (!fig) return;
+            var tim = t.querySelector('img'); if (!tim) return;
+            tim.src = fig.getAttribute('data-view-' + v);
+            tim.alt = fig.getAttribute('data-alt-' + v) || '';
           });
           sync(v);
           if (save) try { localStorage.setItem(KEY, v); } catch (e) {}
