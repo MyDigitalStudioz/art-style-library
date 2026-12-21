@@ -6,6 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Art Style Library</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Allura&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@500;600;700&family=Chewy&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Great+Vibes&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Luckiest+Guy&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Patrick+Hand&family=Pinyon+Script&family=Quicksand:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -462,6 +465,13 @@
       .duo.solo figure { max-width: 330px; margin: 0 auto; }
     </style>
     <script>try { var t = localStorage.getItem('asl-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+      <style id="pass-10-logo">
+      .tb-brand { display: inline-flex; align-items: center; gap: 8px; }
+      .tb-mark { border-radius: 5px; display: block; }
+      .crest-wrap { text-align: center; margin: 0 auto 10px; }
+      .crest { border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(227,179,65,.25); }
+      html[data-theme="light"] .crest { box-shadow: 0 10px 26px rgba(90,60,10,.28), 0 0 0 1px rgba(156,116,16,.35); }
+    </style>
   </head>
   <body>
 
@@ -631,7 +641,7 @@
     <div class="wrap">
 
       <div class="topbar">
-        <span class="tb-brand">ART STYLE LIBRARY</span>
+        <span class="tb-brand"><img class="tb-mark" src="assets/icon-192.png" alt="" width="22" height="22" />ART STYLE LIBRARY</span>
         <nav class="tb-nav" aria-label="Library menu">
           <button class="tb-btn" id="stylesBtn" aria-expanded="false" aria-haspopup="true">STYLES <span class="tb-caret">&#9662;</span></button>
           <a class="tb-link" href="#fonts">FONTS</a>
@@ -651,7 +661,7 @@
       </div>
 
       <header class="masthead">
-        <div class="rule-orn" aria-hidden="true"><span>❦</span></div>
+        <div class="crest-wrap"><img class="crest" src="assets/icon-512.png" alt="Art Style Library mark — a fan of gold swatches rising from an open book" width="84" height="84" /></div>
         <h1>Art Style Library</h1>
         <p class="lede">Our thirty-five defined styles, on deck &mdash; still and moving. Say a style&rsquo;s name in a brief and its recipe governs.</p>
         <p class="subject-line">Every finish in this library is <strong>subject-agnostic</strong> &mdash; Harlow is simply the test subject. Say a style&rsquo;s name in any character&rsquo;s brief and its recipe governs.</p>
