@@ -442,6 +442,19 @@
       .clamp-btn { margin: .55rem 0 .4rem; background: transparent; border: 1px solid var(--line); color: var(--accent); border-radius: 8px; padding: .5rem 1.1rem; font-family: "IBM Plex Mono", monospace; font-size: .75rem; letter-spacing: .07em; cursor: pointer; }
       .clamp-btn:hover { border-color: var(--accent); }
     </style>
+  
+    <style id="hhp-pass-4">
+      /* ===== Pass 4 (Jon's notes): square radius throughout; recipe + palette become an accordion. */
+      .copied-toast { border-radius: 8px; }
+      .video-meta span { border-radius: 6px; }
+      .deck-btn, .lb-btn, .lb-close { border-radius: 10px; }
+      .clamp-btn { border-radius: 8px; }
+      article.entry h3.acc-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; border-top: 1px solid var(--line); padding: .85rem .1rem .2rem; margin-top: 1.1rem; user-select: none; }
+      article.entry h3.acc-head .acc-chev { color: var(--accent); font-size: .9rem; transition: transform .18s ease; }
+      article.entry h3.acc-head.open .acc-chev { transform: rotate(180deg); }
+      .acc-body { padding-top: .35rem; }
+      .acc-body[hidden] { display: none; }
+    </style>
   </head>
   <body>
     <div class="wrap">
@@ -2244,6 +2257,46 @@
                 btn.setAttribute('aria-expanded', String(!on));
               });
             }
+          });
+        });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        // Supersede the pass-3 clamp: unwrap clamped groups and drop their buttons.
+        document.querySelectorAll('.clamp-btn').forEach(function (b) { b.remove(); });
+        document.querySelectorAll('.clamp-wrap').forEach(function (w) {
+          var parent = w.parentNode;
+          while (w.firstChild) parent.insertBefore(w.firstChild, w);
+          w.remove();
+        });
+        // Accordion: every h3 section in a card becomes a tap-to-reveal panel, closed by default.
+        document.querySelectorAll('article.entry').forEach(function (a) {
+          var kids = Array.prototype.slice.call(a.children);
+          var groups = [], cur = null;
+          kids.forEach(function (el) {
+            if (el.tagName === 'H3') { cur = { head: el, body: [] }; groups.push(cur); }
+            else if (cur) cur.body.push(el);
+          });
+          groups.forEach(function (g) {
+            if (!g.body.length) return;
+            var wrap = document.createElement('div');
+            wrap.className = 'acc-body'; wrap.hidden = true;
+            g.body[0].parentNode.insertBefore(wrap, g.body[0]);
+            g.body.forEach(function (el) { wrap.appendChild(el); });
+            var chev = document.createElement('span');
+            chev.className = 'acc-chev'; chev.textContent = '\u25be';
+            g.head.appendChild(chev);
+            g.head.classList.add('acc-head');
+            g.head.setAttribute('role', 'button');
+            g.head.setAttribute('aria-expanded', 'false');
+            g.head.addEventListener('click', function () {
+              var open = wrap.hidden;
+              wrap.hidden = !open;
+              g.head.classList.toggle('open', open);
+              g.head.setAttribute('aria-expanded', String(open));
+            });
           });
         });
       })();
