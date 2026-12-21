@@ -1,8 +1,8 @@
 {
   "library": "Art Style Library — DigitalStudioz",
-  "version": "v1.40",
+  "version": "v1.46",
   "updated": "2026-12-21",
-  "count": 42,
+  "count": 48,
   "about": "A working library of proven art finishes. Every style was tested on one subject (Harlow, a seal-point Ragdoll cat) but applies to ANY character or subject. Kept by Trinity for DigitalStudioz.",
   "howToUse": [
     "Pick a style by codename (e.g. RONIN) or name.",
@@ -1793,6 +1793,135 @@
         "fullBody": "https://bookvizion.com/styles/assets/nouveau-full.jpg"
       },
       "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the NOUVEAU — Nouveau style (codename NOUVEAU) from the Art Style Library. An ART NOUVEAU lithograph poster in the manner of Alphonse Mucha: flowing whiplash contour lines, flat muted tones with fine lithographic grain, aged cream paper. Behind the subject's head, a decorative circular halo of stylized flat flowers and curling stems in ochre and dusty gold, and a tall arching decorative border in the same line — ornament in the frame only. The subject keeps its natural colors and its own eye color. No text or lettering."
+    },
+    {
+      "codename": "BRICK",
+      "recipeCodename": "BRICK",
+      "name": "BRICK — The Toy-Brick Build",
+      "pageAnchor": "#brick",
+      "finishLine": "“Harlow built from toy bricks — studs, seams and slope-piece ruff, shot like a product photo.”",
+      "summary": "Harlow as a buildable brick sculpture: studs and seams everywhere, slope pieces layering the ruff and plume tail, translucent azure pieces for the eyes — on a baseplate under soft studio light. The blaze reads slightly narrow and segmented — that is how bricks stack, and it is part of the finish's honesty. A Trinity original, invented at Jon's invitation; no harvested references.",
+      "palette": [
+        {
+          "name": "Baseplate Tan",
+          "hex": "#CFB198"
+        },
+        {
+          "name": "Cream Brick",
+          "hex": "#EACCAA"
+        },
+        {
+          "name": "Tan Brick",
+          "hex": "#D19D66"
+        },
+        {
+          "name": "Ivory Brick",
+          "hex": "#F1E4D5"
+        },
+        {
+          "name": "Seal Brick",
+          "hex": "#5B230C"
+        },
+        {
+          "name": "Deep Brown Brick",
+          "hex": "#2A0D04"
+        },
+        {
+          "name": "Azure Piece",
+          "hex": "#0778BB"
+        }
+      ],
+      "images": {
+        "portrait": "https://bookvizion.com/styles/assets/brick-bust.jpg",
+        "fullBody": "https://bookvizion.com/styles/assets/brick-full.jpg"
+      },
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the BRICK — The Toy-Brick Build style (codename BRICK) from the Art Style Library. The subject built from glossy interlocking toy bricks — visible studs and seams, slope pieces for long fur, translucent pieces for the eyes — standing on a flat baseplate, soft product-shot light, plain warm-gray backdrop. The subject keeps its natural colors and its own eye color. No text, no logos, no other objects."
+    },
+    {
+      "codename": "MOSAIC",
+      "recipeCodename": "MOSAIC",
+      "name": "MOSAIC — The Stone Tessera Mosaic",
+      "pageAnchor": "#mosaic",
+      "finishLine": "“Harlow in cut stone and glass — tesserae in flowing rows over a gold-ochre ground.”",
+      "summary": "An ancient Roman-Byzantine MOSAIC: the subject built from thousands of small hand-cut stone-and-glass tesserae with visible grout lines, the tile rows flowing with the fur, polished blue-glass insets for the eyes, over a deep gold-ochre tiled ground with a dark tile border band. The subject is modeled in natural stone tones; the gold belongs to the ground, never the coat. A Trinity original, invented for the final-row trio Jon commissioned; no harvested references.",
+      "palette": [
+        {
+          "name": "Gold Ochre",
+          "hex": "#A15C1E"
+        },
+        {
+          "name": "Gold Leaf",
+          "hex": "#D98F2B"
+        },
+        {
+          "name": "Sand Tessera",
+          "hex": "#D69C60"
+        },
+        {
+          "name": "Ivory Stone",
+          "hex": "#ECCCAA"
+        },
+        {
+          "name": "Seal Stone",
+          "hex": "#5E2C12"
+        },
+        {
+          "name": "Dark Grout",
+          "hex": "#2B1710"
+        },
+        {
+          "name": "Glass Azure",
+          "hex": "#2A75A4"
+        }
+      ],
+      "images": {
+        "portrait": "https://bookvizion.com/styles/assets/mosaic-bust.jpg",
+        "fullBody": "https://bookvizion.com/styles/assets/mosaic-full.jpg"
+      },
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the MOSAIC — The Stone Tessera Mosaic style (codename MOSAIC) from the Art Style Library. An ancient Roman-Byzantine mosaic — thousands of small hand-cut stone-and-glass tesserae with visible grout lines, rows flowing with the form, polished blue-glass insets for the eyes, deep gold-ochre tiled ground, dark tile border band. The subject keeps its natural colors in stone tones and its own eye color. No text or lettering."
+    },
+    {
+      "codename": "FELTED",
+      "recipeCodename": "FELTED",
+      "name": "FELTED — The Needle-Felt Portrait",
+      "pageAnchor": "#felted",
+      "finishLine": "“Harlow needle-felted in wool — layered roving, soft fuzz, glass-bead eyes, on woven linen.”",
+      "summary": "A NEEDLE-FELTED wool sculpture of the subject, photographed close: matte wool fibers with visible felting texture and soft fuzz at the edges, long fur built from layered roving tufts in natural colors, glass-bead eyes, a small felted nose, fine whisker fibers — sitting on woven linen with a warm, soft-focus craft-room background. Handmade and slightly imperfect, never a factory plush. A Trinity original; no harvested references.",
+      "palette": [
+        {
+          "name": "Linen Cream",
+          "hex": "#EAC9AC"
+        },
+        {
+          "name": "Craft Blush",
+          "hex": "#D7B092"
+        },
+        {
+          "name": "Wool Tan",
+          "hex": "#D29E6F"
+        },
+        {
+          "name": "Mid Wool",
+          "hex": "#A66F4E"
+        },
+        {
+          "name": "Warm Brown Wool",
+          "hex": "#94562F"
+        },
+        {
+          "name": "Seal Wool",
+          "hex": "#5B2D16"
+        },
+        {
+          "name": "Bead Azure",
+          "hex": "#3177A9"
+        }
+      ],
+      "images": {
+        "portrait": "https://bookvizion.com/styles/assets/felted-bust.jpg",
+        "fullBody": "https://bookvizion.com/styles/assets/felted-full.jpg"
+      },
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the FELTED — The Needle-Felt Portrait style (codename FELTED) from the Art Style Library. A needle-felted wool sculpture photographed close — matte fibers, soft edge fuzz, layered roving tufts for long fur, glass-bead eyes — on woven linen with a warm blurred craft-room background. The subject keeps its natural colors and its own eye color. No tools, no hands, no text."
     }
   ]
 }
