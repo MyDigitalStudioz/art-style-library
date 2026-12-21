@@ -539,6 +539,13 @@
         background: #f8f2e2; box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: transform .25s ease; }
       html[data-theme="light"] .ts-track { background: linear-gradient(160deg, #f3d194 0%, #dfae4e 55%, #c9962e 100%); }
       html[data-theme="light"] .ts-knob { transform: translateX(20px); background: #ffffff; }
+      /* nav: full-bleed width + true frosted glass */
+      html, body { overflow-x: clip; }
+      .wrap .topbar { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+        padding-left: max(20px, calc(50vw - 510px)); padding-right: max(20px, calc(50vw - 510px));
+        background: rgba(13,14,16,.52); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); }
+      html[data-theme="light"] .wrap .topbar { background: rgba(247,238,218,.55); }
+      .wrap .tb-panel { padding-left: max(20px, calc(50vw - 510px)); padding-right: max(20px, calc(50vw - 510px)); }
       .mast-libtext { background: linear-gradient(175deg, #f7e2a0 0%, #f3d194 30%, #dfae4e 58%, #a8741c 82%, #7b572e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
       html[data-theme="light"] .tb-word { background: linear-gradient(175deg, #caa22f 0%, #a67c14 55%, #7c5a0c 100%); -webkit-background-clip: text; background-clip: text; }
       html[data-theme="light"] .mast-libtext { background: linear-gradient(175deg, #caa22f 0%, #a67c14 55%, #7c5a0c 100%); -webkit-background-clip: text; background-clip: text; }
