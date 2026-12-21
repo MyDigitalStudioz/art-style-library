@@ -692,6 +692,15 @@
       .entries-grid > article.entry > .recipe-btn { margin-top: 8px; }
       .cap-slot { height: 24px; flex: none; }
       .swap-slot { height: 48px; margin-top: 14px; flex: none; }
+      /* pass 22 — tighter card padding (top/bottom) and stack margins, desktop + tablet grids */
+      @media (min-width: 700px) {
+        .entries-grid > article.entry { padding-top: 28px; padding-bottom: 30px; }
+        .entries-grid > article.entry > .entry-top { margin-bottom: 10px; }
+        .entries-grid > article.entry > h2 { margin-bottom: 8px; }
+        .entries-grid > article.entry > .finish-line { margin-bottom: 12px; }
+        .entries-grid > article.entry .swap-btn { margin-top: 10px; }
+        .entries-grid > article.entry > .swap-slot { margin-top: 10px; }
+      }
       /* pass 21 — status line lives at the top of the Recipe, not on the face */
       .recipe-body .status { display: block; font-family: "IBM Plex Mono", monospace;
         font-size: 11px; letter-spacing: .1em; margin: 0 0 14px; opacity: .75; }
