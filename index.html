@@ -3255,6 +3255,7 @@
         var di = 0, dImg = document.getElementById('deck-img'), dCode = document.getElementById('deck-code'),
             dTitle = document.getElementById('deck-title'), dCount = document.getElementById('deck-count');
         var dView = 'a', dFlip = document.getElementById('deck-flip');
+        try { if (localStorage.getItem('asl-cards') === 'b') dView = 'b'; } catch (e) {}
         function renderDeck() {
           var e = entries[di];
           var src = e.img, alt = e.alt;
@@ -3271,9 +3272,9 @@
         function showDeck(n) {
           if (!entries.length) return;
           di = ((n % entries.length) + entries.length) % entries.length;
-          dView = 'a';
           renderDeck();
         }
+        window.__aslDeckView = function (v) { dView = v === 'b' ? 'b' : 'a'; renderDeck(); };
         function flipDeck() {
           var e = entries[di];
           if (!e || !e.paired) return;
@@ -3737,6 +3738,7 @@
             tim.src = fig.getAttribute('data-view-' + v);
             tim.alt = fig.getAttribute('data-alt-' + v) || '';
           });
+          if (window.__aslDeckView) window.__aslDeckView(v);
           sync(v);
           if (save) try { localStorage.setItem(KEY, v); } catch (e) {}
         }
