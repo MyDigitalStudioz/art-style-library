@@ -1,0 +1,2045 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Art Style Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Allura&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@500;600;700&family=Chewy&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Great+Vibes&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Luckiest+Guy&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Patrick+Hand&family=Pinyon+Script&family=Quicksand:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #f6ead2;
+        --paper-deep: #efe0c2;
+        --card: #fdf6e7;
+        --ink: #3a2413;
+        --ink-soft: #5d4126;
+        --muted: #86684a;
+        --line: #d9c096;
+        --accent: #a84103;
+        --accent-ink: #8a3503;
+        --chip-bg: #f3e3c3;
+        --shadow: 0 1px 2px rgba(90, 45, 10, .08), 0 10px 30px rgba(90, 45, 10, .10);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #1d1409;
+          --paper-deep: #170f06;
+          --card: #2a1c0e;
+          --ink: #f2e4c9;
+          --ink-soft: #dcc7a2;
+          --muted: #b3946c;
+          --line: #4d3820;
+          --accent: #e58944;
+          --accent-ink: #f0a05c;
+          --chip-bg: #3a2812;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--paper);
+        background-image: radial-gradient(ellipse at 50% -10%, var(--paper-deep), transparent 60%);
+        color: var(--ink);
+        font-family: "Newsreader", Georgia, "Times New Roman", serif;
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- header ---------- */
+      header.masthead { text-align: center; padding: 52px 12px 8px; }
+      .rule-orn {
+        display: flex; align-items: center; gap: 14px; justify-content: center;
+        color: var(--accent); margin: 0 auto 18px; max-width: 420px;
+      }
+      .rule-orn::before, .rule-orn::after {
+        content: ""; height: 1px; flex: 1; background: var(--line);
+      }
+      .rule-orn span { font-size: 1rem; letter-spacing: .35em; text-indent: .35em; }
+      h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 700; font-size: clamp(2.6rem, 7vw, 4.2rem);
+        line-height: 1.02; margin: 0 0 14px; letter-spacing: .01em;
+      }
+      .lede {
+        font-size: clamp(1.08rem, 2.6vw, 1.3rem); font-style: italic;
+        color: var(--ink-soft); max-width: 640px; margin: 0 auto;
+      }
+      .deck-note { color: var(--muted); font-size: .98rem; max-width: 620px; margin: 14px auto 0; }
+
+      nav.index {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        margin: 30px auto 6px; max-width: 760px;
+      }
+      nav.index a {
+        display: inline-flex; align-items: center; min-height: 40px;
+        padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--card); color: var(--ink); text-decoration: none;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: .82rem; letter-spacing: .06em;
+      }
+      nav.index a:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+      /* ---------- entries ---------- */
+      article.entry {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: clamp(22px, 4.5vw, 44px);
+        margin-top: 44px; scroll-margin-top: 20px;
+      }
+      .entry-top {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
+      }
+      .codename {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: .8rem; letter-spacing: .08em; font-weight: 700;
+        background: var(--accent); color: #fdf6e7;
+        padding: 5px 12px; border-radius: 6px;
+      }
+      @media (prefers-color-scheme: dark) { .codename { color: #241505; } }
+      .status {
+        font-size: .86rem; color: var(--ink-soft);
+        border: 1px solid var(--line); background: var(--chip-bg);
+        padding: 4px 12px; border-radius: 999px;
+      }
+      h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 2.7rem);
+        line-height: 1.08; margin: 0 0 10px;
+      }
+      .finish-line {
+        font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+        font-size: clamp(1.2rem, 3vw, 1.5rem); color: var(--accent-ink);
+        margin: 0 0 20px; line-height: 1.3;
+      }
+      figure { margin: 0 0 22px; }
+      figure img {
+        width: 100%; height: auto; display: block; border-radius: 8px;
+        border: 1px solid var(--line);
+      }
+      figcaption { font-size: .92rem; color: var(--muted); font-style: italic; margin-top: 8px; }
+      .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+      .duo figure { margin: 0; }
+      .duo img { aspect-ratio: 1 / 2; object-fit: cover; }
+      @media (max-width: 560px) { .duo { gap: 10px; } }
+      .duo-square { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+      .duo-square figure { margin: 0; }
+      .duo-square img { aspect-ratio: 1 / 1; object-fit: cover; }
+      @media (max-width: 560px) { .duo-square { gap: 10px; } }
+
+      h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.35rem; font-weight: 700; margin: 26px 0 8px;
+        padding-bottom: 5px; border-bottom: 1px solid var(--line);
+      }
+      h3:first-of-type { margin-top: 4px; }
+      p { margin: 0 0 12px; }
+      ul { margin: 0 0 12px; padding-left: 1.25em; }
+      li { margin-bottom: 6px; }
+      li::marker { color: var(--accent); }
+      strong { font-weight: 600; }
+      .ratio {
+        font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700;
+        font-size: 1.15em; color: var(--accent-ink); white-space: nowrap;
+      }
+      blockquote.verdict {
+        margin: 20px 0 4px; padding: 16px 20px;
+        background: var(--chip-bg); border-radius: 10px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.35rem; font-style: italic; line-height: 1.3; color: var(--ink);
+      }
+      blockquote.verdict cite {
+        display: block; margin-top: 8px; font-size: .95rem; font-style: normal;
+        font-family: "Newsreader", Georgia, serif; color: var(--muted);
+      }
+
+      /* ---------- palette ---------- */
+      .swatches {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+        gap: 10px; margin: 12px 0 4px;
+      }
+      button.swatch {
+        appearance: none; border: 1px solid var(--line); background: var(--card);
+        border-radius: 10px; padding: 0; overflow: hidden; cursor: pointer;
+        text-align: left; font: inherit; min-height: 44px;
+      }
+      button.swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .sw-color { display: block; height: 44px; border-bottom: 1px solid var(--line); }
+      .sw-meta { display: block; padding: 7px 10px 8px; }
+      .sw-name { display: block; font-size: .86rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
+      .sw-hex {
+        display: block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: .78rem; color: var(--muted); margin-top: 2px;
+      }
+      .swatch-note { font-size: .9rem; color: var(--muted); margin-top: 8px; }
+      .copied-toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(8px);
+        background: var(--ink); color: var(--paper); padding: 9px 18px; border-radius: 999px;
+        font-size: .92rem; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+        z-index: 10;
+      }
+      .copied-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) { .copied-toast { transition: none; } }
+
+      /* ---------- board grid list ---------- */
+      .grid-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; margin: 10px 0 4px; }
+      @media (max-width: 620px) { .grid-list { grid-template-columns: 1fr; } }
+      .grid-item {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+        padding: 8px 2px; border-bottom: 1px dotted var(--line);
+      }
+      .grid-item .g-name { font-weight: 600; }
+      .grid-item .g-count {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: .85rem; color: var(--accent-ink); white-space: nowrap;
+      }
+
+      /* ---------- recipe record & callouts ---------- */
+      .meta-rows { margin: 10px 0 4px; }
+      .meta-row {
+        display: flex; gap: 16px; align-items: baseline;
+        padding: 7px 2px; border-bottom: 1px dotted var(--line);
+      }
+      .meta-row .m-key {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: .76rem; letter-spacing: .07em; color: var(--muted);
+        flex: 0 0 150px;
+      }
+      .meta-row .m-val { flex: 1; }
+      @media (max-width: 560px) {
+        .meta-row { flex-direction: column; gap: 2px; }
+        .meta-row .m-key { flex: none; }
+      }
+      .callout {
+        border: 1px solid var(--line); background: var(--chip-bg);
+        border-radius: 10px; padding: 14px 18px 8px; margin: 18px 0;
+      }
+      .callout h4 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.18rem; font-weight: 700; margin: 0 0 6px;
+      }
+      .callout p { margin-bottom: 8px; }
+      .callout ul { margin-bottom: 8px; }
+      .callout.never { border-color: var(--accent); }
+      .callout.never h4 { color: var(--accent-ink); }
+
+      /* ---------- video section ---------- */
+      .section-head {
+        text-align: center; margin: 68px auto 4px; max-width: 680px;
+        scroll-margin-top: 20px; padding: 0 8px;
+      }
+      .section-head h2 {
+        font-size: clamp(2.2rem, 5.5vw, 3.2rem); margin-bottom: 10px;
+      }
+      .section-head p { color: var(--ink-soft); font-size: 1.08rem; margin: 0 auto 10px; }
+      .section-head .section-note { color: var(--muted); font-size: .96rem; font-style: italic; }
+      figure.video-fig { margin: 0 0 8px; }
+      .video-shell {
+        border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+        background: #120b04; line-height: 0;
+      }
+      .video-shell video {
+        width: 100%; height: auto; display: block; aspect-ratio: 16 / 9;
+        background: #120b04;
+      }
+      .video-meta {
+        display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px;
+      }
+      .video-meta span {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: .78rem; letter-spacing: .05em; color: var(--ink-soft);
+        border: 1px solid var(--line); background: var(--chip-bg);
+        padding: 5px 11px; border-radius: 999px;
+      }
+      .beats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 6px; }
+      @media (max-width: 620px) { .beats { grid-template-columns: 1fr; } }
+      .beat {
+        border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 10px;
+        background: var(--paper);
+      }
+      @media (prefers-color-scheme: dark) { .beat { background: var(--paper-deep); } }
+      .beat .b-label {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: .76rem; letter-spacing: .07em; color: var(--accent-ink); font-weight: 700;
+        display: block; margin-bottom: 6px;
+      }
+      .beat p { margin-bottom: 6px; font-size: .99rem; }
+      .brief-box {
+        border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px 10px;
+        margin: 14px 0; background: var(--chip-bg);
+        font-style: italic; color: var(--ink);
+      }
+      .brief-box p { margin-bottom: 8px; }
+
+      /* ---------- font specimens ---------- */
+      .specimen {
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--paper); padding: 22px 22px 14px; margin: 4px 0 20px;
+      }
+      @media (prefers-color-scheme: dark) { .specimen { background: var(--paper-deep); } }
+      .specimen .sp-name { line-height: 1.1; margin: 0 0 6px; color: var(--ink); }
+      .specimen .sp-line { line-height: 1.35; margin: 0 0 8px; color: var(--ink-soft); }
+      .sp-noto .sp-name { font-family: "Noto Serif", Georgia, serif; font-weight: 600; font-size: clamp(1.7rem, 4.5vw, 2.3rem); }
+      .sp-noto .sp-line { font-family: "Noto Serif", Georgia, serif; font-size: 1.12rem; }
+      .sp-caveat .sp-name { font-family: "Caveat", cursive; font-weight: 700; font-size: clamp(2.4rem, 6.5vw, 3.2rem); }
+      .sp-caveat .sp-line { font-family: "Caveat", cursive; font-weight: 500; font-size: 1.55rem; }
+      .sp-cormorant .sp-name { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: clamp(2rem, 5.5vw, 2.9rem); }
+      .sp-cormorant .sp-line { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.45rem; }
+      .sp-newsreader .sp-name { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: clamp(1.7rem, 4.5vw, 2.3rem); }
+      .sp-newsreader .sp-line { font-family: "Newsreader", Georgia, serif; font-size: 1.12rem; }
+      .sp-andika .sp-name { font-family: "Andika", Verdana, sans-serif; font-weight: 700; font-size: clamp(1.7rem, 4.5vw, 2.3rem); }
+      .sp-andika .sp-line { font-family: "Andika", Verdana, sans-serif; font-size: 1.14rem; }
+      .sp-nunito .sp-name { font-family: "Nunito", Verdana, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 4.5vw, 2.3rem); }
+      .sp-nunito .sp-line { font-family: "Nunito", Verdana, sans-serif; font-weight: 600; font-size: 1.14rem; }
+      .sp-literata .sp-name { font-family: "Literata", Georgia, serif; font-weight: 600; font-size: clamp(1.7rem, 4.5vw, 2.3rem); }
+      .sp-literata .sp-line { font-family: "Literata", Georgia, serif; font-size: 1.12rem; }
+      .sp-greatvibes .sp-name { font-family: "Great Vibes", cursive; font-weight: 400; font-size: clamp(2.4rem, 6.5vw, 3.2rem); }
+      .sp-greatvibes .sp-line { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 1.7rem; }
+      .sp-allura .sp-name { font-family: "Allura", cursive; font-weight: 400; font-size: clamp(2.4rem, 6.5vw, 3.2rem); }
+      .sp-allura .sp-line { font-family: "Allura", cursive; font-weight: 400; font-size: 1.7rem; }
+      .sp-pinyon .sp-name { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(2.2rem, 6vw, 3rem); }
+      .sp-pinyon .sp-line { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 1.6rem; }
+      .sp-imfell .sp-name { font-family: "IM Fell English", Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 6.5vw, 3.4rem); letter-spacing: .01em; }
+      .sp-imfell .sp-line { font-family: "IM Fell English", Georgia, serif; font-weight: 400; font-size: 1.22rem; }
+      .sp-ebgaramond .sp-name { font-family: "EB Garamond", Georgia, serif; font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.6rem); }
+      .sp-ebgaramond .sp-line { font-family: "EB Garamond", Georgia, serif; font-size: 1.2rem; }
+
+      /* grouped font shelves — one live specimen row per face */
+      .shelf { margin: 4px 0 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); overflow: hidden; }
+      @media (prefers-color-scheme: dark) { .shelf { background: var(--paper-deep); } }
+      .shelf-row {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px;
+        padding: 16px 22px 14px;
+      }
+      .shelf-row + .shelf-row { border-top: 1px dotted var(--line); }
+      .shelf-row .sh-face { flex: 1 1 240px; min-width: 0; }
+      .shelf-row .sh-name { display: block; line-height: 1.15; color: var(--ink); }
+      .shelf-row .sh-line { display: block; line-height: 1.3; color: var(--ink-soft); margin-top: 3px; }
+      .shelf-row .sh-note { flex: 0 1 250px; font-size: .94rem; color: var(--muted); }
+      .f-fredoka .sh-name { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.9rem; }
+      .f-fredoka .sh-line { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.05rem; }
+      .f-baloo .sh-name { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.9rem; }
+      .f-baloo .sh-line { font-family: "Baloo 2", sans-serif; font-weight: 600; font-size: 1.05rem; }
+      .f-chewy .sh-name { font-family: "Chewy", cursive; font-weight: 400; font-size: 1.9rem; }
+      .f-chewy .sh-line { font-family: "Chewy", cursive; font-weight: 400; font-size: 1.15rem; }
+      .f-luckiest .sh-name { font-family: "Luckiest Guy", cursive; font-weight: 400; font-size: 1.75rem; letter-spacing: .02em; }
+      .f-luckiest .sh-line { font-family: "Luckiest Guy", cursive; font-weight: 400; font-size: 1rem; letter-spacing: .02em; }
+      .f-patrick .sh-name { font-family: "Patrick Hand", cursive; font-weight: 400; font-size: 1.9rem; }
+      .f-patrick .sh-line { font-family: "Patrick Hand", cursive; font-weight: 400; font-size: 1.15rem; }
+      .f-quicksand .sh-name { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 1.8rem; }
+      .f-quicksand .sh-line { font-family: "Quicksand", sans-serif; font-weight: 500; font-size: 1.05rem; }
+      .f-atkinson .sh-name { font-family: "Atkinson Hyperlegible", sans-serif; font-weight: 700; font-size: 1.8rem; }
+      .f-atkinson .sh-line { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 1.05rem; }
+      .f-lexend .sh-name { font-family: "Lexend", sans-serif; font-weight: 600; font-size: 1.8rem; }
+      .f-lexend .sh-line { font-family: "Lexend", sans-serif; font-weight: 500; font-size: 1.05rem; }
+      .f-gaegu .sh-name { font-family: "Gaegu", cursive; font-weight: 700; font-size: 1.9rem; }
+      .f-gaegu .sh-line { font-family: "Gaegu", cursive; font-weight: 400; font-size: 1.2rem; }
+      .f-fraunces .sh-name { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.9rem; }
+      .f-fraunces .sh-line { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 1.1rem; }
+      .f-spacegrotesk .sh-name { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 1.8rem; }
+      .f-spacegrotesk .sh-line { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 1.05rem; }
+      .f-inter .sh-name { font-family: "Inter", sans-serif; font-weight: 600; font-size: 1.8rem; }
+      .f-inter .sh-line { font-family: "Inter", sans-serif; font-size: 1.05rem; }
+      .f-manrope .sh-name { font-family: "Manrope", sans-serif; font-weight: 700; font-size: 1.8rem; }
+      .f-manrope .sh-line { font-family: "Manrope", sans-serif; font-weight: 500; font-size: 1.05rem; }
+      .f-imfell .sh-name { font-family: "IM Fell English SC", "IM Fell English", Georgia, serif; font-weight: 400; font-size: 1.9rem; }
+      .f-imfell .sh-line { font-family: "IM Fell English SC", "IM Fell English", Georgia, serif; font-weight: 400; font-size: 1.05rem; }
+
+      footer.colophon {
+        margin-top: 52px; text-align: center; color: var(--muted); font-size: .98rem;
+      }
+      footer.colophon .rule-orn { margin-bottom: 14px; }
+      footer.colophon code {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em;
+        color: var(--ink-soft);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="masthead">
+        <div class="rule-orn" aria-hidden="true"><span>❦</span></div>
+        <h1>Art Style Library</h1>
+        <p class="lede">Our twenty-one defined styles, on deck &mdash; still and moving. Say a style&rsquo;s name in a brief and its recipe governs.</p>
+        <p class="deck-note">A style earns its place here only once it is prototype-proven &mdash; a real test piece, not a description. Tap any swatch to copy its hex. Video entries play right on the card &mdash; sound on for the full test.</p>
+        <nav class="index" aria-label="Library contents">
+          <a href="#ds-harlow">DS-HARLOW</a>
+          <a href="#ds-marmalade">DS-MARMALADE</a>
+          <a href="#longlook">LONGLOOK</a>
+          <a href="#eternia-oil">ETERNIA-OIL</a>
+          <a href="#digital-toon">DIGITAL-TOON</a>
+          <a href="#digital-toon-soft">DIGITAL-TOON-SOFT</a>
+          <a href="#snow-cine">SNOW-CINE</a>
+          <a href="#baroque-noir">BAROQUE-NOIR</a>
+          <a href="#neon-gloss">NEON-GLOSS</a>
+          <a href="#wash-ink">WASH-INK</a>
+          <a href="#splash">SPLASH</a>
+          <a href="#cine-toon">CINE-TOON</a>
+          <a href="#gouache">GOUACHE</a>
+          <a href="#softstory">SOFTSTORY</a>
+          <a href="#flatvec">FLATVEC</a>
+          <a href="#anime">ANIME</a>
+          <a href="#vitrail">VITRAIL</a>
+          <a href="#papercut">PAPERCUT</a>
+          <a href="#board-standard">BOARD STANDARD</a>
+          <a href="#cb-line">CB-LINE</a>
+          <a href="#cb-line-gpt">CB-LINE-GPT</a>
+          <a href="#fonts">✒ FONTS</a>
+          <a href="#video">▸ VIDEO</a>
+          <a href="#vid-marmalade">VID-MARMALADE</a>
+        </nav>
+      </header>
+
+      <!-- ============ 1 · DS-HARLOW ============ -->
+      <article class="entry" id="ds-harlow">
+        <div class="entry-top">
+          <span class="codename">DS-HARLOW</span>
+          <span class="status">Harlow finish &middot; Production standard &mdash; <em>Harlow&rsquo;s Accidental Journey</em> + <em>Harlow&rsquo;s Helping Paws</em></span>
+        </div>
+        <h2>Dimensional Storybook &mdash; Harlow Finish</h2>
+        <p class="finish-line">&ldquo;Polished dimensional storybook &mdash; rich color, grouped rounded forms, warm dimensional light.&rdquo;</p>
+
+        <figure>
+          <img src="assets/harlow-portrait.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in the polished dimensional storybook finish" width="1254" height="1254" />
+          <figcaption>Harlow&rsquo;s canonical cast portrait &mdash; the finish every Harlow spread, cast piece and board is governed by.</figcaption>
+        </figure>
+
+        <h3>The core</h3>
+        <p><span class="ratio">65&ndash;75%</span> believable anatomy, recognizable identity and dimensional form, with <span class="ratio">25&ndash;35%</span> tasteful storybook stylization. The finish sits between realistic 3D rendering and watercolor picture-book illustration &mdash; leaning to artwork, not CGI: convincing three-dimensional volume, sculpted-looking form and clean silhouettes, without ever reading as a literal 3D render.</p>
+        <p>The hand is painterly throughout &mdash; polished digital-paint refinement and a warm textured paper feel. One scoping rule, so briefs can&rsquo;t slide: <strong>the watercolor atmosphere, gouache and paper language in this recipe describes the world and the paper only</strong> &mdash; skies, settings, atmosphere, the page itself. It is never a wash laid over a character. Characters are painted in grouped, rounded, dimensionally lit forms, fur in grouped masses &mdash; and the locked character recipe&rsquo;s NEVER list (below) governs every brief written from this card. Detail is selective rather than hyper-detailed: a highly skilled children&rsquo;s-book illustrator painting a dimensional character by hand.</p>
+
+        <h3>Governance</h3>
+        <ul>
+          <li><strong>Governed off the keeper.</strong> Style is held against each spread&rsquo;s original approved keeper frame, attached as the style authority &mdash; never off the latest take, never by description alone.</li>
+          <li><strong>Never chain revisions.</strong> A keeper changes only by a localized edit on the keeper&rsquo;s own pixels, verified with a change map. Each edit-of-an-edit hop drifts glossier and more photographic.</li>
+          <li><strong>Identity wins over stylization.</strong> Preserve the character first; stylize second. Reference priority: original photos, then approved master illustration, board, turnaround, recipe.</li>
+          <li><strong>Whole-frame verdict first</strong> at every gate &mdash; candidate vs keeper side by side; passage crops are not sufficient evidence.</li>
+        </ul>
+
+        <div class="callout never">
+          <h4>Never &mdash; from the locked character recipe</h4>
+          <ul>
+            <li><strong>No watercolor wash on the character.</strong> Wash belongs to the world and the paper, never the figure.</li>
+            <li><strong>No plastic 3D.</strong> No CGI gloss, no literal render look.</li>
+            <li><strong>No photoreal strands.</strong> Fur is grouped masses, never individually rendered hairs.</li>
+          </ul>
+          <p>The wash look is a rejected look, not a variant &mdash; it is what sank Marmalade v1, turned away as &ldquo;too painterly.&rdquo;</p>
+        </div>
+
+        <h3>Palette &mdash; Harlow&rsquo;s board, sampled</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#5A1D06"><span class="sw-color" style="background:#5A1D06"></span><span class="sw-meta"><span class="sw-name">Tail Chocolate</span><span class="sw-hex">#5A1D06</span></span></button>
+          <button class="swatch" data-hex="#612A11"><span class="sw-color" style="background:#612A11"></span><span class="sw-meta"><span class="sw-name">Deep Seal</span><span class="sw-hex">#612A11</span></span></button>
+          <button class="swatch" data-hex="#893D16"><span class="sw-color" style="background:#893D16"></span><span class="sw-meta"><span class="sw-name">Warm Brown</span><span class="sw-hex">#893D16</span></span></button>
+          <button class="swatch" data-hex="#E58944"><span class="sw-color" style="background:#E58944"></span><span class="sw-meta"><span class="sw-name">Caramel Body</span><span class="sw-hex">#E58944</span></span></button>
+          <button class="swatch" data-hex="#FDD9A2"><span class="sw-color" style="background:#FDD9A2"></span><span class="sw-meta"><span class="sw-name">Cream Fur</span><span class="sw-hex">#FDD9A2</span></span></button>
+          <button class="swatch" data-hex="#FAE5D4"><span class="sw-color" style="background:#FAE5D4"></span><span class="sw-meta"><span class="sw-name">White Fur</span><span class="sw-hex">#FAE5D4</span></span></button>
+          <button class="swatch" data-hex="#3CB5F0"><span class="sw-color" style="background:#3CB5F0"></span><span class="sw-meta"><span class="sw-name">Azure Eyes</span><span class="sw-hex">#3CB5F0</span></span></button>
+          <button class="swatch" data-hex="#E77C6A"><span class="sw-color" style="background:#E77C6A"></span><span class="sw-meta"><span class="sw-name">Pink Nose</span><span class="sw-hex">#E77C6A</span></span></button>
+        </div>
+        <p class="swatch-note">Cast background standard: a golden warm-ivory watercolor wash, &asymp; RGB 252, 224, 184, for portraits, full bodies and boards.</p>
+
+        <div class="callout">
+          <h4>Known failures &mdash; don&rsquo;t repeat</h4>
+          <ul>
+            <li><strong>Chained revisions.</strong> Each edit-of-an-edit hop drifts glossier and more photographic. A keeper changes only by a localized edit on the keeper&rsquo;s own pixels, verified with a change map.</li>
+          </ul>
+        </div>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 1, 2026 &mdash; NEVER list and world/paper scoping added on Ravyn&rsquo;s review. v1.0 &middot; Dec 1, 2026 &mdash; library created.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">gpt-image &middot; Sol, medium effort &mdash; as of Dec 1, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">DS-HARLOW-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; &middot; Line weight &mdash; <em>(slot left blank until trim is confirmed)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ 2 · DS-MARMALADE ============ -->
+      <article class="entry" id="ds-marmalade">
+        <div class="entry-top">
+          <span class="codename">DS-MARMALADE</span>
+          <span class="status">Marmalade finish &middot; Production standard &mdash; <em>Marmalade &mdash; The Hero</em>; all 15 spreads locked</span>
+        </div>
+        <h2>Dimensional Storybook &mdash; Marmalade Finish</h2>
+        <p class="finish-line">The same Dimensional Storybook core as the Harlow finish &mdash; warmer, more luminous, golden.</p>
+
+        <figure>
+          <img src="assets/marmalade-s13.jpg" alt="Spread 13 of Marmalade — The Hero: the dusk search, Marmalade on a garden path at apricot dusk while Geoff and Grover search with a lantern" width="1500" height="750" loading="lazy" />
+          <figcaption>Spread 13 (S13-W), the dusk search &mdash; even the book&rsquo;s dusk scenes are painted in warm apricot light.</figcaption>
+        </figure>
+
+        <h3>What makes it its own finish</h3>
+        <p><strong>Temperature:</strong> golden and sunlit &mdash; warm ivory, apricot and honey light throughout. Where the Harlow finish is rich and sculpted, Marmalade runs brighter and more golden.</p>
+        <p><strong>Fur:</strong> silky and luminous &mdash; long fur in smooth flowing masses with light living in it. (The S07 lesson: a re-render that turned the cats wiry and clumped was rejected; S07-K restored the silky hand.)</p>
+        <p><strong>Finish authority:</strong> the book&rsquo;s own keepers govern &mdash; above all <strong>S07-K</strong>, the named finish standard in later briefs, and each spread&rsquo;s own original approved take. Governance is identical to the Harlow finish: govern off the keeper, never chain revisions, edit the original when the original is loved.</p>
+        <p><strong>Wash language, scoped:</strong> as on the Harlow finish card, any watercolor, gouache or paper wording in this finish describes the world and the paper only &mdash; never a wash over the character, whose fur stays silky, grouped and dimensionally lit. The rejected counterexample is this book&rsquo;s own v1, turned away as &ldquo;too painterly.&rdquo; The NEVER list below governs every brief written from this card.</p>
+
+        <div class="callout never">
+          <h4>Never &mdash; from the locked character recipe</h4>
+          <ul>
+            <li><strong>No watercolor wash on the character.</strong> Wash belongs to the world and the paper, never the figure.</li>
+            <li><strong>No plastic 3D.</strong> No CGI gloss, no literal render look.</li>
+            <li><strong>No photoreal strands.</strong> Fur is grouped masses &mdash; silky and flowing here &mdash; never individually rendered hairs.</li>
+          </ul>
+        </div>
+
+        <h3>Brand palette &mdash; from Marmalade&rsquo;s locked board</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#D66A17"><span class="sw-color" style="background:#D66A17"></span><span class="sw-meta"><span class="sw-name">Marmalade Orange</span><span class="sw-hex">#D66A17</span></span></button>
+          <button class="swatch" data-hex="#A84103"><span class="sw-color" style="background:#A84103"></span><span class="sw-meta"><span class="sw-name">Saddle Bronze</span><span class="sw-hex">#A84103</span></span></button>
+          <button class="swatch" data-hex="#8A3503"><span class="sw-color" style="background:#8A3503"></span><span class="sw-meta"><span class="sw-name">Deep Stripe</span><span class="sw-hex">#8A3503</span></span></button>
+          <button class="swatch" data-hex="#F3D4B9"><span class="sw-color" style="background:#F3D4B9"></span><span class="sw-meta"><span class="sw-name">Ruff Cream</span><span class="sw-hex">#F3D4B9</span></span></button>
+          <button class="swatch" data-hex="#FDE6BE"><span class="sw-color" style="background:#FDE6BE"></span><span class="sw-meta"><span class="sw-name">Tail Cream</span><span class="sw-hex">#FDE6BE</span></span></button>
+          <button class="swatch" data-hex="#F3E2D7"><span class="sw-color" style="background:#F3E2D7"></span><span class="sw-meta"><span class="sw-name">White Fur</span><span class="sw-hex">#F3E2D7</span></span></button>
+          <button class="swatch" data-hex="#BA8929"><span class="sw-color" style="background:#BA8929"></span><span class="sw-meta"><span class="sw-name">Eyes</span><span class="sw-hex">#BA8929</span></span></button>
+          <button class="swatch" data-hex="#E3A28E"><span class="sw-color" style="background:#E3A28E"></span><span class="sw-meta"><span class="sw-name">Nose</span><span class="sw-hex">#E3A28E</span></span></button>
+        </div>
+        <p class="swatch-note">Cast background standard: the same golden warm-ivory wash, &asymp; RGB 252, 224, 184, as the Harlow books.</p>
+
+        <div class="callout">
+          <h4>Known failures &mdash; don&rsquo;t repeat</h4>
+          <ul>
+            <li><strong>S07 wiry fur.</strong> A re-render turned the cats wiry and clumped and was rejected; S07-K restored the silky hand and stands as the finish standard.</li>
+            <li><strong>S10 re-render spent the charm.</strong> Re-rendering a loved take loses what made it loved &mdash; edit the original&rsquo;s pixels instead.</li>
+            <li><strong>Chained revisions</strong> drift glossier and more photographic with every hop &mdash; govern off the keeper, never the latest take.</li>
+          </ul>
+        </div>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 1, 2026 &mdash; NEVER list, world/paper scoping, known failures and print slot added on Ravyn&rsquo;s review. v1.0 &middot; Dec 1, 2026 &mdash; library created.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">gpt-6.1-sol &middot; medium effort &mdash; as of Dec 1, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">DS-MARMALADE-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; &middot; Line weight &mdash; <em>(slot left blank until Jon confirms Marmalade trim)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ 3 · LONGLOOK ============ -->
+      <article class="entry" id="longlook">
+        <div class="entry-top">
+          <span class="codename">LONGLOOK</span>
+          <span class="status">Prototype-proven Dec 1, 2026 &mdash; candidate style for a future book</span>
+        </div>
+        <h2>Long Look Gouache</h2>
+        <p class="finish-line">Angular gouache caricature &mdash; understated and cinematic.</p>
+
+        <div class="duo">
+          <figure>
+            <img src="assets/longlook-indigo.jpg" alt="Marmalade the orange cat painted in Long Look gouache against a deep indigo field with dry-brushed edges" width="887" height="1774" loading="lazy" />
+            <figcaption>Marmalade on the indigo field &mdash; the poster of the two.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/longlook-ochre.jpg" alt="Marmalade the orange cat painted in Long Look gouache against an ochre gold field with dry-brushed edges" width="887" height="1774" loading="lazy" />
+            <figcaption>Marmalade on the ochre field &mdash; warmer, softer, more book plate.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Style DNA</h3>
+        <ul>
+          <li><strong>Medium:</strong> opaque gouache, visibly dry-brushed. Paint sits on the paper; strokes stay legible &mdash; no airbrush blend, no photographic softness.</li>
+          <li><strong>Faces by planes, not distortion:</strong> sharp cheekbones, a strong brow ridge, elongated noble proportions, faceted into flat lit planes and flat shadow planes.</li>
+          <li><strong>Shadows are shapes:</strong> bold graphic shadow shapes with hard edges; halftones built from fine parallel hatching, especially around the eyes and in hair or fur.</li>
+          <li><strong>One bold flat color field per portrait</strong>, painted as a rough rectangle whose dry-brushed edges feather and break, revealing the warm ivory paper on all sides. The paper edge is part of the design, never cropped away. Each subject in a series gets their own field color.</li>
+          <li><strong>Composition:</strong> close-cropped head-and-chest portrait filling a tall vertical frame; gaze off past the viewer. No props, no scenery, no text. The register is the long look itself &mdash; calm, steady, quietly heroic.</li>
+          <li><strong>Animals translate by planes:</strong> fur becomes bold interlocking brush shapes with faceted shadow planes, while identity anchors &mdash; markings, blaze, eye color, nose color &mdash; carry across exactly from the canonical portrait. Never humanized, never cartooned.</li>
+        </ul>
+
+        <figure>
+          <img src="assets/longlook-scene.jpg" alt="Spread 13, the dusk search, repainted in Long Look gouache: brush-plane violet sky and long graphic lantern shadows" width="1774" height="887" loading="lazy" />
+          <figcaption>The scene test: Spread 13 repainted from the locked S13-W keeper. The style stretches to full scenes &mdash; brush-plane skies, long graphic shadows from the lantern, faceted faces, even the placard letter-perfect. The trade: scenes read flatter, more poster than dimensional.</figcaption>
+        </figure>
+
+        <h3>Palette &mdash; measured from the prototypes</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#1D2C53"><span class="sw-color" style="background:#1D2C53"></span><span class="sw-meta"><span class="sw-name">Indigo Field</span><span class="sw-hex">#1D2C53</span></span></button>
+          <button class="swatch" data-hex="#D58417"><span class="sw-color" style="background:#D58417"></span><span class="sw-meta"><span class="sw-name">Ochre Field</span><span class="sw-hex">#D58417</span></span></button>
+          <button class="swatch" data-hex="#FEE1B2"><span class="sw-color" style="background:#FEE1B2"></span><span class="sw-meta"><span class="sw-name">Ivory Paper</span><span class="sw-hex">#FEE1B2</span></span></button>
+        </div>
+        <p class="swatch-note">The indigo field gives the strongest contrast for orange subjects; ochre is warm-on-warm and softer. Proven on Marmalade portraits (indigo + ochre) plus the full scene repaint above. A full book in this style is still untested &mdash; prototype spreads before committing. Natural fit: a portrait-gallery book, a cover, or chapter plates.</p>
+
+        <blockquote class="verdict">
+          &ldquo;Love it &mdash; maybe next book we use this style.&rdquo;
+          <cite>&mdash; Jon&rsquo;s verdict, Dec 1, 2026</cite>
+        </blockquote>
+
+        <div class="callout">
+          <h4>Known failures &mdash; don&rsquo;t repeat</h4>
+          <ul>
+            <li><strong>Scenes read flatter.</strong> The style stretches to full scenes, but they land poster-like rather than dimensional &mdash; budget for that trade before committing a whole book to it.</li>
+          </ul>
+        </div>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 1, 2026 &mdash; recipe record and known-failure note added on Ravyn&rsquo;s review. v1.0 &middot; Dec 1, 2026 &mdash; recipe saved; portraits and scene test proven.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">gpt-6.1-sol &middot; medium effort &mdash; as of Dec 1, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">LONGLOOK-&hellip;</span></div>
+        </div>
+      </article>
+
+      <!-- ============ ETERNIA-OIL ============ -->
+      <article class="entry" id="eternia-oil">
+        <div class="entry-top">
+          <span class="codename">ETERNIA-OIL</span>
+          <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait + full body, Jon&rsquo;s ask</span>
+        </div>
+        <h2>Eternia Oil &mdash; Painterly Fantasy Oil</h2>
+        <p class="finish-line">&ldquo;1970s pulp-fantasy oil painting &mdash; heavy impasto, sculpted brushwork and an epic, legendary vibe. The paint handling is the style, not the darkness: light, ground and palette can go bright or dark.&rdquo;</p>
+
+        <div class="duo-square">
+          <figure>
+            <img src="assets/eternia-portrait.jpg" alt="Harlow the seal-point Ragdoll cat repainted in Eternia Oil: close portrait in thick oil paint against a near-black olive ground, golden shaft light raking across her cream ruff, vivid azure eyes" width="1254" height="1254" loading="lazy" />
+            <figcaption>The close portrait &mdash; from Harlow&rsquo;s design portrait. Same blaze, same azure eyes and pink nose, now in sculpted oil: the ruff becomes a glowing mane of cream impasto strokes.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/eternia-full.jpg" alt="Harlow sitting full-body in Eternia Oil: thick painterly fur, dark chocolate plume tail, white mitts and cream ruff lit by a golden shaft against a dark stone-like ground" width="1254" height="1254" loading="lazy" />
+            <figcaption>The full body &mdash; from Harlow&rsquo;s design full-body. Mitts, plume tail and sitting pose carried across exactly; only the paint, light and ground changed.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Where it came from</h3>
+        <p>Jon found three dark pulp-fantasy paintings of He-Man characters &mdash; a hooded skull figure, an armored brute, a sorceress in black armor &mdash; painted in a Frazetta-school oil style, and wanted to see Harlow in that art and design feel. Those paintings are used <strong>strictly as technique and mood references</strong>: their painterly handling &mdash; the impasto, the sculpted stroke, the epic vibe &mdash; transfers; their darkness and golden-ray lighting were their setting, not a rule for ours. Their characters, armor, weapons and costumes never transfer. Harlow&rsquo;s two design images (portrait + full body) were attached as the identity authority on both runs.</p>
+
+        <h3>Style DNA</h3>
+        <ul>
+          <li><strong>Medium &mdash; the non-negotiable core:</strong> oil on canvas, worked thick. Visible palette-knife and bristle strokes everywhere; fur, form and light are sculpted out of paint. The texture is part of the image, never smoothed away. No airbrush, no digital softness. This handling &mdash; the stroke, the impasto, the painterly vibe &mdash; is what defines the style.</li>
+          <li><strong>Light &mdash; flexible:</strong> the proving portraits used one dramatic shaft of warm golden light raking in from a high corner, with deep shadow and amber rim light on fur tips, ears and tail. That chiaroscuro mode is proven, not required. Daylight, open shade, a bright interior or a soft overcast sky are all in-style, so long as the light is still modeled in thick, directional paint and the form reads sculpted.</li>
+          <li><strong>Background &mdash; flexible:</strong> the proving portraits used a near-black olive-charcoal ground, loosely brushed, sometimes reading as a dark stone hall. Also proven as an option, not a rule. Grounds can be light, mid-tone, warm, cool, interior or landscape &mdash; kept loosely brushed and painterly, never photoreal scenery.</li>
+          <li><strong>Palette &mdash; follows the light:</strong> in the dark mode, earthy and deep &mdash; charcoal-olive grounds, burnt browns, antique golds, subject colors richer than life. In a brighter mode the same richness carries over: saturated, warm-leaning color laid in opaque strokes, never thin, washed-out or pastel-flat.</li>
+          <li><strong>Register:</strong> epic and noble &mdash; the subject painted like a legend, whatever the subject is. The subject itself keeps its true nature. The legend feeling comes from paint, scale and gaze, not from darkness and not from changing the character.</li>
+          <li><strong>Composition (proven):</strong> square portraits &mdash; a head-and-shoulders close portrait, or a full-body sitting portrait with the subject large in frame. A lifted, upward gaze sells the heroic register. Brighter, fuller scenes are untested &mdash; prototype first, holding the stroke and impasto constant while the light changes.</li>
+        </ul>
+        <p><strong>Jon&rsquo;s clarification, Dec 20, 2026:</strong> it doesn&rsquo;t have to be dark with golden rays &mdash; the paint, the vibe and the stroke are exactly what he likes. Darkness was the references&rsquo; setting, not the style&rsquo;s rule.</p>
+
+        <h3>How Harlow translates into it</h3>
+        <ul>
+          <li><strong>Identity anchors survive unchanged</strong> &mdash; seal-point markings, white blaze, azure eyes, pink nose, cream ruff, white mitts and the dark plume tail carry exactly from the design images. Both proving runs held identity on the first pass.</li>
+          <li><strong>Fur becomes sculpted paint:</strong> long fur reads as thick, directional impasto strokes with lit edges; in the dark portraits the ruff becomes a glowing mane of cream strokes under the shaft light, in brighter light the same mass becomes sun- or sky-lit sculpted strokes. Mass and direction stay true &mdash; individual soft strands go.</li>
+          <li><strong>The animal stays an animal</strong> &mdash; sweet, regal expression intact. No fangs, no snarl, no armor, no costume, nothing humanoid.</li>
+          <li><strong>Blue eyes are the jewel of this style:</strong> kept vivid azure, they carry the painting in any light &mdash; igniting against a dark ground the way the references&rsquo; glowing accents do, or reading as the clear cool note in a bright, warm painting.</li>
+        </ul>
+
+        <div class="callout never">
+          <h4>Never &mdash; from the locked recipe</h4>
+          <ul>
+            <li><strong>No characters, armor, weapons or props from the style references</strong> &mdash; technique only, always. Every brief opens with the guard line: use the dark fantasy paintings <em>only</em> as style references for technique, lighting and mood.</li>
+            <li><strong>No soft digital blending or photographic finish</strong> &mdash; the impasto and the visible stroke <em>are</em> the style.</li>
+            <li><strong>No changing the subject&rsquo;s nature to match the mood:</strong> no fangs, snarls, scars or villain edits on a sweet character.</li>
+            <li><strong>No locking the style to darkness:</strong> a deep ground and a golden shaft are one proven mode, not a requirement. A brief that forces dark + gold rays when the scene wants daylight has missed the style &mdash; hold the paint handling, free the light.</li>
+          </ul>
+        </div>
+
+        <h3>Palette &mdash; measured from the prototypes</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#14110B"><span class="sw-color" style="background:#14110B"></span><span class="sw-meta"><span class="sw-name">Ground Charcoal</span><span class="sw-hex">#14110B</span></span></button>
+          <button class="swatch" data-hex="#403621"><span class="sw-color" style="background:#403621"></span><span class="sw-meta"><span class="sw-name">Olive Shadow</span><span class="sw-hex">#403621</span></span></button>
+          <button class="swatch" data-hex="#C98F2E"><span class="sw-color" style="background:#C98F2E"></span><span class="sw-meta"><span class="sw-name">Antique Gold</span><span class="sw-hex">#C98F2E</span></span></button>
+          <button class="swatch" data-hex="#E8A33D"><span class="sw-color" style="background:#E8A33D"></span><span class="sw-meta"><span class="sw-name">Shaft Gold</span><span class="sw-hex">#E8A33D</span></span></button>
+          <button class="swatch" data-hex="#E6DBC2"><span class="sw-color" style="background:#E6DBC2"></span><span class="sw-meta"><span class="sw-name">Ruff Cream, Lit</span><span class="sw-hex">#E6DBC2</span></span></button>
+          <button class="swatch" data-hex="#4A2E1B"><span class="sw-color" style="background:#4A2E1B"></span><span class="sw-meta"><span class="sw-name">Seal Points, Shadow</span><span class="sw-hex">#4A2E1B</span></span></button>
+          <button class="swatch" data-hex="#7A4A22"><span class="sw-color" style="background:#7A4A22"></span><span class="sw-meta"><span class="sw-name">Seal Points, Lit</span><span class="sw-hex">#7A4A22</span></span></button>
+          <button class="swatch" data-hex="#1A8FE0"><span class="sw-color" style="background:#1A8FE0"></span><span class="sw-meta"><span class="sw-name">Azure Eyes</span><span class="sw-hex">#1A8FE0</span></span></button>
+        </div>
+        <p class="swatch-note">Measured from the two dark-mode prototypes: ground runs deep olive-charcoal, #14110B&ndash;#403621; lit fur highlights run antique gold to shaft gold, hottest edges near-white gold. Harlow&rsquo;s azure stays the one cool note. These hexes describe that proven mode &mdash; a brighter brief keeps the same rich, opaque color handling and re-samples its palette from its own prototype. This finish does <strong>not</strong> replace the locked DS-HARLOW storybook style of the books &mdash; it is an on-deck alternate for portraits, covers and side pieces, and Jon&rsquo;s leaning for the next new book. Natural fit: a &ldquo;legends&rdquo; portrait series, an alternate cover, chapter plates, or a dramatic poster &mdash; in dark or bright light. Scenes and multi-character work are untested &mdash; prototype first; in dark mode expect the ground to swallow small background detail. On a dark ground, keep type large display in antique gold or cream.</p>
+
+        <div class="callout">
+          <h4>Known limits &mdash; from the proving runs</h4>
+          <ul>
+            <li><strong>None observed on the two proving runs</strong> &mdash; portrait and full body both passed identity + style on the first pass, Dec 20, 2026, in the dark mode.</li>
+            <li><strong>Untested:</strong> bright / daylight mode, scenes, multi-character compositions, and other species. Prototype before committing &mdash; hold the impasto and stroke constant and vary only the light, so the bright test proves the handling, not a new style.</li>
+          </ul>
+        </div>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 20, 2026 &mdash; Jon&rsquo;s clarification: darkness and golden rays are optional; the paint handling, vibe and stroke define the style. v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow (portrait + full body) and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex lane &middot; gpt-6.1-sol, medium effort &mdash; identity image attached full-size + 2 style refs attached (style only), as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">ETERNIA-OIL-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ DIGITAL-TOON ============ -->
+      <article class="entry" id="digital-toon">
+        <div class="entry-top">
+          <span class="codename">DIGITAL-TOON</span>
+          <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait, Jon-approved</span>
+        </div>
+        <h2>Digital Toon &mdash; Gloss</h2>
+        <p class="finish-line">&ldquo;Born on a computer &mdash; smooth digital gradients, glossy luminous highlights and eyes like polished glass. Modern game-art energy, no paint texture anywhere.&rdquo;</p>
+
+        <figure>
+          <img src="assets/digital-toon.jpg" alt="Harlow the seal-point Ragdoll cat as a glossy digital cartoon: smooth gradient shading, glowing golden rim light tracing her fur, sleek stylized tufts and big polished-glass azure eyes against a warm golden glow" width="1254" height="1254" loading="lazy" />
+          <figcaption>The proving portrait &mdash; Harlow&rsquo;s canonical portrait re-rendered fully digital: gradient shading, rim light and glass eyes, with the blaze, pink nose and cream ruff carried across exactly.</figcaption>
+        </figure>
+
+        <h3>Where it came from</h3>
+        <p>Jon asked for a cel-shaded cartoon Harlow. The first take &mdash; flat cel color, hard-edged shadow shapes, bold ink outlines &mdash; landed <strong>too generic</strong>, Saturday-morning rather than hers. The fix Jon named was &ldquo;more computerized and digital,&rdquo; and this is that take: the cartoon rebuilt as native digital illustration. Jon kept it as an option on sight, and its dialed-back sibling (DIGITAL-TOON-SOFT, next card) joins it &mdash; he liked both.</p>
+
+        <h3>Style DNA</h3>
+        <ul>
+          <li><strong>Born digital:</strong> smooth gradient shading throughout &mdash; tones melt into each other with no hard cel steps, no visible brushstroke and no paper or canvas texture. The opposite pole from ETERNIA-OIL&rsquo;s impasto.</li>
+          <li><strong>Gloss is the signature:</strong> luminous highlights on fur and ears, a glowing rim light tracing the silhouette &mdash; ears, cheek fluff, ruff edge &mdash; and eyes like polished glass: oversized, glossy, lit with bright catchlights.</li>
+          <li><strong>Fur as sleek tufts:</strong> long fur drawn as smooth, stylized locks with soft internal gradients &mdash; sculpted and clean, never strand-by-strand, never painterly.</li>
+          <li><strong>Ground:</strong> a simple warm gradient glow behind the subject &mdash; the proving portrait runs golden. The subject sits large in frame; no scenery, no props.</li>
+          <li><strong>Register:</strong> modern game art / digital illustration &mdash; bright, polished, a little larger than life, while the character stays sweet and recognizably herself.</li>
+        </ul>
+
+        <h3>How Harlow translates into it</h3>
+        <ul>
+          <li><strong>Identity anchors survive unchanged</strong> &mdash; seal-point mask, white blaze, azure eyes, pink nose, cream ruff and caramel cheeks carry exactly from the canonical portrait; the proving run held them on the first pass.</li>
+          <li><strong>The eyes go glass:</strong> bigger, glossier and more luminous than life &mdash; the style&rsquo;s one deliberate exaggeration, and it stays inside her real azure.</li>
+          <li><strong>The ruff becomes smooth sculpted locks</strong> with light glowing through the edges &mdash; mass and direction true, individual strands gone.</li>
+        </ul>
+
+        <div class="callout never">
+          <h4>Never &mdash; from the locked recipe</h4>
+          <ul>
+            <li><strong>No flat cel tones or ink outlines</strong> &mdash; that was take one, set aside as too generic. This style shades in gradients or not at all.</li>
+            <li><strong>No painterly texture:</strong> no impasto, no brush marks, no paper grain &mdash; the surface stays digitally smooth.</li>
+            <li><strong>No photoreal fur:</strong> sleek grouped tufts only, never rendered strands.</li>
+            <li><strong>No gloss without the identity reference attached</strong> &mdash; unanchored, this finish slides toward generic game splash art. Harlow&rsquo;s canonical portrait governs every run.</li>
+          </ul>
+        </div>
+
+        <h3>Palette &mdash; measured from the prototype</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#FCC07C"><span class="sw-color" style="background:#FCC07C"></span><span class="sw-meta"><span class="sw-name">Ground Glow</span><span class="sw-hex">#FCC07C</span></span></button>
+          <button class="swatch" data-hex="#00AEFD"><span class="sw-color" style="background:#00AEFD"></span><span class="sw-meta"><span class="sw-name">Iris Azure</span><span class="sw-hex">#00AEFD</span></span></button>
+          <button class="swatch" data-hex="#8B4222"><span class="sw-color" style="background:#8B4222"></span><span class="sw-meta"><span class="sw-name">Seal Mask</span><span class="sw-hex">#8B4222</span></span></button>
+          <button class="swatch" data-hex="#E1894B"><span class="sw-color" style="background:#E1894B"></span><span class="sw-meta"><span class="sw-name">Cheek Caramel</span><span class="sw-hex">#E1894B</span></span></button>
+          <button class="swatch" data-hex="#F4C9B1"><span class="sw-color" style="background:#F4C9B1"></span><span class="sw-meta"><span class="sw-name">Ruff Cream</span><span class="sw-hex">#F4C9B1</span></span></button>
+          <button class="swatch" data-hex="#C65751"><span class="sw-color" style="background:#C65751"></span><span class="sw-meta"><span class="sw-name">Nose Rose</span><span class="sw-hex">#C65751</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the proving portrait: a warm golden ground, the iris running brighter and more electric than the storybook azure, seal and caramel warmed up under the glow. Pick this card or its soft sibling per piece &mdash; don&rsquo;t mix the two finishes inside one piece.</p>
+
+        <blockquote class="verdict">
+          &ldquo;I do really like that and that can be an option.&rdquo;
+          <cite>&mdash; Jon&rsquo;s verdict, Dec 20, 2026</cite>
+        </blockquote>
+
+        <div class="callout">
+          <h4>Known limits &mdash; from the proving run</h4>
+          <ul>
+            <li><strong>Portrait only so far</strong> &mdash; full body, scenes and multi-character work are untested. Prototype before committing a piece.</li>
+            <li><strong>Gloss drifts generic fast</strong> without the identity portrait attached &mdash; see the NEVER list.</li>
+          </ul>
+        </div>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow&rsquo;s portrait and added to the library at Jon&rsquo;s ask, alongside its soft sibling.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Trinity image lane &middot; Harlow&rsquo;s canonical portrait attached as identity authority &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">DIGITAL-TOON-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ DIGITAL-TOON-SOFT ============ -->
+      <article class="entry" id="digital-toon-soft">
+        <div class="entry-top">
+          <span class="codename">DIGITAL-TOON-SOFT</span>
+          <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait, Jon-approved alongside DIGITAL-TOON</span>
+        </div>
+        <h2>Digital Toon &mdash; Soft</h2>
+        <p class="finish-line">&ldquo;The same digital toon, dialed back a notch &mdash; gloss down, shapes cleaner, shading in soft simple steps. It sits right between the flat cel take and the full gloss.&rdquo;</p>
+
+        <figure>
+          <img src="assets/digital-toon-soft.jpg" alt="Harlow the seal-point Ragdoll cat as a soft digital cartoon: clean broad fur tufts, gentle stepped shading, calm sheen and bright azure eyes against a warm cream-gold ground" width="1254" height="1254" loading="lazy" />
+          <figcaption>The dialed-back proving portrait &mdash; same pose and identity as the gloss take, with the shine turned down and every shape simplified a step.</figcaption>
+        </figure>
+
+        <h3>Where it came from</h3>
+        <p>When the gloss take (DIGITAL-TOON, previous card) landed, Jon liked it and asked to see it dialed back a notch. This is that version: less gloss, cleaner shapes, simpler shading &mdash; and when both were on the table he kept both. The two cards are siblings, not rivals: full gloss for sparkle, soft for calm.</p>
+
+        <h3>Style DNA</h3>
+        <ul>
+          <li><strong>Soft stepped shading:</strong> two or three gentle value steps instead of continuous gradients &mdash; soft-edged, never the hard shapes of flat cel.</li>
+          <li><strong>Cleaner, simpler shapes:</strong> fur in broad, clean tufts with minimal internal detail; the silhouette does the work.</li>
+          <li><strong>Gloss restrained:</strong> a gentle sheen on the fur, no glowing rim light; the eyes stay bright azure but calm &mdash; lit, not lacquered.</li>
+          <li><strong>Still unmistakably digital:</strong> smooth, vector-clean edges throughout &mdash; no brush texture, no paper grain, no ink outline.</li>
+          <li><strong>Ground:</strong> the same simple warm glow as the gloss take, a touch lighter &mdash; subject large in frame, no scenery.</li>
+        </ul>
+
+        <h3>How Harlow translates into it</h3>
+        <ul>
+          <li><strong>Identity anchors survive unchanged</strong> &mdash; seal-point mask, white blaze, azure eyes, pink nose and cream ruff carry exactly from the canonical portrait, as on the gloss take.</li>
+          <li><strong>The ruff simplifies</strong> into broad overlapping cream tufts &mdash; the softest, calmest read of her in the whole library.</li>
+          <li><strong>Expression stays gentle:</strong> the dialed-back finish suits quiet, sweet moments better than heroic ones &mdash; for drama, reach for the gloss sibling or ETERNIA-OIL.</li>
+        </ul>
+
+        <div class="callout never">
+          <h4>Never &mdash; from the locked recipe</h4>
+          <ul>
+            <li><strong>No sliding back up to full gloss</strong> &mdash; glowing rim light and lacquered shine belong to DIGITAL-TOON. If a take comes back glossy, it&rsquo;s the wrong sibling.</li>
+            <li><strong>No hard cel edges or ink outlines</strong> &mdash; the steps stay soft; the flat take was already set aside as too generic.</li>
+            <li><strong>No painterly texture</strong> &mdash; no impasto, brush marks or paper grain, same as its sibling.</li>
+            <li><strong>No mixing the siblings inside one piece</strong> &mdash; pick gloss or soft per piece and hold it.</li>
+          </ul>
+        </div>
+
+        <h3>Palette &mdash; measured from the prototype</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#FED192"><span class="sw-color" style="background:#FED192"></span><span class="sw-meta"><span class="sw-name">Ground Glow</span><span class="sw-hex">#FED192</span></span></button>
+          <button class="swatch" data-hex="#30A1E5"><span class="sw-color" style="background:#30A1E5"></span><span class="sw-meta"><span class="sw-name">Iris Azure</span><span class="sw-hex">#30A1E5</span></span></button>
+          <button class="swatch" data-hex="#884523"><span class="sw-color" style="background:#884523"></span><span class="sw-meta"><span class="sw-name">Seal Mask</span><span class="sw-hex">#884523</span></span></button>
+          <button class="swatch" data-hex="#F0A26A"><span class="sw-color" style="background:#F0A26A"></span><span class="sw-meta"><span class="sw-name">Cheek Caramel</span><span class="sw-hex">#F0A26A</span></span></button>
+          <button class="swatch" data-hex="#F8D9C4"><span class="sw-color" style="background:#F8D9C4"></span><span class="sw-meta"><span class="sw-name">Ruff Cream</span><span class="sw-hex">#F8D9C4</span></span></button>
+          <button class="swatch" data-hex="#E58373"><span class="sw-color" style="background:#E58373"></span><span class="sw-meta"><span class="sw-name">Nose Rose</span><span class="sw-hex">#E58373</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the proving portrait: the same warm family as the gloss take, run a shade lighter and softer across the board &mdash; ground, caramel and ruff all lift, and the iris settles from electric to clear azure.</p>
+
+        <blockquote class="verdict">
+          &ldquo;I like both of those so add both.&rdquo;
+          <cite>&mdash; Jon&rsquo;s verdict, Dec 20, 2026</cite>
+        </blockquote>
+
+        <div class="callout">
+          <h4>Known limits &mdash; from the proving run</h4>
+          <ul>
+            <li><strong>Portrait only so far</strong> &mdash; full body, scenes and multi-character work are untested, same as its sibling. Prototype first.</li>
+            <li><strong>The middle can drift either way</strong> &mdash; a take that comes back glossier or flatter than this prototype has left the style; re-check against the proving portrait.</li>
+          </ul>
+        </div>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow&rsquo;s portrait and added to the library at Jon&rsquo;s ask, alongside DIGITAL-TOON.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Trinity image lane &middot; Harlow&rsquo;s canonical portrait attached as identity authority &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">DIGITAL-TOON-SOFT-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ SNOW-CINE ============ -->
+      <article class="entry" id="snow-cine">
+        <div class="entry-top">
+          <span class="codename">SNOW-CINE</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Figure Photography &middot; Selective Color &middot; Codex Lane</span>
+        </div>
+        <h2>SNOW-CINE &mdash; Cinematic Photorealism</h2>
+        <p class="finish-line">&ldquo;Cinematic photorealism &mdash; the high-end figure-photography look.&rdquo;</p>
+
+        <figure>
+          <img src="assets/snow-cine.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in cinematic photorealism: hyper-detailed fur dusted with snow, falling snow and bokeh against a cold desaturated blue-gray world, wearing nothing" width="1254" height="1254" loading="lazy" />
+          <figcaption>The clean master &mdash; Harlow natural in falling snow, nothing worn. She herself is the one living color in the cold, desaturated frame.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>Cinematic photorealism &mdash; the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject herself &mdash; Harlow&rsquo;s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant &mdash; props never bake into the style. Sourced from Jon&rsquo;s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces.</p>
+
+        <figure style="max-width:520px; margin-left:auto; margin-right:auto;">
+          <img src="assets/snow-cine-scarf.jpg" alt="Showcase variant: Harlow in cinematic photorealism in falling snow, wearing a deep-green knitted scarf with white pom-poms" width="1254" height="1254" loading="lazy" />
+          <figcaption>Showcase variant &mdash; Harlow wearing a deep-green knitted scarf with white pom-poms. The scarf is a per-image prop choice, not part of the style.</figcaption>
+        </figure>
+
+        <h3>Palette &mdash; sampled from the clean master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#1f2222"><span class="sw-color" style="background:#1f2222"></span><span class="sw-meta"><span class="sw-name">Storm Charcoal</span><span class="sw-hex">#1f2222</span></span></button>
+          <button class="swatch" data-hex="#4c4643"><span class="sw-color" style="background:#4c4643"></span><span class="sw-meta"><span class="sw-name">Weathered Taupe</span><span class="sw-hex">#4c4643</span></span></button>
+          <button class="swatch" data-hex="#a79e98"><span class="sw-color" style="background:#a79e98"></span><span class="sw-meta"><span class="sw-name">Snow Gray</span><span class="sw-hex">#a79e98</span></span></button>
+          <button class="swatch" data-hex="#746e6b"><span class="sw-color" style="background:#746e6b"></span><span class="sw-meta"><span class="sw-name">Cold Stone</span><span class="sw-hex">#746e6b</span></span></button>
+          <button class="swatch" data-hex="#928176"><span class="sw-color" style="background:#928176"></span><span class="sw-meta"><span class="sw-name">Warm Fur Tan</span><span class="sw-hex">#928176</span></span></button>
+          <button class="swatch" data-hex="#c6c1be"><span class="sw-color" style="background:#c6c1be"></span><span class="sw-meta"><span class="sw-name">Snowlight</span><span class="sw-hex">#c6c1be</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the clean master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow (clean master + scarf showcase variant) and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">SNOW-CINE-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">SNOW-CINE.md &middot; snow-cine-clean-harlow-portrait.png (master) &middot; snow-cine-harlow-portrait.png (scarf variant) &middot; snow-cine-clean-portrait.txt &middot; snow-cine-portrait.txt &middot; refs/ref-snowcine-1..3.jpg</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ BAROQUE-NOIR ============ -->
+      <article class="entry" id="baroque-noir">
+        <div class="entry-top">
+          <span class="codename">BAROQUE-NOIR</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Glossy Digital Paint &middot; Gold Filigree &middot; Codex Lane</span>
+        </div>
+        <h2>BAROQUE-NOIR &mdash; Dark Baroque Maximalism</h2>
+        <p class="finish-line">&ldquo;Dark baroque maximalism in glossy digital paint &mdash; ornament is the point.&rdquo;</p>
+
+        <figure>
+          <img src="assets/baroque-noir.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in dark baroque maximalism: framed and wreathed by elaborate molten-gold filigree scrollwork with luminous azure-blue ribbons of light swirling through it, against a black void with drifting sparkle dust" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow framed by molten-gold filigree with azure-blue ribbons of light. The ornament surrounds her, never touches her; she stays natural and clear at the center of it.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>Dark baroque maximalism in glossy digital paint &mdash; ornament is the point. Elaborate molten-gold filigree scrollwork frames and wreathes the subject, ribbons of luminous energy swirl through it like liquid silk, and everything carries a lacquered, hyper-detailed finish against a black void with drifting sparkle dust. The subject herself stays natural and clear &mdash; the ornament surrounds her, never touches her. The ribbon color is a dial, not the style: the source references (Jon&rsquo;s Darth Vader portraits) ran red, but at Jon&rsquo;s direction the master runs azure, the color of Harlow&rsquo;s eyes. Eternia Oil&rsquo;s glossy cousin &mdash; polished lacquer and jeweler&rsquo;s gold instead of matte impasto. A covers-and-posters style, the most dramatic finish in the library; too dense for book interiors.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#0f1217"><span class="sw-color" style="background:#0f1217"></span><span class="sw-meta"><span class="sw-name">Void Black</span><span class="sw-hex">#0f1217</span></span></button>
+          <button class="swatch" data-hex="#633516"><span class="sw-color" style="background:#633516"></span><span class="sw-meta"><span class="sw-name">Deep Bronze</span><span class="sw-hex">#633516</span></span></button>
+          <button class="swatch" data-hex="#c6814f"><span class="sw-color" style="background:#c6814f"></span><span class="sw-meta"><span class="sw-name">Molten Gold</span><span class="sw-hex">#c6814f</span></span></button>
+          <button class="swatch" data-hex="#f3d2af"><span class="sw-color" style="background:#f3d2af"></span><span class="sw-meta"><span class="sw-name">Champagne Fur</span><span class="sw-hex">#f3d2af</span></span></button>
+          <button class="swatch" data-hex="#c5ae96"><span class="sw-color" style="background:#c5ae96"></span><span class="sw-meta"><span class="sw-name">Pale Gilt</span><span class="sw-hex">#c5ae96</span></span></button>
+          <button class="swatch" data-hex="#7f6853"><span class="sw-color" style="background:#7f6853"></span><span class="sw-meta"><span class="sw-name">Aged Brass</span><span class="sw-hex">#7f6853</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">BAROQUE-NOIR-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">BAROQUE-NOIR.md &middot; baroque-harlow-portrait.png &middot; baroque-portrait.txt &middot; refs/ref-baroque-1..3.jpg</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ NEON-GLOSS ============ -->
+      <article class="entry" id="neon-gloss">
+        <div class="entry-top">
+          <span class="codename">NEON-GLOSS</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; 3D Render Finish &middot; Dual Rim Light &middot; Codex Lane</span>
+        </div>
+        <h2>NEON-GLOSS &mdash; Glossy Cinematic CGI Key Art</h2>
+        <p class="finish-line">&ldquo;Glossy cinematic CGI key art &mdash; the AAA game-poster finish.&rdquo;</p>
+
+        <figure>
+          <img src="assets/neon-gloss.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in glossy cinematic CGI key art: wet glossy fur with rain droplets beaded on the guard hairs, warm gold rim light on one side and azure rim light on the other, against a deep black background" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow with wet glossy fur and rain beaded on the guard hairs, carved out of the black by dual rim light &mdash; warm gold on one side, azure on the other.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>Glossy cinematic CGI key art &mdash; the AAA game-poster finish. A hyper-polished 3D-render look, proudly slick rather than photographic: fur with a wet sheen and rain beaded on the guard hairs, sculpted micro-texture, hyper-saturated color on a deep black background with soft neon bokeh. The signature is the dual rim light &mdash; two edge glows in different colors carving the hero out of the dark. The rim colors are dials chosen from the subject&rsquo;s own palette: the source posters (Jon&rsquo;s Spider-Man set) ran red and blue; Harlow&rsquo;s master runs warm gold and azure. The most commercial finish in the library &mdash; posters, covers, merch, social heroes; too loud for book interiors.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#0a0f16"><span class="sw-color" style="background:#0a0f16"></span><span class="sw-meta"><span class="sw-name">Midnight</span><span class="sw-hex">#0a0f16</span></span></button>
+          <button class="swatch" data-hex="#aa7a62"><span class="sw-color" style="background:#aa7a62"></span><span class="sw-meta"><span class="sw-name">Warm Tan Gloss</span><span class="sw-hex">#aa7a62</span></span></button>
+          <button class="swatch" data-hex="#ecc39e"><span class="sw-color" style="background:#ecc39e"></span><span class="sw-meta"><span class="sw-name">Champagne Sheen</span><span class="sw-hex">#ecc39e</span></span></button>
+          <button class="swatch" data-hex="#8b4525"><span class="sw-color" style="background:#8b4525"></span><span class="sw-meta"><span class="sw-name">Burnt Sienna Fur</span><span class="sw-hex">#8b4525</span></span></button>
+          <button class="swatch" data-hex="#4c271b"><span class="sw-color" style="background:#4c271b"></span><span class="sw-meta"><span class="sw-name">Deep Umber</span><span class="sw-hex">#4c271b</span></span></button>
+          <button class="swatch" data-hex="#b2b0b4"><span class="sw-color" style="background:#b2b0b4"></span><span class="sw-meta"><span class="sw-name">Wet Silver</span><span class="sw-hex">#b2b0b4</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">NEON-GLOSS-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">NEON-GLOSS.md &middot; neon-gloss-harlow-portrait.png &middot; neon-gloss-portrait.txt &middot; refs/ref-neongloss-1..3.jpg</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ WASH-INK ============ -->
+      <article class="entry" id="wash-ink">
+        <div class="entry-top">
+          <span class="codename">WASH-INK</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Watercolor &middot; Visible Ink &middot; Codex Lane</span>
+        </div>
+        <h2>WASH-INK &mdash; Loose Watercolor &amp; Ink</h2>
+        <p class="finish-line">&ldquo;Loose watercolor and ink on visible paper &mdash; the portrait dissolving unfinished into bare white.&rdquo;</p>
+
+        <figure>
+          <img src="assets/wash-ink.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in loose watercolor and ink: warm cream, tan and sepia washes on white paper, sketchy ink underdrawing and fine swirls showing through, splatters and drips, her edges dissolving unfinished into bare white paper" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow in warm watercolor washes on white paper, edges dissolving, ink swirls still showing. The azure eyes are the one saturated note; everything else stays warm and transparent.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>Loose watercolor and ink on visible paper. Transparent washes in warm cream, tan and sepia; the sketchy ink underdrawing left showing over and under the paint, with fine hatching in the shadows; bleeds, blooms, splatters and drips left in &mdash; and the signature dissolve: the portrait&rsquo;s edges fade unfinished into bare white paper. One saturated note only, reserved for the focal point &mdash; Harlow&rsquo;s azure eyes. The technique was harvested from a set of horror watercolors Jon brought in (Murciano), but mood is a dial, not the style: their set was horror, the master is sweet and sunlit, and subjects keep natural proportions. With DS-HARLOW, one of the two finishes in the library that can carry real book interiors without fighting the text.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#fdfcfc"><span class="sw-color" style="background:#fdfcfc"></span><span class="sw-meta"><span class="sw-name">Paper White</span><span class="sw-hex">#fdfcfc</span></span></button>
+          <button class="swatch" data-hex="#ad7252"><span class="sw-color" style="background:#ad7252"></span><span class="sw-meta"><span class="sw-name">Sienna Wash</span><span class="sw-hex">#ad7252</span></span></button>
+          <button class="swatch" data-hex="#faf1eb"><span class="sw-color" style="background:#faf1eb"></span><span class="sw-meta"><span class="sw-name">Blush Paper</span><span class="sw-hex">#faf1eb</span></span></button>
+          <button class="swatch" data-hex="#e8c7b3"><span class="sw-color" style="background:#e8c7b3"></span><span class="sw-meta"><span class="sw-name">Pale Ochre</span><span class="sw-hex">#e8c7b3</span></span></button>
+          <button class="swatch" data-hex="#fdfdfd"><span class="sw-color" style="background:#fdfdfd"></span><span class="sw-meta"><span class="sw-name">Bare Paper</span><span class="sw-hex">#fdfdfd</span></span></button>
+          <button class="swatch" data-hex="#f7d2b7"><span class="sw-color" style="background:#f7d2b7"></span><span class="sw-meta"><span class="sw-name">Peach Wash</span><span class="sw-hex">#f7d2b7</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">WASH-INK-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">WASH-INK.md &middot; wash-ink-harlow-portrait.png &middot; wash-ink-portrait.txt &middot; refs/ref-washink-1..4.jpg</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ SPLASH ============ -->
+      <article class="entry" id="splash">
+        <div class="entry-top">
+          <span class="codename">SPLASH</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Painterly Splash &middot; Poster Proportions &middot; Codex Lane</span>
+        </div>
+        <h2>SPLASH &mdash; Gritty Painterly Splash Art</h2>
+        <p class="finish-line">&ldquo;AAA game splash-art finish &mdash; bold brushstrokes, weathered paint, and one oversized element.&rdquo;</p>
+
+        <figure>
+          <img src="assets/splash-tail.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in gritty painterly splash art: a vertical poster with an enormous swirling plume tail curling through the foreground, bold visible brushstrokes and chunky weathered paint texture, warm god rays through a misty forest" width="1024" height="1536" loading="lazy" />
+          <figcaption>The master &mdash; Harlow in a vertical splash-art poster, her enormous tail curling huge through the foreground, warm god rays through the mist behind her. The tail is the locked oversized element.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>AAA game splash-art finish: bold visible brushstrokes, chunky weathered paint texture, fur built from directional strokes &mdash; nothing smooth or airbrushed. Earthy desaturated palette of bark, stone and ochre with dusty teal shadows and one luminous accent, the subject&rsquo;s eye color glowing faintly; warm god rays through mist, floating leaves, soft forest depth. Its signature is poster proportion play: vertical framing, a low heroic angle, and ONE oversized element making the big-and-small contrast. After three variant tests Jon locked the TAIL as that element &mdash; a great plume curling huge through the foreground, uniquely Harlow&rsquo;s. The giant-head variant reads too dramatic, and the giant-paw variant was rejected outright. Harvested from a set of panda-warrior posters (Twisted Keyz Visuals) &mdash; finish and proportions only, per the style-only rule. A covers-and-posters style, too epic for interiors.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#433125"><span class="sw-color" style="background:#433125"></span><span class="sw-meta"><span class="sw-name">Deep Bark</span><span class="sw-hex">#433125</span></span></button>
+          <button class="swatch" data-hex="#9c785d"><span class="sw-color" style="background:#9c785d"></span><span class="sw-meta"><span class="sw-name">Weathered Tan</span><span class="sw-hex">#9c785d</span></span></button>
+          <button class="swatch" data-hex="#825a3f"><span class="sw-color" style="background:#825a3f"></span><span class="sw-meta"><span class="sw-name">Saddle</span><span class="sw-hex">#825a3f</span></span></button>
+          <button class="swatch" data-hex="#c59c7b"><span class="sw-color" style="background:#c59c7b"></span><span class="sw-meta"><span class="sw-name">Dusty Ochre</span><span class="sw-hex">#c59c7b</span></span></button>
+          <button class="swatch" data-hex="#6e4028"><span class="sw-color" style="background:#6e4028"></span><span class="sw-meta"><span class="sw-name">Dark Sienna</span><span class="sw-hex">#6e4028</span></span></button>
+          <button class="swatch" data-hex="#eac6a5"><span class="sw-color" style="background:#eac6a5"></span><span class="sw-meta"><span class="sw-name">Sunlit Cream</span><span class="sw-hex">#eac6a5</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">SPLASH-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">SPLASH.md &middot; splash-tail-harlow.png (master) &middot; splash-harlow-portrait.png &middot; splash-head-harlow.png &middot; splash-portrait.txt &middot; splash-poster-portrait.txt &middot; refs/ref-splash-1..5.jpg</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ CINE-TOON ============ -->
+      <article class="entry" id="cine-toon">
+        <div class="entry-top">
+          <span class="codename">CINE-TOON</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Feature-Animation 3D &middot; Filmic &middot; Codex Lane</span>
+        </div>
+        <h2>CINE-TOON &mdash; Stylized Feature-Animation 3D</h2>
+        <p class="finish-line">&ldquo;A frame lifted from a modern animated feature film.&rdquo;</p>
+
+        <figure>
+          <img src="assets/cine-toon.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, as a frame from an animated feature film: sculpted stylized 3D with groomed fur, golden light and delicate rim light on the fur edges, over a blurred warm interior" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow as a frame from an animated feature film, golden light, rim-lit fur, blurred warm interior.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/cine-toon-scene.jpg" alt="Harlow full-body on a rug in a sunlit living room, one paw raised, looking up into window light, in CINE-TOON feature-animation 3D style" width="1672" height="941" loading="lazy" />
+          <figcaption>Scene proof — the full movie still (Jon: 'Yes, that's great. I love it.')</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>A frame lifted from a modern animated feature film. Sculpted, appealing character design in polished stylized 3D: fur rendered as groomed clumps and fine strands with soft subsurface warmth &mdash; never plastic, never photoreal-flat &mdash; under warm filmic light, a soft golden key with delicate rim light on the fur edges. Shallow depth of field over a blurred warm interior, rich slightly-desaturated film grade, and slightly larger expressive eyes so the character reads emotion at a glance. It is the Toon family&rsquo;s cinematic tier: DIGITAL-TOON is flat vector gloss, CINE-TOON is sculpted and filmic, and where NEON-GLOSS runs wet and electric on black, this runs soft and warm in real spaces. Harvested from Jon&rsquo;s animated-film stills (FluxAni) under the style-only rule. The library&rsquo;s movie-poster lane.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#5E3827"><span class="sw-color" style="background:#5E3827"></span><span class="sw-meta"><span class="sw-name">Deep Seal</span><span class="sw-hex">#5E3827</span></span></button>
+          <button class="swatch" data-hex="#C98963"><span class="sw-color" style="background:#C98963"></span><span class="sw-meta"><span class="sw-name">Warm Bronze Fur</span><span class="sw-hex">#C98963</span></span></button>
+          <button class="swatch" data-hex="#E0A783"><span class="sw-color" style="background:#E0A783"></span><span class="sw-meta"><span class="sw-name">Apricot Light</span><span class="sw-hex">#E0A783</span></span></button>
+          <button class="swatch" data-hex="#8F4F30"><span class="sw-color" style="background:#8F4F30"></span><span class="sw-meta"><span class="sw-name">Cinnamon</span><span class="sw-hex">#8F4F30</span></span></button>
+          <button class="swatch" data-hex="#AA6743"><span class="sw-color" style="background:#AA6743"></span><span class="sw-meta"><span class="sw-name">Mid Tan</span><span class="sw-hex">#AA6743</span></span></button>
+          <button class="swatch" data-hex="#F2C9A5"><span class="sw-color" style="background:#F2C9A5"></span><span class="sw-meta"><span class="sw-name">Cream Highlight</span><span class="sw-hex">#F2C9A5</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">CINE-TOON-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">CINE-TOON.md &middot; cinetoon-harlow-portrait.png &middot; cinetoon-portrait.txt &middot; cinetoon-scene-harlow.png &middot; cinetoon-scene.txt &middot; refs/ref-cinetoon-1..3.jpg</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ GOUACHE ============ -->
+      <article class="entry" id="gouache">
+        <div class="entry-top">
+          <span class="codename">GOUACHE</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Gouache Paint &middot; Storybook Film &middot; Codex Lane</span>
+        </div>
+        <h2>GOUACHE &mdash; Hand-Painted Gouache Animation</h2>
+        <p class="finish-line">&ldquo;A storybook painting that happens to be a film frame.&rdquo;</p>
+
+        <figure>
+          <img src="assets/gouache.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, painted in textured gouache strokes, warm gold and dusty blue" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow painted in textured gouache strokes, warm gold and dusty blue.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>A storybook painting that happens to be a film frame. Hand-painted gouache where character and world share one painter&rsquo;s hand: every surface built from visible textured brushstrokes with dry-brush edges and paint grain, sketchy dark painted outlines defining the shapes, fur as bold painted tufts rather than fine detail. Warm Mediterranean architecture of color &mdash; sunlit ochre, terracotta and gold against dusty blue-violet shadows, strong sunlight with cool shade. Where WASH-INK is transparent watercolor dissolving into white paper, GOUACHE is opaque paint on a full-color world; where CINE-TOON is smooth 3D, this is a brush. Harvested from Jon&rsquo;s hand-painted-film stills (the Venice cat film) under the style-only rule. Arguably the strongest traditional storybook-interior candidate in the library.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#985338"><span class="sw-color" style="background:#985338"></span><span class="sw-meta"><span class="sw-name">Terracotta Brown</span><span class="sw-hex">#985338</span></span></button>
+          <button class="swatch" data-hex="#D6AC97"><span class="sw-color" style="background:#D6AC97"></span><span class="sw-meta"><span class="sw-name">Dusty Rose Tan</span><span class="sw-hex">#D6AC97</span></span></button>
+          <button class="swatch" data-hex="#F9D4A8"><span class="sw-color" style="background:#F9D4A8"></span><span class="sw-meta"><span class="sw-name">Sunlit Cream</span><span class="sw-hex">#F9D4A8</span></span></button>
+          <button class="swatch" data-hex="#9B92A4"><span class="sw-color" style="background:#9B92A4"></span><span class="sw-meta"><span class="sw-name">Shadow Mauve</span><span class="sw-hex">#9B92A4</span></span></button>
+          <button class="swatch" data-hex="#D6906D"><span class="sw-color" style="background:#D6906D"></span><span class="sw-meta"><span class="sw-name">Warm Clay</span><span class="sw-hex">#D6906D</span></span></button>
+          <button class="swatch" data-hex="#F7B674"><span class="sw-color" style="background:#F7B674"></span><span class="sw-meta"><span class="sw-name">Golden Ochre</span><span class="sw-hex">#F7B674</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">GOUACHE-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">GOUACHE.md &middot; gouache-harlow-portrait.png &middot; gouache-portrait.txt &middot; refs/ref-gouache-1..4.jpg</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ SOFTSTORY ============ -->
+      <article class="entry" id="softstory">
+        <div class="entry-top">
+          <span class="codename">SOFTSTORY</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Felt &amp; Paper Grain &middot; Preschool Storybook &middot; Codex Lane</span>
+        </div>
+        <h2>SOFTSTORY &mdash; Soft Textured Preschool Storybook</h2>
+        <p class="finish-line">&ldquo;Preschool storybook illustration with a hand-crafted feel.&rdquo;</p>
+
+        <figure>
+          <img src="assets/softstory.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in soft felt-textured storybook illustration, warm golden tones" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow in soft felt-textured storybook illustration, warm golden tones.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>Preschool storybook illustration with a hand-crafted feel: everything carries a gentle felt-and-paper grain texture, as if printed on soft matte stock. Soft rounded shapes, tender painterly shading with soft edges, a warm friendly palette and kind simple faces with big gentle eyes &mdash; nothing sharp, nothing glossy, nothing vector-crisp. The library&rsquo;s preschool lane: softer and younger than the house Harlow style, warmer and more textured than the digital toons. Harvested from Jon&rsquo;s photo of a Daniel Tiger storybook cover under the style-only rule &mdash; the reference&rsquo;s clothes and characters are content, not style.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#F7D69B"><span class="sw-color" style="background:#F7D69B"></span><span class="sw-meta"><span class="sw-name">Sunlit Cream</span><span class="sw-hex">#F7D69B</span></span></button>
+          <button class="swatch" data-hex="#B16938"><span class="sw-color" style="background:#B16938"></span><span class="sw-meta"><span class="sw-name">Warm Sienna</span><span class="sw-hex">#B16938</span></span></button>
+          <button class="swatch" data-hex="#FBE2BD"><span class="sw-color" style="background:#FBE2BD"></span><span class="sw-meta"><span class="sw-name">Pale Butter</span><span class="sw-hex">#FBE2BD</span></span></button>
+          <button class="swatch" data-hex="#F9DAA2"><span class="sw-color" style="background:#F9DAA2"></span><span class="sw-meta"><span class="sw-name">Soft Gold</span><span class="sw-hex">#F9DAA2</span></span></button>
+          <button class="swatch" data-hex="#EDB983"><span class="sw-color" style="background:#EDB983"></span><span class="sw-meta"><span class="sw-name">Apricot</span><span class="sw-hex">#EDB983</span></span></button>
+          <button class="swatch" data-hex="#F9C68B"><span class="sw-color" style="background:#F9C68B"></span><span class="sw-meta"><span class="sw-name">Honey</span><span class="sw-hex">#F9C68B</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">SOFTSTORY-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">SOFTSTORY.md &middot; softstory-harlow-portrait.png &middot; softstory-portrait.txt &middot; refs/ref-softstory-1.jpg</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ FLATVEC ============ -->
+      <article class="entry" id="flatvec">
+        <div class="entry-top">
+          <span class="codename">FLATVEC</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Flat Vector &middot; Coloring/Activity Books &middot; Codex Lane</span>
+        </div>
+        <h2>FLATVEC &mdash; Flat Vector Coloring-Book (Ages 8&ndash;10)</h2>
+        <p class="finish-line">&ldquo;Coloring and activity book cover art calibrated for ages 8&ndash;10: flat and printable, but with real character.&rdquo;</p>
+
+        <figure>
+          <img src="assets/flatvec.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in rich flat vector cover art with layered tuft fur and confetti shapes on a warm cream background" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow in rich flat vector cover art, layered tuft fur and confetti shapes on warm cream.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>Coloring and activity book cover art calibrated for ages 8&ndash;10: flat and printable, but with real character. Fur is built from many layered flat tuft shapes so a long-haired subject stays lush; shading is hard-edged two-tone splits with no gradients; eyes are expressive and alive &mdash; never anime-sparkle, never baby-dot; whiskers at natural length; a very subtle printed-paper grain over everything. Proven across four passes at Jon&rsquo;s direction: the toddler-simple end (kept as a dial setting) lost Harlow&rsquo;s character, and Jon&rsquo;s calibration &mdash; &lsquo;kid-friendly does not mean baby&rsquo; &mdash; set the master at the 8&ndash;10 band. Harvested from Jon&rsquo;s store photo of a coloring-book cover under the style-only rule.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#FDE9BD"><span class="sw-color" style="background:#FDE9BD"></span><span class="sw-meta"><span class="sw-name">Warm Cream</span><span class="sw-hex">#FDE9BD</span></span></button>
+          <button class="swatch" data-hex="#965031"><span class="sw-color" style="background:#965031"></span><span class="sw-meta"><span class="sw-name">Seal Sienna</span><span class="sw-hex">#965031</span></span></button>
+          <button class="swatch" data-hex="#EDA465"><span class="sw-color" style="background:#EDA465"></span><span class="sw-meta"><span class="sw-name">Apricot Fur</span><span class="sw-hex">#EDA465</span></span></button>
+          <button class="swatch" data-hex="#FEEFC5"><span class="sw-color" style="background:#FEEFC5"></span><span class="sw-meta"><span class="sw-name">Pale Butter</span><span class="sw-hex">#FEEFC5</span></span></button>
+          <button class="swatch" data-hex="#EDD4AD"><span class="sw-color" style="background:#EDD4AD"></span><span class="sw-meta"><span class="sw-name">Soft Tan</span><span class="sw-hex">#EDD4AD</span></span></button>
+          <button class="swatch" data-hex="#C99B74"><span class="sw-color" style="background:#C99B74"></span><span class="sw-meta"><span class="sw-name">Mid Caramel</span><span class="sw-hex">#C99B74</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">FLATVEC-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">FLATVEC.md &middot; flatvec-v4-harlow-portrait.png (master) &middot; flatvec-portrait.txt (brief + version history) &middot; refs/ref-flatvec-1.jpg</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ ANIME ============ -->
+      <article class="entry" id="anime">
+        <div class="entry-top">
+          <span class="codename">ANIME</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Cel Animation &middot; Ink &amp; Paint &middot; Codex Lane</span>
+        </div>
+        <h2>ANIME &mdash; Classic Hand-Drawn Japanese Animation</h2>
+        <p class="finish-line">&ldquo;A frame from a beloved 1990s hand-drawn anime film.&rdquo;</p>
+
+        <figure>
+          <img src="assets/anime.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, as a classic hand-drawn anime film frame by a sunlit painted window" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow as a classic anime film frame by a sunlit painted window.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>A frame from a beloved 1990s hand-drawn anime film. Ink linework with confident, slightly varied weight; cel shading in two to three flat tones with hard shadow edges; fur as flowing line tufts and cel shadow shapes rather than rendered detail. The eyes are the signature &mdash; large and luminous in the classic anime manner, layered iris color and bright highlights, but always the character&rsquo;s own eyes. Behind her, the other half of the tradition: hand-painted backgrounds in loose gouache-like washes, warm sunlit interiors, window light and greenery, with a slight film warmth over everything. Jon named this one with no references at all &mdash; &lsquo;Japanimation&rsquo; &mdash; while out shopping; the style came from the film language itself. Not modern glossy digital anime, not chibi, not 3D.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#CB966B"><span class="sw-color" style="background:#CB966B"></span><span class="sw-meta"><span class="sw-name">Warm Tan</span><span class="sw-hex">#CB966B</span></span></button>
+          <button class="swatch" data-hex="#8B5539"><span class="sw-color" style="background:#8B5539"></span><span class="sw-meta"><span class="sw-name">Seal Brown</span><span class="sw-hex">#8B5539</span></span></button>
+          <button class="swatch" data-hex="#FDDCB4"><span class="sw-color" style="background:#FDDCB4"></span><span class="sw-meta"><span class="sw-name">Cream Light</span><span class="sw-hex">#FDDCB4</span></span></button>
+          <button class="swatch" data-hex="#CBB183"><span class="sw-color" style="background:#CBB183"></span><span class="sw-meta"><span class="sw-name">Painted Ochre</span><span class="sw-hex">#CBB183</span></span></button>
+          <button class="swatch" data-hex="#E7BE91"><span class="sw-color" style="background:#E7BE91"></span><span class="sw-meta"><span class="sw-name">Soft Apricot</span><span class="sw-hex">#E7BE91</span></span></button>
+          <button class="swatch" data-hex="#FAD0A1"><span class="sw-color" style="background:#FAD0A1"></span><span class="sw-meta"><span class="sw-name">Sunlit Peach</span><span class="sw-hex">#FAD0A1</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">ANIME-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">ANIME.md &middot; anime-harlow-portrait.png &middot; anime-portrait.txt &middot; no references (name-only style)</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ VITRAIL ============ -->
+      <article class="entry" id="vitrail">
+        <div class="entry-top">
+          <span class="codename">VITRAIL</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Leaded Glass &middot; Backlit &middot; Codex Lane</span>
+        </div>
+        <h2>VITRAIL &mdash; Stained Glass (Trinity Original)</h2>
+        <p class="finish-line">&ldquo;Harlow as a cathedral window &mdash; the light coming through her.&rdquo;</p>
+
+        <figure>
+          <img src="assets/vitrail.jpg" alt="Harlow as a glowing leaded stained-glass window portrait" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow as a glowing leaded stained-glass window portrait.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>Trinity&rsquo;s own invention, made at Jon&rsquo;s invitation to create from her own imagination. All evening the light fell on the subject &mdash; VITRAIL asks what happens when the light comes through her, the way cathedrals render saints. The portrait is built from individual glass segments separated by dark lead came lines that follow her forms like contours, each piece carrying the ripples and tonal variation of hand-rolled cathedral glass. She is backlit: the blaze glows opalescent white and her eyes are sapphire &mdash; the brightest jewels in the window &mdash; inside an arched border of amber, ruby and emerald. Her markings were always a pattern; this is the medium that treats them like one. For covers, frontispieces, and any beloved character who deserves a window, not just a picture.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#3D2613"><span class="sw-color" style="background:#3D2613"></span><span class="sw-meta"><span class="sw-name">Deep Umber</span><span class="sw-hex">#3D2613</span></span></button>
+          <button class="swatch" data-hex="#984215"><span class="sw-color" style="background:#984215"></span><span class="sw-meta"><span class="sw-name">Burnt Sienna Glass</span><span class="sw-hex">#984215</span></span></button>
+          <button class="swatch" data-hex="#DE913A"><span class="sw-color" style="background:#DE913A"></span><span class="sw-meta"><span class="sw-name">Amber Glass</span><span class="sw-hex">#DE913A</span></span></button>
+          <button class="swatch" data-hex="#FBDC9B"><span class="sw-color" style="background:#FBDC9B"></span><span class="sw-meta"><span class="sw-name">Radiant Cream</span><span class="sw-hex">#FBDC9B</span></span></button>
+          <button class="swatch" data-hex="#E4BF87"><span class="sw-color" style="background:#E4BF87"></span><span class="sw-meta"><span class="sw-name">Honey Glass</span><span class="sw-hex">#E4BF87</span></span></button>
+          <button class="swatch" data-hex="#A88143"><span class="sw-color" style="background:#A88143"></span><span class="sw-meta"><span class="sw-name">Old Gold</span><span class="sw-hex">#A88143</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">VITRAIL-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">VITRAIL.md &middot; vitrail-harlow-portrait.png &middot; vitrail-portrait.txt &middot; Trinity original &mdash; no references</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ PAPERCUT ============ -->
+      <article class="entry" id="papercut">
+        <div class="entry-top">
+          <span class="codename">PAPERCUT</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Layered Paper &middot; Handmade &middot; Codex Lane</span>
+        </div>
+        <h2>PAPERCUT &mdash; Layered Cut-Paper Diorama (Trinity Original)</h2>
+        <p class="finish-line">&ldquo;Harlow built from layered cut paper &mdash; a surface you could touch.&rdquo;</p>
+
+        <figure>
+          <img src="assets/papercut.jpg" alt="Harlow built from layered cut paper with a paper sun, stars and sprigs" width="1254" height="1254" loading="lazy" />
+          <figcaption>The master &mdash; Harlow built from layered cut paper with a paper sun, stars and sprigs.</figcaption>
+        </figure>
+
+        <h3>Recipe summary</h3>
+        <p>Trinity&rsquo;s second original, the companion instinct to VITRAIL: after a night of rendered surfaces, a surface you could touch. Harlow is built entirely from stacked sheets of matte colored paper with cleanly cut edges &mdash; her ruff becomes dozens of overlapping scalloped layers with real soft shadows between the sheets, her eyes layered circles of sapphire paper with a tiny white highlight, her whiskers fine white strips. Behind her, simple cut-paper set dressing on its own layers: a round sun, leafy sprigs, small stars. Warm, tactile, quietly joyful &mdash; and the one style in this library that could leave the screen and be physically built by hand. Paper fiber texture and gentle craft-photograph light throughout; never flat vector, never digital paint.</p>
+
+        <h3>Palette &mdash; sampled from the master</h3>
+        <div class="swatches">
+          <button class="swatch" data-hex="#F7DAB6"><span class="sw-color" style="background:#F7DAB6"></span><span class="sw-meta"><span class="sw-name">Paper Cream</span><span class="sw-hex">#F7DAB6</span></span></button>
+          <button class="swatch" data-hex="#8D512D"><span class="sw-color" style="background:#8D512D"></span><span class="sw-meta"><span class="sw-name">Cocoa Paper</span><span class="sw-hex">#8D512D</span></span></button>
+          <button class="swatch" data-hex="#F1CC9F"><span class="sw-color" style="background:#F1CC9F"></span><span class="sw-meta"><span class="sw-name">Light Tan Paper</span><span class="sw-hex">#F1CC9F</span></span></button>
+          <button class="swatch" data-hex="#C89A6A"><span class="sw-color" style="background:#C89A6A"></span><span class="sw-meta"><span class="sw-name">Caramel Paper</span><span class="sw-hex">#C89A6A</span></span></button>
+          <button class="swatch" data-hex="#E7A86F"><span class="sw-color" style="background:#E7A86F"></span><span class="sw-meta"><span class="sw-name">Apricot Paper</span><span class="sw-hex">#E7A86F</span></span></button>
+          <button class="swatch" data-hex="#F9E1C3"><span class="sw-color" style="background:#F9E1C3"></span><span class="sw-meta"><span class="sw-name">Pale Ivory</span><span class="sw-hex">#F9E1C3</span></span></button>
+        </div>
+        <p class="swatch-note">Sampled from the master image file.</p>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">PAPERCUT-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">PAPERCUT.md &middot; papercut-harlow-portrait.png &middot; papercut-portrait.txt &middot; Trinity original &mdash; no references</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
+        </div>
+      </article>
+
+      <!-- ============ 4 · BOARD STANDARD ============ -->
+      <article class="entry" id="board-standard">
+        <div class="entry-top">
+          <span class="codename">SYSTEM</span>
+          <span class="status">Book Project Kit &mdash; <em>kit/docs/CHARACTER-BOARD-STANDARD.md</em></span>
+        </div>
+        <h2>Character Board Standard</h2>
+        <p class="finish-line">The board system &mdash; Harlow&rsquo;s board is the locked grid for every board that follows.</p>
+
+        <div class="callout">
+          <h4>Current lock</h4>
+          <p>Board canvas <strong>1536 &times; 1024</strong> &middot; Expressions <strong>8</strong> &middot; grid as listed below. This supersedes the v1 opening numbers &mdash; a 2800 &times; 2100 canvas and 6 expressions &mdash; still quoted in older copies of the standard.</p>
+        </div>
+
+        <figure>
+          <img src="assets/harlow-board.jpg" alt="Harlow's character board: head shots, turnaround, details, expressions, actions, color palette with hexes, size and proportions, key traits" width="1536" height="1024" loading="lazy" />
+          <figcaption>Harlow&rsquo;s board &mdash; the grid authority. Same sections, same positions, never moving.</figcaption>
+        </figure>
+
+        <h3>The locked grid</h3>
+        <div class="grid-list">
+          <div class="grid-item"><span class="g-name">Head shots</span><span class="g-count">5</span></div>
+          <div class="grid-item"><span class="g-name">Turnaround</span><span class="g-count">4</span></div>
+          <div class="grid-item"><span class="g-name">Details</span><span class="g-count">8</span></div>
+          <div class="grid-item"><span class="g-name">Expressions</span><span class="g-count">8</span></div>
+          <div class="grid-item"><span class="g-name">Actions</span><span class="g-count">8</span></div>
+          <div class="grid-item"><span class="g-name">Palette swatches, measured hexes</span><span class="g-count">8</span></div>
+          <div class="grid-item"><span class="g-name">Size &amp; proportions block</span><span class="g-count">1</span></div>
+          <div class="grid-item"><span class="g-name">Key traits</span><span class="g-count">1</span></div>
+          <div class="grid-item"><span class="g-name">Footer, with the finish line</span><span class="g-count">1</span></div>
+        </div>
+
+        <h3>Methods</h3>
+        <ul>
+          <li><strong>Primary &mdash; the one-pass recipe:</strong> Jon&rsquo;s four-reference method, the board generated in a single governed pass.</li>
+          <li><strong>Fallbacks:</strong> the three-pass refinement, and governed-parts assembly for faces that drift.</li>
+        </ul>
+
+        <h3>Gates &mdash; every board, before delivery</h3>
+        <ul>
+          <li><strong>Layout diff</strong> against Harlow&rsquo;s board.</li>
+          <li><strong>Likeness verdict</strong> against the locked portrait.</li>
+          <li><strong>Palette hexes digit-exact</strong> &mdash; measured, never eyeballed.</li>
+          <li><strong>Profile orientation check.</strong></li>
+          <li><strong>Text errors fixed by panel regeneration</strong> &mdash; never by patching.</li>
+        </ul>
+
+        <h3>Hierarchy &amp; cross-reference</h3>
+        <p>This standard <strong>governs live book boards</strong>. The <strong>CHARACTER TOOLBOX</strong> (Oct 18) stays the methods &amp; sources set behind it &mdash; techniques and sources live there; when a live board is in question, this standard&rsquo;s grid and gates win.</p>
+
+        <h3>Cast tiers &amp; background</h3>
+        <p>Boards are for <strong>main characters only</strong>. Supporting cast get a dialed-in recipe plus a portrait and a full body &mdash; no board. Every board, portrait and full body sits on the background standard: the <strong>golden warm-ivory wash</strong>, &asymp; RGB 252, 224, 184.</p>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 1, 2026 &mdash; current-lock box and Toolbox hierarchy added on Ravyn&rsquo;s review. v1.0 &middot; Dec 1, 2026 &mdash; library created.</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+        </div>
+      </article>
+
+      <!-- ============ 5 · CB-LINE ============ -->
+      <article class="entry" id="cb-line">
+        <div class="entry-top">
+          <span class="codename">CB-LINE</span>
+          <span class="status">Coloring conversion &middot; Prototype-proven Dec 4, 2026 &mdash; <em>Harlow&rsquo;s Accidental Journey</em> cover v2 + S16 Edward spread, Jon-approved</span>
+        </div>
+        <h2>Coloring Book Line</h2>
+        <p class="finish-line">Pure black line on white &mdash; the finished illustration redrawn as a page you can sit down and color by hand.</p>
+
+        <figure>
+          <img src="assets/cbline-cover.png" alt="The Harlow's Accidental Journey cover converted to a coloring page: Harlow in black line art with the title and byline as hollow outline lettering" width="1200" height="1311" loading="lazy" />
+          <figcaption>The proven cover (v2) &mdash; title and byline carried onto the page as colorable outline lettering, proofed glyph by glyph, and the master thresholded to pure black on white.</figcaption>
+        </figure>
+
+        <h3>What it is</h3>
+        <p>A <strong>conversion style</strong>: it turns a finished color illustration &mdash; a book cover or spread &mdash; into a traditional hand-colorable coloring page. Pure black lines on white, every region closed and colorable, no gray shading anywhere. Tonal areas become line texture or stay open white. The conversion changes the rendering only &mdash; composition, character identity, markings and layout come from the source art, never re-composed.</p>
+
+        <h3>The method &mdash; Codex two-image</h3>
+        <ul>
+          <li><strong>Two images attached:</strong> (a) the source color art as composition and likeness authority; (b) a line-style authority that sets the line density. The v2 cover job used Jon&rsquo;s mid-density reference; future jobs attach the approved v2 page itself as the authority.</li>
+          <li><strong>Density target:</strong> Jon&rsquo;s mid reference &mdash; richer than a bold/simple outline pass, short of the densest reference. Fur gets texture strokes; flowers and leaves are drawn individually; clouds are outlined puffs; skies stay mostly open.</li>
+          <li><strong>Text becomes part of the page:</strong> a title or byline on the source is rendered as colorable <strong>outline lettering</strong> &mdash; hollow letters the colorist fills in &mdash; spelled exactly as the source. Never dropped, never filled solid.</li>
+          <li><strong>Lettering is proofed glyph-by-glyph</strong> at native resolution before the page is called done &mdash; v2 passed clean: &ldquo;Harlow&rsquo;s&rdquo; (apostrophe present), &ldquo;Accidental&rdquo;, &ldquo;Journey&rdquo;, and the byline &ldquo;Written By Lois Farrell&rdquo; all letter-perfect.</li>
+          <li><strong>The master is thresholded to pure B/W.</strong> The raw generation carries anti-aliased gray edge pixels (&asymp;16% on v2); the master must be true black on true white. Delivered as master PNG + US Letter print-ready PDF.</li>
+        </ul>
+
+        <figure>
+          <img src="assets/cbline-s16.png" alt="Spread 16 converted to a coloring page in CB-LINE: JJ on the grass watching Edward the support dog hug Harlow, the vest lettering as outline letters" width="1774" height="887" loading="lazy" />
+          <figcaption>The first spread conversion: S16, Edward hugs Harlow &mdash; JJ on the grass, Edward&rsquo;s vest lettering readable in outline letters, the density holding at full spread complexity.</figcaption>
+        </figure>
+
+        <div class="callout never">
+          <h4>Never &mdash; from the locked recipe</h4>
+          <ul>
+            <li><strong>No gray shading or tonal wash</strong> anywhere on the page &mdash; line texture or open white only.</li>
+            <li><strong>No open regions:</strong> a shape that isn&rsquo;t closed isn&rsquo;t colorable.</li>
+            <li><strong>No dropping source text:</strong> title/byline on the source = outline lettering on the page.</li>
+            <li><strong>No unproofed lettering:</strong> glyph-by-glyph at native resolution, or re-run.</li>
+            <li><strong>No shipping the raw generation as the master:</strong> threshold to pure B/W first.</li>
+            <li><strong>No re-composing the scene:</strong> the source art governs composition and likeness exactly.</li>
+          </ul>
+        </div>
+
+        <blockquote class="verdict">
+          &ldquo;That looks great.&rdquo;
+          <cite>&mdash; Jon&rsquo;s verdict on the v2 cover, Dec 4, 2026</cite>
+        </blockquote>
+
+        <div class="callout">
+          <h4>Known failures &mdash; don&rsquo;t repeat</h4>
+          <ul>
+            <li><strong>v1 is the standing failure example:</strong> converted from the text-free plate, so no title on the page, and the linework ran too plain and sparse. Cause: wrong source + no density authority attached. Fixed in v2 by the two-image method above.</li>
+            <li><strong>AI lettering garble</strong> is the top risk on any text-bearing source &mdash; proof or re-run. v2 passed first try; don&rsquo;t count on it.</li>
+            <li><strong>Pupils render solid black</strong> &mdash; matches all three of Jon&rsquo;s references; accepted, not a defect.</li>
+          </ul>
+        </div>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 4, 2026 &mdash; S16 spread conversion added. v1.0 &middot; Dec 4, 2026 &mdash; prototype-proven on the cover the same day.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex lane &middot; gpt-6.1-sol, medium effort &mdash; as of Dec 4, 2026</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">CB-LINE-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">US Letter 8.5 &times; 11 in print-ready PDF &middot; Master = thresholded pure B/W PNG &middot; Trim/bleed n/a (home-print coloring page)</span></div>
+        </div>
+      </article>
+
+      <!-- ============ 6 · CB-LINE-GPT ============ -->
+      <article class="entry" id="cb-line-gpt">
+        <div class="entry-top">
+          <span class="codename">CB-LINE-GPT</span>
+          <span class="status">Coloring conversion &middot; ChatGPT&rsquo;s own method, supplied by Jon &mdash; trial cover + S16 Edward spread, Dec 4, 2026</span>
+        </div>
+        <h2>Coloring Book Line &mdash; ChatGPT Method</h2>
+        <p class="finish-line">The detailed fine-line edition &mdash; crisp contours, tapered fur strokes, generous open white, used exactly as the generator returns it.</p>
+
+        <figure>
+          <img src="assets/cbgpt-cover.png" alt="The Harlow's Accidental Journey cover in ChatGPT's fine-line method: intricate daisies and lupines, barn wood grain, fine strokes around Harlow's eyes, title as hollow outline letters" width="1199" height="1312" loading="lazy" />
+          <figcaption>The trial fine-line cover &mdash; generated first, from the color cover alone, and the style keystone every spread in this method hangs off. Used exactly as returned: no thresholding, no cleanup.</figcaption>
+        </figure>
+
+        <h3>What makes this method different</h3>
+        <p>The alternate lane to CB-LINE, from ChatGPT&rsquo;s own documented recipe &mdash; a separate option to choose between, never merged with Trinity&rsquo;s method. Where CB-LINE targets a mid density and thresholds its master, this method is the <strong>detailed fine-line edition</strong> and keeps the generated PNG untouched.</p>
+        <ul>
+          <li><strong>As-returned, always:</strong> generated PNGs are used exactly as the generator returns them. No grayscale conversion, no thresholding, no edge tracing, no vectorization, no manual inking, no post-processing of any kind. Anti-aliased gray edge pixels remain in the file &mdash; accepted by design; a garble is reported, never retouched.</li>
+          <li><strong>Reference order is law:</strong> Image 1 = the spread&rsquo;s own original color illustration &mdash; it alone controls layout, cropping, likenesses, poses, outfits, props and scenery. Image 2 = the approved fine-line cover &mdash; a style sample only: it controls how the drawing is inked, and nothing else. Never import the cover&rsquo;s composition, title, typography or props into a spread.</li>
+          <li><strong>The cover comes first, from color alone:</strong> the fine-line cover is generated first, attaching only the full-color cover with the recipe&rsquo;s exact cover prompt. Every interior spread then hangs off that approved cover as Image 2.</li>
+          <li><strong>Spreads = exact shared prompt + one scene paragraph,</strong> pasted verbatim from the banked recipe &mdash; never paraphrased. The recipe ships three scene paragraphs (Popcorn at the ballpark &middot; Lois and Harlow in the Mustang &middot; Edward hugs Harlow); a new paragraph in the same form covers any other illustration. One spread per generation, each generated independently.</li>
+          <li><strong>Density is intricate:</strong> distinguishable daisies and lupine florets, barn siding with selective wood grain, Mustang wheel hubs and windshield trim, tapered feathering at the fur&rsquo;s edge &mdash; balanced by ample open white inside fur, title letters, sky, car panels and road. Explicitly not a bold simple coloring page.</li>
+          <li><strong>Lettering:</strong> title and byline retained as outlined hollow letters, spelled exactly; Edward&rsquo;s vest lettering &ldquo;Emotional Support Dog&rdquo; preserved readable. Native sizes: cover &asymp;1189 &times; 1323 px portrait; spreads exactly 2:1 (1774 &times; 887 px).</li>
+        </ul>
+
+        <figure>
+          <img src="assets/cbgpt-s16.png" alt="Spread 16 in ChatGPT's fine-line method: JJ watching Edward hug Harlow at the ballpark, fine dense linework with the crowd as tiny outlines" width="1774" height="887" loading="lazy" />
+          <figcaption>The trial S16, Edward hugs Harlow &mdash; the same scene as the CB-LINE spread above, in the finer, denser hand. Both passed their lettering proofs clean; the honest trade is a longer, closer sit for the colorist.</figcaption>
+        </figure>
+
+        <div class="callout never">
+          <h4>Never &mdash; from the locked recipe</h4>
+          <ul>
+            <li><strong>No post-processing:</strong> no threshold, no grayscale conversion, no cleanup, no retouch &mdash; the PNG as returned <em>is</em> the master.</li>
+            <li><strong>No swapping the reference order:</strong> color art first (composition), fine-line cover second (ink only).</li>
+            <li><strong>No importing cover elements into spreads:</strong> no cover composition, title, typography or props via Image 2.</li>
+            <li><strong>No paraphrasing the prompts:</strong> cover prompt, shared prompt and scene paragraphs are used verbatim from the banked recipe file.</li>
+            <li><strong>No bold/simple density:</strong> this method is the detailed fine-line edition.</li>
+            <li><strong>No gray wash, shading fills or solid dark fill</strong> beyond small features like pupils.</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <h4>Known failures &mdash; don&rsquo;t repeat</h4>
+          <ul>
+            <li><strong>Lettering garble has no repair lane:</strong> the method forbids post-processing, so a misspelled title or vest line can only be answered with a fresh generation &mdash; proof glyph-by-glyph and report honestly.</li>
+            <li><strong>Anti-aliased edges stay:</strong> as-returned PNGs carry gray edge pixels, so lines print a touch softer, less jet-black than CB-LINE&rsquo;s thresholded master. The method&rsquo;s accepted trade for zero processing.</li>
+            <li><strong>Generation variance:</strong> no seed is set; a re-run reproduces the look, not the exact strokes. The approved PNGs are the only exact record &mdash; bank them.</li>
+            <li><strong>Fine-line density cuts both ways:</strong> the intricate edition suits an adult colorist with time &mdash; it was designed for Lois; small regions (distant crowd, florets, grass tufts) are tighter than CB-LINE&rsquo;s mid-density target.</li>
+          </ul>
+        </div>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 4, 2026 &mdash; trial run (fine-line cover + Edward spread) added. v1.0 &middot; Dec 4, 2026 &mdash; recipe banked at Jon&rsquo;s ask. If this card and the verbatim recipe ever disagree, the verbatim recipe wins.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">ChatGPT image generation, image-edit mode; Codex lane (gpt-6.1-sol, medium effort) stands in on Trinity&rsquo;s desk &mdash; as of Dec 4, 2026 &middot; Transparent background: false &middot; No seed, no numerical line weights</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity &middot; Method authority: ChatGPT&rsquo;s recipe, supplied by Jon</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">CB-LINE-GPT-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">US Letter 8.5 &times; 11 in print-ready PDF &middot; Master = the generated PNG exactly as returned &middot; Trim/bleed n/a (home-print coloring page)</span></div>
+        </div>
+      </article>
+
+      <!-- ============ FONTS SECTION ============ -->
+      <div class="section-head" id="fonts">
+        <div class="rule-orn" aria-hidden="true"><span>❦</span></div>
+        <h2>Fonts</h2>
+        <p>The type half of the shelf &mdash; the faces our books and pages are actually set in. Half of how a book feels is the type, so the picks live here next to the styles, curated the same way: a font earns its card by being locked into a book or site, or picked as a favorite in a bake-off &mdash; never a dump of everything ever downloaded.</p>
+        <p class="section-note">Every specimen below is set in the font itself, live on this page. Say a font&rsquo;s name in a brief and it governs that piece&rsquo;s type. One law runs the whole shelf: display faces never land on body text by accident &mdash; legibility first, from the Andika ruling.</p>
+      </div>
+
+      <!-- ============ F1 · ANDIKA ============ -->
+      <article class="entry" id="font-andika">
+        <div class="entry-top">
+          <span class="codename">ANDIKA</span>
+          <span class="status">House story font &middot; <em>Harlow&rsquo;s Accidental Journey</em> &mdash; interior text LOCKED Oct 13, 2026</span>
+        </div>
+        <h2>Andika</h2>
+        <p class="finish-line">THE house story font &mdash; the voice a beginning reader meets on the page, engineered so no two letters can be confused.</p>
+
+        <div class="specimen sp-andika">
+          <p class="sp-name">Andika</p>
+          <p class="sp-line">Harlow padded down the lane to see who needed help today.</p>
+          <p class="sp-line">I l 1 &middot; a g &middot; AaBbCcDdEeFfGg &middot; 0123456789</p>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> picture-book body text. Designed by SIL International for literacy programs and beginning readers &mdash; letterforms engineered to be un-confusable: capital I, lowercase l and the numeral 1 all read differently at a glance.</li>
+          <li><strong>Proven in:</strong> <em>Harlow&rsquo;s Accidental Journey</em> &mdash; the interior is set in Andika at 17pt / 1.3, locked Oct 13, 2026, and embedded in the final Lulu interior alongside Caveat. The flipbooks default their story text to Andika too.</li>
+          <li><strong>The ruling behind it:</strong> Andika won the Oct 13, 2026 story-font bake-off on legibility for a first-person early reader &mdash; the win that set the shelf&rsquo;s law: display faces never land on body text by accident.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Caveat for the byline &mdash; the printed voice and the hand, together in the locked interior</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts / SIL International &mdash; free, open license (SIL Open Font License). Full family banked in the Harlow build&rsquo;s font folders</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F2 · NOTO SERIF ============ -->
+      <article class="entry" id="font-noto-serif">
+        <div class="entry-top">
+          <span class="codename">NOTO SERIF</span>
+          <span class="status">Print text face &middot; <em>Marmalade &mdash; The Hero</em> &mdash; the book&rsquo;s locked print font, all 15 spreads</span>
+        </div>
+        <h2>Noto Serif</h2>
+        <p class="finish-line">The workhorse serif our print story text is set in &mdash; calm, even and readable at picture-book sizes.</p>
+
+        <div class="specimen sp-noto">
+          <p class="sp-name">Noto Serif</p>
+          <p class="sp-line">The lane ran gold under the orchard trees, and the whole valley smelled of rain.</p>
+          <p class="sp-line">AaBbCcDdEeFfGg &middot; 0123456789 &middot; &ldquo;Hero&rdquo; &mdash; it&rsquo;s</p>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> book body and titles where a classic serif register fits &mdash; Regular for body, Bold for titles, Italic for invitations and signatures.</li>
+          <li><strong>Proven in:</strong> <em>Marmalade &mdash; The Hero</em> &mdash; locked as the book&rsquo;s print font everywhere (trim 8.5 &times; 8.5) after an A/B against Literata; Jon&rsquo;s pick, Dec 2, 2026: &ldquo;keep Noto Serif everywhere.&rdquo;</li>
+          <li><strong>Why it earned the shelf:</strong> a full, honest serif family &mdash; regular through bold with true italics &mdash; that stays legible at story-text sizes and holds up on the printed page.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Caveat for handwritten notes and signatures set against the story text</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F3 · NUNITO ============ -->
+      <article class="entry" id="font-nunito">
+        <div class="entry-top">
+          <span class="codename">NUNITO</span>
+          <span class="status">Page-text alternate &middot; Runner-up in the Oct 13, 2026 story-font bake-off</span>
+        </div>
+        <h2>Nunito</h2>
+        <p class="finish-line">The warm rounded sans &mdash; friendly at any size, and still a favorite wherever its one defect can&rsquo;t bite.</p>
+
+        <div class="specimen sp-nunito">
+          <p class="sp-name">Nunito</p>
+          <p class="sp-line">The lane ran gold under the orchard trees, and the whole valley smelled of rain.</p>
+          <p class="sp-line">AaBbCcDdEeFfGg &middot; 0123456789</p>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> page-text alternate &mdash; the warm, rounded sans to reach for when a piece wants a softer, more modern voice than the house serif or story faces.</li>
+          <li><strong>Proven in:</strong> finalist in the Oct 13, 2026 story-font bake-off. It lost to Andika on one defect: capital I and lowercase l read too much alike for a first-person early reader. Still a favorite &mdash; fine anywhere that defect can&rsquo;t bite.</li>
+          <li><strong>Also on deck:</strong> a page-text option on the BookVizion picker, alongside Andika.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">The BookVizion cover shelf &mdash; its rounded forms sit naturally under Fredoka or Baloo 2 display lines</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F4 · LITERATA ============ -->
+      <article class="entry" id="font-literata">
+        <div class="entry-top">
+          <span class="codename">LITERATA</span>
+          <span class="status">Screen face &middot; Flipbook reader font-picker option &mdash; never a print lock</span>
+        </div>
+        <h2>Literata</h2>
+        <p class="finish-line">A bookish serif made for screens &mdash; the reader&rsquo;s choice inside the flipbook, kept off the printed page by ruling.</p>
+
+        <div class="specimen sp-literata">
+          <p class="sp-name">Literata</p>
+          <p class="sp-line">A style earns its place here only once it is prototype-proven. <em>The same is true of a font.</em></p>
+          <p class="sp-line">AaBbCcDdEeFfGg &middot; 0123456789</p>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> screen reading &mdash; an option in the flipbook reader&rsquo;s font picker, where the reader, not the print lock, chooses the face.</li>
+          <li><strong>The boundary:</strong> never a print lock. Jon ruled Noto Serif over it for <em>Marmalade</em> print on Dec 2, 2026 &mdash; on paper, Noto Serif governs; on screen, Literata is a welcome guest.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Andika in the flipbook picker &mdash; the two reading choices a flipbook reader can switch between</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F5 · CAVEAT ============ -->
+      <article class="entry" id="font-caveat">
+        <div class="entry-top">
+          <span class="codename">CAVEAT</span>
+          <span class="status">Handwriting face &middot; <em>Harlow&rsquo;s Helping Paws</em> &mdash; the signature font from Lois&rsquo;s notes</span>
+        </div>
+        <h2>Caveat</h2>
+        <p class="finish-line">A natural hand &mdash; the face for signatures, dedications and anything meant to read as written by a person, not set by a machine.</p>
+
+        <div class="specimen sp-caveat">
+          <p class="sp-name">Lois Farrell</p>
+          <p class="sp-line">with love, and a little help from our friends</p>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> handwritten bylines and signatures across the books &mdash; anywhere the page should feel personally written.</li>
+          <li><strong>Proven in:</strong> the &ldquo;Written By Lois Farrell&rdquo; byline on <em>Harlow&rsquo;s Accidental Journey</em> (cover and inside-peek page, per the Build Bible &mdash; it is Caveat, <em>not</em> Great Vibes; Jon corrected that Dec 10, 2026); the <em>Marmalade</em> intro sneak-peek byline and author signature; and <em>Helping Paws</em> Notes 4 asks for Harlow&rsquo;s signature in the same Caveat as Lois&rsquo;s.</li>
+          <li><strong>Handle with care:</strong> a handwriting face is seasoning, not structure &mdash; short lines only, never body text, and set it large enough to read as handwriting rather than type.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Andika in the Harlow interior, Noto Serif in Marmalade &mdash; the hand against each book&rsquo;s printed voice</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; free, open license (SIL Open Font License). Full family banked (variable + statics)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F6 · SIGNATURE ALTERNATES ============ -->
+      <article class="entry" id="font-signatures">
+        <div class="entry-top">
+          <span class="codename">SIGNATURE ALTERNATES</span>
+          <span class="status">The hand, ranked &middot; Jon&rsquo;s ranking, Oct 30, 2026</span>
+        </div>
+        <h2>Signature Alternates</h2>
+        <p class="finish-line">When a signature wants more flourish than the house hand &mdash; Jon&rsquo;s ranked alternates, in his order.</p>
+
+        <div class="specimen sp-greatvibes">
+          <p class="sp-name">Lois Farrell</p>
+          <p class="sp-line">Great Vibes &mdash; Jon&rsquo;s #1 signature pick, generally</p>
+        </div>
+        <div class="specimen sp-allura">
+          <p class="sp-name">Lois Farrell</p>
+          <p class="sp-line">Allura &mdash; the second alternate</p>
+        </div>
+        <div class="specimen sp-pinyon">
+          <p class="sp-name">Lois Farrell</p>
+          <p class="sp-line">Pinyon Script &mdash; the third alternate, the most formal hand</p>
+        </div>
+
+        <h3>Where they work</h3>
+        <ul>
+          <li><strong>The ranking is Jon&rsquo;s (Oct 30, 2026):</strong> 1. Great Vibes &middot; 2. Allura &middot; 3. Pinyon Script.</li>
+          <li><strong>One exception, locked:</strong> Great Vibes is Jon&rsquo;s #1 signature pick <em>generally</em> &mdash; but the Harlow byline is Caveat, not Great Vibes (Jon&rsquo;s correction, Dec 10, 2026). Alternates serve new signatures; they never overwrite a locked one.</li>
+          <li><strong>Handle with care:</strong> script faces are for names and short lines only &mdash; never body text, per the shelf&rsquo;s legibility law.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Whichever printed voice the piece runs &mdash; Andika or Noto Serif underneath, the script only on the name</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; all three free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F7 · COVER & DISPLAY SHELF ============ -->
+      <article class="entry" id="font-cover-shelf">
+        <div class="entry-top">
+          <span class="codename">COVER &amp; DISPLAY</span>
+          <span class="status">BookVizion picker shelf &middot; Self-hosted, grouped COVER in the picker &mdash; Oct 26, 2026</span>
+        </div>
+        <h2>Cover &amp; Display Shelf</h2>
+        <p class="finish-line">The loud shelf &mdash; cover and display faces from the BookVizion layout-board picker, grouped COVER so they can never land on page text.</p>
+
+        <div class="shelf">
+          <div class="shelf-row f-fredoka"><div class="sh-face"><span class="sh-name">Fredoka</span><span class="sh-line">Harlow and the Great Garden Rescue</span></div><span class="sh-note">Rounded geometric display &mdash; the friendly cover voice.</span></div>
+          <div class="shelf-row f-baloo"><div class="sh-face"><span class="sh-name">Baloo 2</span><span class="sh-line">Harlow and the Great Garden Rescue</span></div><span class="sh-note">Soft, chunky display with real warmth.</span></div>
+          <div class="shelf-row f-chewy"><div class="sh-face"><span class="sh-name">Chewy</span><span class="sh-line">Harlow and the Great Garden Rescue</span></div><span class="sh-note">Hand-drawn bounce &mdash; the playful one.</span></div>
+          <div class="shelf-row f-luckiest"><div class="sh-face"><span class="sh-name">Luckiest Guy</span><span class="sh-line">Harlow and the Great Garden Rescue</span></div><span class="sh-note">Full poster weight &mdash; the loudest voice on the shelf.</span></div>
+          <div class="shelf-row f-patrick"><div class="sh-face"><span class="sh-name">Patrick Hand</span><span class="sh-line">Harlow and the Great Garden Rescue</span></div><span class="sh-note">A neat marker hand &mdash; display that still reads personal.</span></div>
+        </div>
+
+        <h3>Where they work</h3>
+        <ul>
+          <li><strong>Role:</strong> covers, titles and display lines in the BookVizion layout-board picker &mdash; the faces a cover is auditioned in.</li>
+          <li><strong>The guardrail is structural:</strong> in the picker these five are grouped under COVER, so the tool itself keeps them off page text. The legibility law, enforced by the shelf layout.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Andika or Nunito page text underneath &mdash; display shouts, body reads</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">BookVizion picker, self-hosted &mdash; all five Google Fonts, free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F8 · PAGE ALTERNATES SHELF ============ -->
+      <article class="entry" id="font-page-shelf">
+        <div class="entry-top">
+          <span class="codename">PAGE ALTERNATES</span>
+          <span class="status">BookVizion picker shelf &middot; Page-text options alongside Andika &amp; Nunito &mdash; Oct 26, 2026</span>
+        </div>
+        <h2>Page Alternates</h2>
+        <p class="finish-line">The quiet shelf &mdash; page-text options on the BookVizion picker, for books whose voice runs lighter or more accessible than the house faces.</p>
+
+        <div class="shelf">
+          <div class="shelf-row f-quicksand"><div class="sh-face"><span class="sh-name">Quicksand</span><span class="sh-line">Harlow padded down the lane to see who needed help today.</span></div><span class="sh-note">Light geometric sans &mdash; airy and modern.</span></div>
+          <div class="shelf-row f-atkinson"><div class="sh-face"><span class="sh-name">Atkinson Hyperlegible</span><span class="sh-line">Harlow padded down the lane to see who needed help today.</span></div><span class="sh-note">Built for low-vision readers &mdash; every letterform pulled apart from its lookalikes.</span></div>
+          <div class="shelf-row f-lexend"><div class="sh-face"><span class="sh-name">Lexend</span><span class="sh-line">Harlow padded down the lane to see who needed help today.</span></div><span class="sh-note">Designed for reading proficiency &mdash; calm spacing, easy flow.</span></div>
+          <div class="shelf-row f-gaegu"><div class="sh-face"><span class="sh-name">Gaegu</span><span class="sh-line">Harlow padded down the lane to see who needed help today.</span></div><span class="sh-note">A casual hand that can still carry a page &mdash; the informal option.</span></div>
+        </div>
+
+        <h3>Where they work</h3>
+        <ul>
+          <li><strong>Role:</strong> page-text options in the BookVizion picker, sitting alongside Andika and Nunito for client books and new projects.</li>
+          <li><strong>Accessibility is the theme:</strong> Atkinson Hyperlegible and Lexend both exist to make reading easier &mdash; the shelf to reach for when the reader&rsquo;s needs lead.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">The cover shelf above &mdash; a picker page face under a picker cover face is a complete BookVizion audition</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">BookVizion picker, self-hosted &mdash; all four Google Fonts, free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F9 · WEB & UI SHELF ============ -->
+      <article class="entry" id="font-web-shelf">
+        <div class="entry-top">
+          <span class="codename">WEB &amp; UI</span>
+          <span class="status">Site faces &middot; VizionPress &middot; WavWorkz &middot; MyVizionStudio &middot; book showcase pages &mdash; Dec 2026</span>
+        </div>
+        <h2>Web &amp; UI Faces</h2>
+        <p class="finish-line">The screen shelf &mdash; the faces our sites actually run, paired display-over-text the same way the books pair hand-over-print.</p>
+
+        <div class="shelf">
+          <div class="shelf-row f-fraunces"><div class="sh-face"><span class="sh-name">Fraunces</span><span class="sh-line">VizionPress &mdash; stories, beautifully bound</span></div><span class="sh-note">Display face of the VizionPress site, over Inter text.</span></div>
+          <div class="shelf-row f-spacegrotesk"><div class="sh-face"><span class="sh-name">Space Grotesk</span><span class="sh-line">WavWorkz &middot; MyVizionStudio</span></div><span class="sh-note">Display face of the WavWorkz and MyVizionStudio sites, over Inter text.</span></div>
+          <div class="shelf-row f-inter"><div class="sh-face"><span class="sh-name">Inter</span><span class="sh-line">The text face under both display pairings &mdash; VizionPress, WavWorkz, MyVizionStudio.</span></div><span class="sh-note">The shared UI workhorse across the sites.</span></div>
+          <div class="shelf-row f-manrope"><div class="sh-face"><span class="sh-name">Manrope</span><span class="sh-line">Book showcase pages &mdash; clean, warm, product-quiet.</span></div><span class="sh-note">The showcase face &mdash; lets the book art do the talking.</span></div>
+        </div>
+
+        <h3>Where they work</h3>
+        <ul>
+          <li><strong>Fraunces + Inter</strong> &mdash; the VizionPress site (Dec 2026): Fraunces for display, Inter for text.</li>
+          <li><strong>Space Grotesk + Inter</strong> &mdash; the WavWorkz and MyVizionStudio sites (Dec 2026): same structure, techier display voice.</li>
+          <li><strong>Manrope</strong> &mdash; the book showcase pages.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Each other, as listed &mdash; one display face over Inter is the house web pattern</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; all four free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F10 · CORMORANT GARAMOND ============ -->
+      <article class="entry" id="font-cormorant">
+        <div class="entry-top">
+          <span class="codename">CORMORANT GARAMOND</span>
+          <span class="status">Display face &middot; This library&rsquo;s own headline face</span>
+        </div>
+        <h2>Cormorant Garamond</h2>
+        <p class="finish-line">The elegant display serif &mdash; fine strokes, tall presence, made for titles and headings set large.</p>
+
+        <div class="specimen sp-cormorant">
+          <p class="sp-name">Eternia Oil</p>
+          <p class="sp-line">Painterly fantasy oil &mdash; a legends portrait series</p>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> headlines, titles and cover-style display lines &mdash; the voice that speaks first on a page.</li>
+          <li><strong>Proven in:</strong> this Art Style Library itself &mdash; every heading on this page is set in it, including the one above this card.</li>
+          <li><strong>Handle with care:</strong> its hairline strokes are the beauty and the limit &mdash; set it large; at small sizes it thins out and loses its nerve.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Newsreader &mdash; its standing partner on this page, display above and text below</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F11 · NEWSREADER ============ -->
+      <article class="entry" id="font-newsreader">
+        <div class="entry-top">
+          <span class="codename">NEWSREADER</span>
+          <span class="status">Text face &middot; This library&rsquo;s own body face</span>
+        </div>
+        <h2>Newsreader</h2>
+        <p class="finish-line">A reading serif built for screens &mdash; warm, open and easy over long passages, with a true italic that carries asides gracefully.</p>
+
+        <div class="specimen sp-newsreader">
+          <p class="sp-name">Newsreader</p>
+          <p class="sp-line">A style earns its place here only once it is prototype-proven &mdash; a real test piece, not a description. <em>The same is true of a font.</em></p>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> body text for pages meant to be read on screen &mdash; long-form notes, library entries, web documents.</li>
+          <li><strong>Proven in:</strong> this Art Style Library itself &mdash; the body copy of every card on this page, this sentence included.</li>
+          <li><strong>Why it earned the shelf:</strong> an optical-size family that stays warm and legible from captions to full entries, in light and dark alike.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Cormorant Garamond for display &mdash; the pairing this whole page runs on</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Fonts section opened at Jon&rsquo;s ask</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F12 · IM FELL ENGLISH ============ -->
+      <article class="entry" id="font-im-fell">
+        <div class="entry-top">
+          <span class="codename">IM FELL ENGLISH</span>
+          <span class="status">Display / title face &middot; Jon&rsquo;s pick for the <em>Ebenezer</em> poster &mdash; Dec 20, 2026</span>
+        </div>
+        <h2>IM Fell English</h2>
+        <p class="finish-line">Aged Victorian display &mdash; tall flared serifs and a rough, antique character, for gothic and Dickensian titles.</p>
+
+        <div class="specimen sp-imfell">
+          <p class="sp-name">Ebenezer</p>
+          <p class="sp-line">A Christmas Carol &mdash; nobody does humbug quite like him.</p>
+          <p class="sp-line">AaBbCcDdEeFfGg &middot; 0123456789</p>
+        </div>
+
+        <div class="shelf">
+          <div class="shelf-row f-imfell"><div class="sh-face"><span class="sh-name">Ebenezer</span><span class="sh-line">A Christmas Carol</span></div><span class="sh-note">IM Fell English SC &mdash; the small-caps cut, for title lines that want the carved, inscriptional read.</span></div>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> display / title lettering for gothic, Victorian and Dickensian pieces &mdash; titles and short display lines only, never body text, per the shelf&rsquo;s standing legibility law.</li>
+          <li><strong>Proven in:</strong> Jon&rsquo;s poster match, Dec 20, 2026. Shown the red &ldquo;EBENEZER&rdquo; title lettering from the Scrooge / <em>A Christmas Carol</em> film poster alongside Cinzel Decorative, MedievalSharp and Grenze, his verdict was: &ldquo;I think IM Fell is close and I like&rdquo; &mdash; his pick over the other three.</li>
+          <li><strong>The match he liked:</strong> IM Fell English carries the poster&rsquo;s aged, rough Victorian character; Cinzel Decorative was the cleaner, sharper alternative.</li>
+          <li><strong>The family:</strong> IM Fell English in roman and italic, plus IM Fell English SC in small caps &mdash; the SC cut is shown in the shelf row above.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">A clear, legible body face underneath &mdash; IM Fell does the title, the body face does the reading</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; IM Fell English family by Igino Marini, free, open license (SIL Open Font License). Includes IM Fell English (roman + italic) and IM Fell English SC (small caps)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; picked from the Ebenezer poster match</span></div>
+        </div>
+      </article>
+
+      <!-- ============ F13 · EB GARAMOND ============ -->
+      <article class="entry" id="font-eb-garamond">
+        <div class="entry-top">
+          <span class="codename">EB GARAMOND</span>
+          <span class="status">Literary serif &middot; Jon&rsquo;s pick &mdash; Dec 20, 2026, from the Ebenezer font hunt</span>
+        </div>
+        <h2>EB Garamond</h2>
+        <p class="finish-line">The literary branch of the Garamond family &mdash; elegant, fine and graceful, for fancy title pages and classic book interiors.</p>
+
+        <div class="specimen sp-ebgaramond">
+          <p class="sp-name">EB Garamond</p>
+          <p class="sp-line">A style earns its place only once it is proven &mdash; and the same is true of a typeface.</p>
+          <p class="sp-line">AaBbCcDdEeFfGg &middot; 0123456789 &middot; &ldquo;Classic&rdquo; &mdash; it&rsquo;s</p>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> the literary old-style serif &mdash; fancy title pages, chapter openings and classic book interiors, where a fine, graceful, bookish voice is the point. Set it with room to breathe; its elegance lives in the detail.</li>
+          <li><strong>How it got here:</strong> during the Ebenezer poster hunt, Jon named <strong>Garamond Premier</strong> &mdash; Adobe&rsquo;s commercial Garamond by Robert Slimbach &mdash; and liked its free cousin EB Garamond in the comparison set. His words, Dec 20, 2026: &ldquo;I like eb Garamond too.&rdquo; EB Garamond itself is by Georg Duffner, free on Google Fonts under the OFL &mdash; same family spirit as Garamond Premier, a touch less refined, and print-safe to use.</li>
+          <li><strong>Not the poster match:</strong> for the Ebenezer job, IM Fell English remains Jon&rsquo;s pick &mdash; it has the rough, aged soul of that lettering. EB Garamond on the same poster would read &ldquo;classic novel,&rdquo; not gothic Christmas horror. This card is for the literary work, not the poster work.</li>
+          <li><strong>Handle with care:</strong> never body text at small sizes &mdash; its fine strokes and delicate serifs thin out and lose their nerve small. Keep it at title-page and display sizes, or in interiors set generously.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">Under Cormorant Garamond display, or over Andika / Noto Serif body &mdash; EB Garamond carries the title page, the book&rsquo;s working faces carry the reading</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; EB Garamond by Georg Duffner, free, open license (SIL Open Font License). Garamond Premier is a separate Adobe commercial face by Robert Slimbach, not loaded here</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; Jon liked it alongside Garamond Premier during the Ebenezer font hunt</span></div>
+        </div>
+      </article>
+
+      <!-- ============ VIDEO SECTION ============ -->
+      <div class="section-head" id="video">
+        <div class="rule-orn" aria-hidden="true"><span>❦</span></div>
+        <h2>Video Styles</h2>
+        <p>Our still finishes, in motion. Made with <strong>Muse Video</strong> &mdash; Meta&rsquo;s own video model, built into Muse, not an outside add-on. Short clips with picture and sound generated together.</p>
+        <p class="section-note">This section opens Dec 16, 2026 with its first proven entry below. New video styles join the same way stills do: a real test clip first, then a card.</p>
+      </div>
+
+      <!-- ============ V1 · VID-MARMALADE ============ -->
+      <article class="entry" id="vid-marmalade">
+        <div class="entry-top">
+          <span class="codename">VID-MARMALADE</span>
+          <span class="status">Video &middot; First video style &middot; Prototype-proven Dec 16, 2026 &mdash; Muse Video test clip, Jon-approved</span>
+        </div>
+        <h2>Dimensional Storybook in Motion &mdash; The Storm Test</h2>
+        <p class="finish-line">&ldquo;Marmalade in the moonlit orchard as the storm rolls in &mdash; the look up, then the dash to the rescue.&rdquo;</p>
+
+        <figure class="video-fig">
+          <div class="video-shell">
+            <video controls playsinline preload="metadata" poster="assets/vid-marmalade-poster.jpg" aria-label="Marmalade storm test clip: an orange tabby cat stands on a wet orchard path under a full moon as rain begins, looks up with determination, then dashes down the path between the trees">
+              <source src="assets/vid-marmalade-storm.mp4" type="video/mp4" />
+              Your browser can&rsquo;t play this clip inline. The poster frame below shows its opening shot.
+            </video>
+          </div>
+          <figcaption>The test itself &mdash; 12 seconds, with sound. Marmalade on the wet orchard path as the storm arrives: wind in his fur, rain streaking through the moonlight, a lift of the head, then the dash between the trees, paws splashing. Rain, distant thunder and the orchestral swell were all briefed and generated with the picture. Play it with sound on.</figcaption>
+        </figure>
+
+        <div class="video-meta" aria-label="Clip facts">
+          <span>12 SEC</span>
+          <span>1280 &times; 720 &middot; 16:9</span>
+          <span>SOUND: RAIN + THUNDER + SCORE</span>
+          <span>MODEL: MUSE VIDEO</span>
+          <span>2 BEATS, STITCHED</span>
+        </div>
+
+        <h3>What it is</h3>
+        <p>The <strong>DS-MARMALADE finish, moving</strong>. The same warm, dimensional storybook hand &mdash; grouped rounded forms, silky luminous fur, painterly world &mdash; carried into a short film clip instead of a still spread. It was the first-ever Muse Video test on this desk, made from a one-paragraph brief, and it held: the same orange tabby throughout, markings and green eyes steady from the wide shot through the close look-up to the full-stretch run.</p>
+        <p><strong>Scope, stated plainly:</strong> this is a <strong>capability test, not book art</strong>. Nothing in the clip is canon for <em>Marmalade &mdash; The Hero</em>, and it does not touch the book&rsquo;s locked spreads or the still-image lane. Its job was to prove the video style &mdash; and it did.</p>
+
+        <h3>The two beats</h3>
+        <div class="beats">
+          <div class="beat">
+            <span class="b-label">BEAT 1 &mdash; THE STAND</span>
+            <p>Marmalade stands full-body on the wet path, moon breaking through storm cloud behind him. Rain starts, leaves stir, and he <strong>looks up</strong> &mdash; close on the face, green eyes lifted, expression turning determined. The hero moment before anything moves fast.</p>
+          </div>
+          <div class="beat">
+            <span class="b-label">BEAT 2 &mdash; THE DASH</span>
+            <p>He goes. A low, stretched run down the path between the apple trees, tail streaming, paws throwing up splashes from the wet ground while the <strong>music rises</strong> under the rain and thunder. One clear action, held to the end of the clip.</p>
+          </div>
+        </div>
+        <p>Longer pieces are built the same way this one was: <strong>short clips, one beat each, stitched in sequence</strong> &mdash; up to 6 clips in a single request. Brief each beat separately rather than asking one clip to do everything.</p>
+
+        <h3>The brief that made it</h3>
+        <div class="brief-box">
+          <p>Marmalade&rsquo;s hero moment from the book: the orange cat in the moonlit orchard as the storm rolls in, looking up with determination and dashing off to the rescue &mdash; rain, distant thunder, and a little orchestral swell for sound.</p>
+        </div>
+        <p>That one paragraph carried the whole clip because it named, in order, what every brief for this style should name:</p>
+        <ul>
+          <li><strong>Character + finish:</strong> who it is, in the named finish &mdash; here, Marmalade in the Dimensional Storybook (Marmalade) hand. Say the still style&rsquo;s name and the video inherits its look.</li>
+          <li><strong>Setting + light:</strong> one place, one light &mdash; moonlit orchard, storm arriving. A single strong setting reads better than a tour.</li>
+          <li><strong>Beats, in sequence:</strong> stand &rarr; look up &rarr; dash. Simple, physical actions the model can stage cleanly.</li>
+          <li><strong>Weather as motion:</strong> rain, wind in fur and leaves, splashing paws &mdash; movement layered on movement is what makes it feel filmed, not animated still.</li>
+          <li><strong>Sound, briefed like picture:</strong> rain, distant thunder, orchestral swell. Muse Video generates the sound with the clip &mdash; if the brief doesn&rsquo;t name it, don&rsquo;t expect it.</li>
+        </ul>
+
+        <h3>How the finish translates</h3>
+        <ul>
+          <li><strong>Identity held across the cut:</strong> same cat, same striping, same cream ruff and white paws in the wide, the close-up and the run &mdash; the video equivalent of governing off the keeper. Check the whole clip, not a single frame, before calling a take good.</li>
+          <li><strong>Fur stays grouped and silky in motion</strong> &mdash; flowing masses with light in them, per the DS-MARMALADE card. The still finish&rsquo;s NEVER list still applies: no plastic 3D gloss, no photoreal strand-by-strand hair.</li>
+          <li><strong>Light does the storytelling:</strong> moonlight through breaking cloud gives the warm-gold against blue-grey storm palette, even at night &mdash; Marmalade stays the warmest thing in frame.</li>
+        </ul>
+
+        <div class="callout never">
+          <h4>Never &mdash; for this video style</h4>
+          <ul>
+            <li><strong>Don&rsquo;t treat a test clip as book canon.</strong> Video takes live here as style proof; book spreads stay governed by their locked still keepers.</li>
+            <li><strong>No frame-exact expectations:</strong> each generation is a fresh performance, not an animation of a specific spread. Brief the scene; judge the take whole.</li>
+            <li><strong>No silent briefs:</strong> if a clip needs rain, thunder or music, name the sound in the brief &mdash; sound is generated, not added later.</li>
+            <li><strong>No cramming:</strong> one beat per clip. A stand, a look, a dash each earn their own clip when a piece runs longer.</li>
+          </ul>
+        </div>
+
+        <blockquote class="verdict">
+          &ldquo;Looks fantastic!&rdquo;
+          <cite>&mdash; Jon&rsquo;s verdict on the test clip, Dec 16, 2026</cite>
+        </blockquote>
+
+        <div class="callout">
+          <h4>Known limits &mdash; from the first test</h4>
+          <ul>
+            <li><strong>Clips are short</strong> (this one: 12 seconds from two stitched beats). Anything longer is a sequence, planned beat by beat &mdash; not one long generation.</li>
+            <li><strong>Consistency is proven for one character in one setting.</strong> Multi-character scenes, dialogue and exact likeness against a locked portrait are untested in video &mdash; prototype before promising them.</li>
+          </ul>
+        </div>
+
+        <h3>Recipe record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 16, 2026 &mdash; video section opened; first entry proven on the Marmalade storm test the same day.</span></div>
+          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Muse Video (Meta native) &mdash; text brief, sound generated with picture; no outside video service</span></div>
+          <div class="meta-row"><span class="m-key">FORMAT</span><span class="m-val">12 sec &middot; 1280 &times; 720 &middot; 16:9 &middot; MP4 (H.264 + AAC) &middot; Web copy compressed from the 22 MB master, poster frame from the clip itself</span></div>
+          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
+          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">VID-MARMALADE-&hellip;</span></div>
+          <div class="meta-row"><span class="m-key">STILL PARENT</span><span class="m-val">DS-MARMALADE &mdash; this style is that finish in motion; the still card&rsquo;s palette and NEVER list carry over</span></div>
+        </div>
+      </article>
+
+      <footer class="colophon">
+        <div class="rule-orn" aria-hidden="true"><span>❦</span></div>
+        <p>Art Style Library v1.17 &middot; Dec 20, 2026 &middot; Steward: Trinity</p>
+        <p>Full recipes live in <code>~/workspace/projects/style-library/</code> and the Book Project Kit.<br />
+        Recipe copies refresh in the same pass whenever a governing original changes.</p>
+      </footer>
+
+    </div>
+    <div class="copied-toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var toast = document.getElementById('toast');
+        var timer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () { toast.classList.remove('show'); }, 1600);
+        }
+        document.querySelectorAll('button.swatch').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var hex = btn.getAttribute('data-hex');
+            function done() { showToast(hex + ' copied'); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(hex).then(done, function () { showToast(hex); });
+            } else {
+              showToast(hex);
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
