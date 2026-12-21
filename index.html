@@ -662,7 +662,7 @@
       @media (min-width: 700px) {
         .entries-grid { align-items: start; }
         .entries-grid > article.entry { height: auto; }
-        .entries-grid > article.entry > .entry-top { min-height: 84px; }
+        .entries-grid > article.entry > .entry-top { min-height: 42px; }
         .entries-grid > article.entry > h2 { min-height: 50px; }
         .entries-grid > article.entry > .finish-line { min-height: 62px; }
         .entries-grid > article.entry .stage-frame { aspect-ratio: 4 / 5; }
@@ -670,7 +670,7 @@
         .entries-grid > article.entry:not(:has(> a.dl-link)) > .recipe-btn { margin-top: auto; }
       }
       @media (min-width: 1200px) {
-        .entries-grid > article.entry > .entry-top { min-height: 127px; }
+        .entries-grid > article.entry > .entry-top { min-height: 70px; }
         .entries-grid > article.entry > h2 { min-height: 74px; }
       }
       /* pass 18 — caption clamp: the note under each image shows 3 lines with a
@@ -692,6 +692,9 @@
       .entries-grid > article.entry > .recipe-btn { margin-top: 8px; }
       .cap-slot { height: 24px; flex: none; }
       .swap-slot { height: 48px; margin-top: 14px; flex: none; }
+      /* pass 21 — status line lives at the top of the Recipe, not on the face */
+      .recipe-body .status { display: block; font-family: "IBM Plex Mono", monospace;
+        font-size: 11px; letter-spacing: .1em; margin: 0 0 14px; opacity: .75; }
       .cap-toggle { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .12em;
         text-transform: uppercase; color: var(--accent); background: none; border: none;
         padding: 5px 0 0; margin: 0; cursor: pointer; }
@@ -4348,6 +4351,9 @@ body.lb-open #lb-copy{display:flex}
 (function () {
   function setup() {
     document.querySelectorAll('.entries-grid > article.entry').forEach(function (card) {
+      var st = card.querySelector(':scope > .entry-top .status');
+      var rbody = card.querySelector(':scope > .recipe-body');
+      if (st && rbody) rbody.insertBefore(st, rbody.firstChild);
       var fig = card.querySelector(':scope > figure.stage');
       if (!fig) return;
       var cap = fig.querySelector('figcaption');
