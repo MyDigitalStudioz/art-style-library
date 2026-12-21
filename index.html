@@ -673,6 +673,17 @@
         .entries-grid > article.entry > .entry-top { min-height: 113px; }
         .entries-grid > article.entry > h2 { min-height: 74px; }
       }
+      /* pass 18 — caption clamp: the note under each image shows 3 lines with a
+         More/Less toggle when it runs longer; the caption zone is reserved at
+         3 lines so every card keeps the same skeleton. */
+      .entries-grid > article.entry > figure.stage figcaption { min-height: 69px; }
+      .entries-grid > article.entry > figure.stage figcaption.cap-clamped > span:not([hidden]) {
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .cap-toggle { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .12em;
+        text-transform: uppercase; color: var(--accent); background: none; border: none;
+        padding: 6px 0 0; margin: 0; cursor: pointer; align-self: flex-start; }
+      .cap-toggle:hover { text-decoration: underline; }
     </style>
   </head>
   <body>
@@ -4311,6 +4322,42 @@ body.lb-open #lb-copy{display:flex}
   });
   var onScroll = function(){ if(window.scrollY > 240){ cue.classList.add('gone'); window.removeEventListener('scroll', onScroll); } };
   window.addEventListener('scroll', onScroll, {passive:true});
+})();
+</script>
+<script>
+/* pass 18 — caption clamp: 3 lines + More/Less where a caption runs longer */
+(function () {
+  function setup() {
+    document.querySelectorAll('.entries-grid > article.entry').forEach(function (card) {
+      var fig = card.querySelector(':scope > figure.stage');
+      if (!fig) return;
+      var cap = fig.querySelector('figcaption');
+      if (!cap) return;
+      var spans = cap.querySelectorAll('.cap-a, .cap-b');
+      if (!spans.length) return;
+      cap.classList.add('cap-clamped');
+      var needs = false;
+      spans.forEach(function (s) {
+        var wasHidden = s.hidden;
+        cap.classList.remove('cap-clamped');
+        s.hidden = false;
+        var lh = parseFloat(getComputedStyle(s).lineHeight) || 23;
+        if (s.getBoundingClientRect().height > lh * 3 + 2) needs = true;
+        s.hidden = wasHidden;
+        cap.classList.add('cap-clamped');
+      });
+      if (!needs) return;
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'cap-toggle'; btn.textContent = 'More ▾';
+      btn.addEventListener('click', function () {
+        var clamped = cap.classList.toggle('cap-clamped');
+        btn.textContent = clamped ? 'More ▾' : 'Less ▴';
+      });
+      fig.parentNode.insertBefore(btn, fig.nextSibling);
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(setup, 30); });
+  else window.addEventListener('load', setup);
 })();
 </script>
 </body>
