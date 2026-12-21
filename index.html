@@ -366,6 +366,8 @@
       .sp-pinyon .sp-line { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 1.6rem; }
       .sp-imfell .sp-name { font-family: "IM Fell English", Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 6.5vw, 3.4rem); letter-spacing: .01em; }
       .sp-imfell .sp-line { font-family: "IM Fell English", Georgia, serif; font-weight: 400; font-size: 1.22rem; }
+      .sp-imfellsc .sp-name { font-family: "IM Fell English SC", "IM Fell English", Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 6.5vw, 3.4rem); letter-spacing: .01em; }
+      .sp-imfellsc .sp-line { font-family: "IM Fell English SC", "IM Fell English", Georgia, serif; font-weight: 400; font-size: 1.22rem; }
       .sp-ebgaramond .sp-name { font-family: "EB Garamond", Georgia, serif; font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.6rem); }
       .sp-ebgaramond .sp-line { font-family: "EB Garamond", Georgia, serif; font-size: 1.2rem; }
 
@@ -774,8 +776,8 @@
       @media (max-width: 720px) { .tb-panel { grid-template-columns: repeat(2, 1fr); } .tb-brand { display: none; } }
       @media (max-width: 460px) { .tb-panel { grid-template-columns: 1fr; } }
 
-      .fonts-band { background: #1A1510; box-shadow: 0 0 0 100vmax #1A1510; clip-path: inset(0 -100vmax);
-        border-top: 1px solid rgba(227,179,65,.4); padding: 30px 0 10px; margin-top: 34px; }
+      .fonts-band { background: linear-gradient(168deg, #28282d 0%, #1a1a1e 52%, #101013 100%); box-shadow: 0 0 0 100vmax #1a1a1e; clip-path: inset(0 -100vmax);
+        border-top: 1px solid rgba(227,179,65,.4); padding: 34px 0 42px; margin-top: 34px; }
 
       #toTop { position: fixed; right: 18px; bottom: 18px; z-index: 70; width: 46px; height: 46px;
         background: #101112; color: #E3B341; border: 1px solid rgba(227,179,65,.65); font-size: 19px; line-height: 1;
@@ -849,7 +851,7 @@
       .tb-panel-foot a:hover { color: var(--accent); }
 
       /* fonts band + back-to-top, ivory skin */
-      html[data-theme="light"] .fonts-band { background: #efe0c2; box-shadow: 0 0 0 100vmax #efe0c2; border-top-color: rgba(156,116,16,.4); }
+      html[data-theme="light"] .fonts-band { background: linear-gradient(168deg, #f4e7c8 0%, #eee0bd 52%, #e7d5ab 100%); box-shadow: 0 0 0 100vmax #eee0bd; border-top-color: rgba(156,116,16,.4); }
       html[data-theme="light"] #toTop { background: #fdf6e7; color: #9c7410; border-color: rgba(156,116,16,.6); }
       html[data-theme="light"] #toTop:hover { background: #e3b341; color: #101112; }
 
@@ -3672,16 +3674,12 @@
           <p class="sp-line">AaBbCcDdEeFfGg &middot; 0123456789</p>
         </div>
 
-        <div class="shelf">
-          <div class="shelf-row f-imfell"><div class="sh-face"><span class="sh-name">Ebenezer</span><span class="sh-line">A Christmas Carol</span></div><span class="sh-note">IM Fell English SC &mdash; the small-caps cut, for title lines that want the carved, inscriptional read.</span></div>
-        </div>
-
         <h3>Where it works</h3>
         <ul>
           <li><strong>Role:</strong> display / title lettering for gothic, Victorian and Dickensian pieces &mdash; titles and short display lines only, never body text, per the shelf&rsquo;s standing legibility law.</li>
           <li><strong>Proven in:</strong> Jon&rsquo;s poster match, Dec 20, 2026. Shown the red &ldquo;EBENEZER&rdquo; title lettering from the Scrooge / <em>A Christmas Carol</em> film poster alongside Cinzel Decorative, MedievalSharp and Grenze, his verdict was: &ldquo;I think IM Fell is close and I like&rdquo; &mdash; his pick over the other three.</li>
           <li><strong>The match he liked:</strong> IM Fell English carries the poster&rsquo;s aged, rough Victorian character; Cinzel Decorative was the cleaner, sharper alternative.</li>
-          <li><strong>The family:</strong> IM Fell English in roman and italic, plus IM Fell English SC in small caps &mdash; the SC cut is shown in the shelf row above.</li>
+          <li><strong>The family:</strong> IM Fell English in roman and italic. Its small-caps cut, IM Fell English SC, has its own card right after this one.</li>
         </ul>
 
         <h3>Record</h3>
@@ -3691,8 +3689,40 @@
           <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 &mdash; picked from the Ebenezer poster match</span></div>
         </div>
       
-        <p class="font-links"><a class="src-link" href="https://fonts.google.com/specimen/IM+Fell+English" target="_blank" rel="noopener">IM FELL ENGLISH SOURCE &nearr;</a><a class="src-link" href="https://fonts.google.com/specimen/IM+Fell+English+SC" target="_blank" rel="noopener">IM FELL ENGLISH SC SOURCE &nearr;</a></p>
+        <p class="font-links"><a class="src-link" href="https://fonts.google.com/specimen/IM+Fell+English" target="_blank" rel="noopener">IM FELL ENGLISH SOURCE &nearr;</a></p>
       </article>
+
+      <article class="entry" id="font-im-fell-sc">
+        <div class="entry-top">
+          <span class="codename">IM FELL ENGLISH SC</span>
+          <span class="status">Display / title face &middot; the small-caps cut &middot; companion to IM Fell English</span>
+        </div>
+        <h2>IM Fell English SC</h2>
+        <p class="finish-line">The small-caps cut &mdash; carved, inscriptional capitals for title lines that want a chiseled, engraved read.</p>
+
+        <div class="specimen sp-imfellsc">
+          <p class="sp-name">Ebenezer</p>
+          <p class="sp-line">A Christmas Carol &mdash; nobody does humbug quite like him.</p>
+          <p class="sp-line">AaBbCcDdEeFfGg &middot; 0123456789</p>
+        </div>
+
+        <h3>Where it works</h3>
+        <ul>
+          <li><strong>Role:</strong> small-caps display lettering &mdash; title lines, chapter heads and poster lines that want the carved, inscriptional read. Display only, never body text, per the shelf&rsquo;s standing legibility law.</li>
+          <li><strong>The cut:</strong> the small-caps companion to IM Fell English &mdash; same aged Victorian character, set in capitals with the lowercase as true small caps.</li>
+          <li><strong>Its own card:</strong> it lived as a shelf row inside the IM Fell English card until Dec 21, 2026, when Jon split the family into two cards so neither stretches the other.</li>
+        </ul>
+
+        <h3>Record</h3>
+        <div class="meta-rows">
+          <div class="meta-row"><span class="m-key">PAIRS WITH</span><span class="m-val">IM Fell English for mixed-case display, and a clear, legible body face underneath</span></div>
+          <div class="meta-row"><span class="m-key">SOURCE</span><span class="m-val">Google Fonts &mdash; IM Fell English SC, part of the IM Fell English family by Igino Marini, free, open license (SIL Open Font License)</span></div>
+          <div class="meta-row"><span class="m-key">ADDED</span><span class="m-val">Dec 20, 2026 with the family &mdash; given its own card Dec 21, 2026</span></div>
+        </div>
+
+        <p class="font-links"><a class="src-link" href="https://fonts.google.com/specimen/IM+Fell+English+SC" target="_blank" rel="noopener">IM FELL ENGLISH SC SOURCE &nearr;</a></p>
+      </article>
+
 
       <!-- ============ F13 · EB GARAMOND ============ -->
       <article class="entry" id="font-eb-garamond">
