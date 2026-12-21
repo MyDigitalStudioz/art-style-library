@@ -3510,8 +3510,7 @@
               var figs = card.querySelectorAll('figure.stage');
               if (figs.length > 1) body.appendChild(figs[1]);
             }
-            var fl = card.querySelector('.finish-line');
-              if (fl) { var clone = fl.cloneNode(true); body.insertBefore(clone, body.firstChild); }
+
               var rb = document.createElement('button');
               rb.type = 'button'; rb.className = 'recipe-btn'; rb.textContent = 'Recipe \u25BE';
               rb.addEventListener('click', function () {
