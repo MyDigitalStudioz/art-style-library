@@ -660,8 +660,8 @@
          same 4/5 box, and the download + recipe buttons pin to the card foot,
          so rows line up at the swap button, the image, and the bottom buttons. */
       @media (min-width: 700px) {
-        .entries-grid { align-items: stretch; }
-        .entries-grid > article.entry { height: 100%; }
+        .entries-grid { align-items: start; }
+        .entries-grid > article.entry { height: auto; }
         .entries-grid > article.entry > .entry-top { min-height: 77px; }
         .entries-grid > article.entry > h2 { min-height: 50px; }
         .entries-grid > article.entry > .finish-line { min-height: 62px; }
@@ -680,9 +680,10 @@
       .entries-grid > article.entry > figure.stage figcaption.cap-clamped > span:not([hidden]) {
         display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
       }
+      .cap-slot { height: 24px; flex: none; }
       .cap-toggle { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .12em;
         text-transform: uppercase; color: var(--accent); background: none; border: none;
-        padding: 6px 0 0; margin: 0; cursor: pointer; align-self: flex-start; }
+        padding: 5px 0 0; margin: 0; cursor: pointer; }
       .cap-toggle:hover { text-decoration: underline; }
     </style>
   </head>
@@ -4346,6 +4347,9 @@ body.lb-open #lb-copy{display:flex}
         s.hidden = wasHidden;
         cap.classList.add('cap-clamped');
       });
+      var slot = document.createElement('div');
+      slot.className = 'cap-slot';
+      fig.parentNode.insertBefore(slot, fig.nextSibling);
       if (!needs) return;
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'cap-toggle'; btn.textContent = 'More ▾';
@@ -4353,7 +4357,7 @@ body.lb-open #lb-copy{display:flex}
         var clamped = cap.classList.toggle('cap-clamped');
         btn.textContent = clamped ? 'More ▾' : 'Less ▴';
       });
-      fig.parentNode.insertBefore(btn, fig.nextSibling);
+      slot.appendChild(btn);
     });
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(setup, 30); });
