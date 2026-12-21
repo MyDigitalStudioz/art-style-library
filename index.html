@@ -3111,13 +3111,7 @@
           <figcaption>The test itself &mdash; 12 seconds, with sound. Marmalade on the wet orchard path as the storm arrives: wind in his fur, rain streaking through the moonlight, a lift of the head, then the dash between the trees, paws splashing. Rain, distant thunder and the orchestral swell were all briefed and generated with the picture. Play it with sound on.</figcaption>
         </figure>
 
-        <div class="video-meta" aria-label="Clip facts">
-          <span>12 SEC</span>
-          <span>1280 &times; 720 &middot; 16:9</span>
-          <span>SOUND: RAIN + THUNDER + SCORE</span>
-          <span>MODEL: MUSE VIDEO</span>
-          <span>2 BEATS, STITCHED</span>
-        </div>
+        
 
         <h3>What it is</h3>
         <p>The <strong>DS-MARMALADE finish, moving</strong>. The same warm, dimensional storybook hand &mdash; grouped rounded forms, silky luminous fur, painterly world &mdash; carried into a short film clip instead of a still spread. It was the first-ever Muse Video test on this desk, made from a one-paragraph brief, and it held: the same orange tabby throughout, markings and green eyes steady from the wide shot through the close look-up to the full-stretch run.</p>
@@ -3187,6 +3181,13 @@
           <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
           <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">VID-MARMALADE-&hellip;</span></div>
           <div class="meta-row"><span class="m-key">STILL PARENT</span><span class="m-val">DS-MARMALADE &mdash; this style is that finish in motion; the still card&rsquo;s palette and NEVER list carry over</span></div>
+        </div>
+          <div class="video-meta" aria-label="Clip facts">
+          <span>12 SEC</span>
+          <span>1280 &times; 720 &middot; 16:9</span>
+          <span>SOUND: RAIN + THUNDER + SCORE</span>
+          <span>MODEL: MUSE VIDEO</span>
+          <span>2 BEATS, STITCHED</span>
         </div>
       </article>
 
@@ -3744,6 +3745,12 @@
         }
         btns.a.forEach(function (b) { if (b) b.addEventListener('click', function () { setCardView('a', true); }); });
         btns.b.forEach(function (b) { if (b) b.addEventListener('click', function () { setCardView('b', true); }); });
+        /* DS-MOTION: the clip facts belong at the top of its Recipe, as a direct
+           child of the recipe body (the accordion builder would otherwise sweep
+           them into a closed section). */
+        var vmEl = document.querySelector('#vid-marmalade .video-meta');
+        var rbEl = document.querySelector('#vid-marmalade .recipe-body');
+        if (vmEl && rbEl) rbEl.insertBefore(vmEl, rbEl.firstChild);
         var saved = 'a';
         try { saved = localStorage.getItem(KEY) || 'a'; } catch (e) {}
         setCardView(saved === 'b' ? 'b' : 'a', false);
