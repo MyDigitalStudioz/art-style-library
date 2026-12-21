@@ -2969,9 +2969,13 @@
         <h2>Coloring Book Line</h2>
         <p class="finish-line">Pure black line on white &mdash; the finished illustration redrawn as a page you can sit down and color by hand.</p>
 
-        <figure class="stage">
+        <div class="view-toggle" role="group" aria-label="Choose view">
+          <button type="button" class="vt-btn active" data-view="a">COVER</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
+        </div>
+        <figure class="stage" data-view-a="assets/cbline-cover.png" data-view-b="assets/cbline-full.png" data-alt-a="The Harlow's Accidental Journey cover converted to a coloring page: Harlow in black line art with the title and byline as hollow outline lettering" data-alt-b="Harlow, a seal-point Ragdoll cat, shown full body as a black-and-white coloring page: seated three-quarter view, plume tail curled in front, his blaze, mask and ruff drawn as closed colorable regions">
           <div class="stage-frame"><img src="assets/cbline-cover.png" alt="The Harlow's Accidental Journey cover converted to a coloring page: Harlow in black line art with the title and byline as hollow outline lettering" width="1200" height="1311" loading="lazy" /></div>
-          <figcaption>The proven cover (v2) &mdash; title and byline carried onto the page as colorable outline lettering, proofed glyph by glyph, and the master thresholded to pure black on white.</figcaption>
+          <figcaption><span class="cap-a">The proven cover (v2) &mdash; title and byline carried onto the page as colorable outline lettering, proofed glyph by glyph, and the master thresholded to pure black on white.</span><span class="cap-b" hidden>The full body &mdash; Harlow seated head to tail as a coloring page in the same line: blaze, mask and ruff drawn as closed regions a colorist can follow, master thresholded to pure black on white.</span></figcaption>
         </figure>
         <a class="dl-link" href="assets/cbline-cover.png" download>DOWNLOAD IMAGE &darr;</a>
 
@@ -3038,9 +3042,13 @@
         <h2>Coloring Book Line &mdash; ChatGPT Method</h2>
         <p class="finish-line">The detailed fine-line edition &mdash; crisp contours, tapered fur strokes, generous open white, used exactly as the generator returns it.</p>
 
-        <figure class="stage">
+        <div class="view-toggle" role="group" aria-label="Choose view">
+          <button type="button" class="vt-btn active" data-view="a">COVER</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
+        </div>
+        <figure class="stage" data-view-a="assets/cbgpt-cover.png" data-view-b="assets/cbgpt-full.png" data-alt-a="The Harlow's Accidental Journey cover in ChatGPT's fine-line method: intricate daisies and lupines, barn wood grain, fine strokes around Harlow's eyes, title as hollow outline letters" data-alt-b="Harlow, a seal-point Ragdoll cat, shown full body as a fine-line black-and-white coloring page: seated three-quarter view, plume tail curled in front, his blaze, mask and ruff drawn as closed colorable regions with tapered pen strokes">
           <div class="stage-frame"><img src="assets/cbgpt-cover.png" alt="The Harlow's Accidental Journey cover in ChatGPT's fine-line method: intricate daisies and lupines, barn wood grain, fine strokes around Harlow's eyes, title as hollow outline letters" width="1199" height="1312" loading="lazy" /></div>
-          <figcaption>The trial fine-line cover &mdash; generated first, from the color cover alone, and the style keystone every spread in this method hangs off. Used exactly as returned: no thresholding, no cleanup.</figcaption>
+          <figcaption><span class="cap-a">The trial fine-line cover &mdash; generated first, from the color cover alone, and the style keystone every spread in this method hangs off. Used exactly as returned: no thresholding, no cleanup.</span><span class="cap-b" hidden>The full body in the fine-line edition &mdash; Harlow seated head to tail, the same closed marking regions drawn with the recipe&rsquo;s tapered strokes and generous open white. Used exactly as returned.</span></figcaption>
         </figure>
         <a class="dl-link" href="assets/cbgpt-cover.png" download>DOWNLOAD IMAGE &darr;</a>
 
@@ -3650,7 +3658,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.39 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.40 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
