@@ -532,6 +532,8 @@
       article.entry .swap-btn { margin-top: 14px; }
       #toTop { border-radius: 10px; }
       body.lb-open #toTop { opacity: 0 !important; pointer-events: none !important; }
+      .viewbar { flex-wrap: wrap; row-gap: 10px; }
+      .vb-show-label { margin-left: 14px; }
       #lb-cap { max-width: min(94vw, 660px); padding-right: 70px; box-sizing: border-box; }
       body #toTop { background: rgba(13,14,16,.52); backdrop-filter: blur(14px) saturate(1.5);
         -webkit-backdrop-filter: blur(14px) saturate(1.5); border-color: rgba(227,179,65,.5);
@@ -766,6 +768,7 @@
         </nav>
         <div class="tb-panel" id="stylesPanel" hidden>
           <div class="tb-viewrow"><span class="tb-viewlabel">VIEW</span><button type="button" class="vb-btn active" id="viewCardsP">CARDS</button><button type="button" class="vb-btn" id="viewGridP">GRID</button></div>
+          <div class="tb-viewrow"><span class="tb-viewlabel">CARD VIEW</span><button type="button" class="vb-btn active" id="cvAP">PORTRAITS</button><button type="button" class="vb-btn" id="cvBP">FULL BODIES</button></div>
           <div class="tb-search"><input id="styleSearch" type="search" placeholder="FILTER STYLES&hellip;" aria-label="Filter styles" autocomplete="off" /></div>
           <div class="tb-group"><h4>HOUSE STANDARDS</h4><a href="#ds-harlow">DS-HARLOW</a><a href="#ds-marmalade">DS-MARMALADE</a><a href="#longlook">LONGLOOK</a><a href="#cb-line">CB-LINE</a><a href="#cb-line-gpt">CB-LINE-GPT</a><a href="#video">DS-MOTION</a></div>
           <div class="tb-group"><h4>PAINT & INK</h4><a href="#eternia-oil">ETERNIA-OIL</a><a href="#gouache">GOUACHE</a><a href="#wash-ink">WASH-INK</a><a href="#splash">SPLASH</a><a href="#baroque-noir">BAROQUE-NOIR</a><a href="#glamour-ink">GLAMOUR-INK</a><a href="#ink-noir">INK-NOIR</a><a href="#vitrail">VITRAIL</a><a href="#papercut">PAPERCUT</a></div>
@@ -850,6 +853,11 @@
           <button type="button" class="bs-btn active" id="viewCards">CARDS</button>
           <button type="button" class="bs-btn" id="viewGrid">GRID</button>
         </div>
+        <span class="vb-label vb-show-label">SHOW</span>
+        <div class="browser-switch vb-switch" role="group" aria-label="Card view">
+          <button type="button" class="bs-btn active" id="cvA">PORTRAITS</button>
+          <button type="button" class="bs-btn" id="cvB">FULL BODIES</button>
+        </div>
       </div>
 <p class="grid-note" id="gridNote" hidden>GRID VIEW &mdash; the whole shelf at a glance, full cards tucked away. Tap a style&rsquo;s name to open its card; tap a picture to see it big.</p>
         <div class="style-grid" id="styleGrid" hidden></div>
@@ -864,14 +872,14 @@
         <p class="finish-line">&ldquo;Polished dimensional storybook &mdash; rich color, grouped rounded forms, warm dimensional light.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/harlow-portrait.jpg" data-view-b="assets/ds-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in the polished dimensional storybook finish" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in the Dimensional Storybook Harlow finish">
-          <div class="stage-frame"><img src="assets/harlow-portrait.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in the polished dimensional storybook finish" width="1254" height="1254" /></div>
-          <figcaption><span class="cap-a">Harlow&rsquo;s canonical cast portrait &mdash; the finish every Harlow spread, cast piece and board is governed by.</span><span class="cap-b" hidden>The portrait bust &mdash; Harlow&rsquo;s canonical face up close: the blaze, the azure eyes and the cream ruff in the house finish.</span></figcaption>
+        <figure class="stage" data-view-a="assets/ds-harlow-bust.jpg" data-view-b="assets/harlow-portrait.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in the Dimensional Storybook Harlow finish" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in the polished dimensional storybook finish">
+          <div class="stage-frame"><img src="assets/ds-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in the Dimensional Storybook Harlow finish" width="1254" height="1254" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; Harlow&rsquo;s canonical face up close: the blaze, the azure eyes and the cream ruff in the house finish.</span><span class="cap-b" hidden>Harlow&rsquo;s canonical cast portrait &mdash; the finish every Harlow spread, cast piece and board is governed by.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/harlow-portrait.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/ds-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>The core</h3>
         <p><span class="ratio">65&ndash;75%</span> believable anatomy, recognizable identity and dimensional form, with <span class="ratio">25&ndash;35%</span> tasteful storybook stylization. The finish sits between realistic 3D rendering and watercolor picture-book illustration &mdash; leaning to artwork, not CGI: convincing three-dimensional volume, sculpted-looking form and clean silhouettes, without ever reading as a literal 3D render.</p>
@@ -1496,14 +1504,14 @@
         <p class="finish-line">&ldquo;AAA game splash-art finish &mdash; bold brushstrokes, weathered paint, and one oversized element.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/splash-tail.jpg" data-view-b="assets/splash-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in gritty painterly splash art: a vertical poster with an enormous swirling plume tail curling through the foreground, bold visible brushstrokes and chunky weathered paint texture, warm god rays through a misty forest" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in gritty painterly splash art">
-          <div class="stage-frame"><img src="assets/splash-tail.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in gritty painterly splash art: a vertical poster with an enormous swirling plume tail curling through the foreground, bold visible brushstrokes and chunky weathered paint texture, warm god rays through a misty forest" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow in a vertical splash-art poster, his enormous tail curling huge through the foreground, warm god rays through the mist behind him. The tail is the locked oversized element.</span><span class="cap-b" hidden>The portrait bust &mdash; the splash-poster energy brought in close on his face.</span></figcaption>
+        <figure class="stage" data-view-a="assets/splash-harlow-bust.jpg" data-view-b="assets/splash-tail.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in gritty painterly splash art" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in gritty painterly splash art: a vertical poster with an enormous swirling plume tail curling through the foreground, bold visible brushstrokes and chunky weathered paint texture, warm god rays through a misty forest">
+          <div class="stage-frame"><img src="assets/splash-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in gritty painterly splash art" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; the splash-poster energy brought in close on his face.</span><span class="cap-b" hidden>The master &mdash; Harlow in a vertical splash-art poster, his enormous tail curling huge through the foreground, warm god rays through the mist behind him. The tail is the locked oversized element.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/splash-tail.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/splash-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>AAA game splash-art finish: bold visible brushstrokes, chunky weathered paint texture, fur built from directional strokes &mdash; nothing smooth or airbrushed. Earthy desaturated palette of bark, stone and ochre with dusty teal shadows and one luminous accent, the subject&rsquo;s eye color glowing faintly; warm god rays through mist, floating leaves, soft forest depth. Its signature is poster proportion play: vertical framing, a low heroic angle, and ONE oversized element making the big-and-small contrast. After three variant tests Jon locked the TAIL as that element &mdash; a great plume curling huge through the foreground, uniquely Harlow&rsquo;s. The giant-head variant reads too dramatic, and the giant-paw variant was rejected outright. Harvested from a set of panda-warrior posters (Twisted Keyz Visuals) &mdash; finish and proportions only, per the style-only rule. A covers-and-posters style, too epic for interiors.</p>
@@ -1848,14 +1856,14 @@
         <p class="finish-line">&ldquo;Saturday-evening animation goes film noir &mdash; a cat, a skyline, and one rim of blue light.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/deco-noir.jpg" data-view-b="assets/deco-noir-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in 1990s animated deco-noir cel style before a violet night skyline" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in 1990s animated deco-noir cel style">
-          <div class="stage-frame"><img src="assets/deco-noir.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in 1990s animated deco-noir cel style before a violet night skyline" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow at the deco window, rim-lit against the night skyline.</span><span class="cap-b" hidden>The portrait bust &mdash; the deco-noir cel finish in close-up.</span></figcaption>
+        <figure class="stage" data-view-a="assets/deco-noir-harlow-bust.jpg" data-view-b="assets/deco-noir.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in 1990s animated deco-noir cel style" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in 1990s animated deco-noir cel style before a violet night skyline">
+          <div class="stage-frame"><img src="assets/deco-noir-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in 1990s animated deco-noir cel style" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; the deco-noir cel finish in close-up.</span><span class="cap-b" hidden>The master &mdash; Harlow at the deco window, rim-lit against the night skyline.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/deco-noir.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/deco-noir-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>1990s animated-series deco noir. Bold graphic shapes and strong dark outlines; flat cel shading with a single hard shadow tone; fur designed into bold masses instead of rendered detail. The palette is a deep indigo-and-violet night, with warm amber kept only for distant lit windows and one cool rim light tracing the silhouette. Backgrounds stay graphic &mdash; tall deco windows, flat-shape skylines, violet dusk. Harvested style-only from two cartoon frames Jon supplied (a femme fatale in a white gown; a square-jawed man in a tuxedo) &mdash; their people, clothes and scenes stayed behind; only the drawing language crossed over. Not glossy modern 3D, not soft digital painting.</p>
@@ -1890,14 +1898,14 @@
         <p class="finish-line">&ldquo;A hand-made Harlow, photographed in the fog &mdash; felted fur, glass eyes, and a haunted miniature set.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/grim-puppet.jpg" data-view-b="assets/grim-puppet-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure glass eyes, as a hand-crafted stop-motion puppet in fog and cobwebs" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust as a gothic stop-motion puppet maquette">
-          <div class="stage-frame"><img src="assets/grim-puppet.jpg" alt="Harlow, a seal-point Ragdoll cat with azure glass eyes, as a hand-crafted stop-motion puppet in fog and cobwebs" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow as a stop-motion maquette, fog and cobwebs on a miniature set.</span><span class="cap-b" hidden>The portrait bust &mdash; felt, fog and puppet detail in close-up.</span></figcaption>
+        <figure class="stage" data-view-a="assets/grim-puppet-harlow-bust.jpg" data-view-b="assets/grim-puppet.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust as a gothic stop-motion puppet maquette" data-alt-b="Harlow, a seal-point Ragdoll cat with azure glass eyes, as a hand-crafted stop-motion puppet in fog and cobwebs">
+          <div class="stage-frame"><img src="assets/grim-puppet-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust as a gothic stop-motion puppet maquette" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; felt, fog and puppet detail in close-up.</span><span class="cap-b" hidden>The master &mdash; Harlow as a stop-motion maquette, fog and cobwebs on a miniature set.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/grim-puppet.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/grim-puppet-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>Dark gothic stop-motion puppet realism: the subject reads as a hand-crafted maquette photographed on a miniature set. Fur is sculpted into clumped, almost felted strands you could touch; eyes go glass-like and glossy, doll-true but always his own azure. The palette desaturates to fog-grey, charcoal, sepia and moss, and the set does the haunting &mdash; cobblestone floor, fog backdrop, twisted vines and cobweb wisps at the edges, one soft shaft of moody light through the haze. Harvested style-only from three frames Jon supplied (a green grouch and a skeleton in punk leather and Santa hats) &mdash; the characters, costumes and props stayed behind; only the puppet craft crossed over. Eerie and beautiful, never glossy CGI, never cartoon.</p>
@@ -1935,14 +1943,14 @@
         <p class="finish-line">&ldquo;Harlow as a couture poster &mdash; slick ink, gown-sweep fur, and gold sparkle on clean cream.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/glamour-ink.jpg" data-view-b="assets/glamour-ink-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in glossy couture ink illustration with gold sparkles and butterflies on a cream ground" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in couture-ink illustration">
-          <div class="stage-frame"><img src="assets/glamour-ink.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in glossy couture ink illustration with gold sparkles and butterflies on a cream ground" width="1078" height="1460" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow in glamour ink, front paws calibrated against the house default.</span><span class="cap-b" hidden>The portrait bust &mdash; the couture-ink line in close-up; the warm palette warms his seal points, the markings stay exact.</span></figcaption>
+        <figure class="stage" data-view-a="assets/glamour-ink-harlow-bust.jpg" data-view-b="assets/glamour-ink.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in couture-ink illustration" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in glossy couture ink illustration with gold sparkles and butterflies on a cream ground">
+          <div class="stage-frame"><img src="assets/glamour-ink-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in couture-ink illustration" width="1078" height="1460" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; the couture-ink line in close-up; the warm palette warms his seal points, the markings stay exact.</span><span class="cap-b" hidden>The master &mdash; Harlow in glamour ink, front paws calibrated against the house default.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/glamour-ink.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/glamour-ink-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>Glamorous couture ink illustration: slick, confident linework with elegant varied weight, glossy cel shading and a polished poster finish. Fur is drawn in long glossy waves and flourishes, proportions elongated and graceful &mdash; a tall seated pose, the ruff and tail sweeping like a gown train. Ornament stays graphic: gold sparkles and tiny gold butterflies floating as accents, at most one small elegant prop at the base, all on a clean warm cream ground. Harvested style-only from three zodiac posters Jon supplied &mdash; the ink work, gloss, elegance and sparkle crossed over; the characters, costumes and lettering stayed behind. Known dial: the warm palette pushes Harlow&rsquo;s seal points golden-brown &mdash; markings stay exact, the hue warms; ask for a cooler seal in the brief if a book needs it.</p>
@@ -1978,14 +1986,14 @@
         <p class="finish-line">&ldquo;Harlow as a graffiti poster &mdash; bold ink, wet gloss, and neon paint exploding on black.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/graff-drip.jpg" data-view-b="assets/graff-drip-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in bold graffiti poster ink against neon magenta, green and cyan paint splatter on black" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in graffiti-poster comic ink">
-          <div class="stage-frame"><img src="assets/graff-drip.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in bold graffiti poster ink against neon magenta, green and cyan paint splatter on black" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow in graff drip, paws right-sized first try.</span><span class="cap-b" hidden>The portrait bust &mdash; the graffiti-poster ink in close-up.</span></figcaption>
+        <figure class="stage" data-view-a="assets/graff-drip-harlow-bust.jpg" data-view-b="assets/graff-drip.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in graffiti-poster comic ink" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in bold graffiti poster ink against neon magenta, green and cyan paint splatter on black">
+          <div class="stage-frame"><img src="assets/graff-drip-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in graffiti-poster comic ink" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; the graffiti-poster ink in close-up.</span><span class="cap-b" hidden>The master &mdash; Harlow in graff drip, paws right-sized first try.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/graff-drip.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/graff-drip-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>Graffiti-poster comic ink: bold black outlines, hyper-glossy wet-look cel shading with sharp white specular highlights, and an explosive neon paint-splatter ground &mdash; hot magenta, acid green and electric cyan splashes and drips on near-black, with a wet splatter pool at the base. Fur clumps go graphic with inked edges, and the neon creeps into the fur tips as rim color. Harvested style-only from two graffiti posters Jon supplied &mdash; the finish crossed over; the masked figures, jewelry, weapons and dripping lettering stayed behind. Harlow stays a natural cat with poster attitude: proud pose, direct gaze, big in frame, no props, no text.</p>
@@ -2021,14 +2029,14 @@
         <p class="finish-line">&ldquo;Harlow in pure ink &mdash; black, white, and one flash of azure.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/ink-noir.jpg" data-view-b="assets/ink-noir-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat, in stark black and white comic ink on marble steps at night, his azure eyes the only color" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in stark black-and-white comic ink, his azure eyes the only color">
-          <div class="stage-frame"><img src="assets/ink-noir.jpg" alt="Harlow, a seal-point Ragdoll cat, in stark black and white comic ink on marble steps at night, his azure eyes the only color" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow in ink noir; the eyes are the only color in the picture.</span><span class="cap-b" hidden>The portrait bust &mdash; black ink, white paper, and the one spot of azure in his eyes.</span></figcaption>
+        <figure class="stage" data-view-a="assets/ink-noir-harlow-bust.jpg" data-view-b="assets/ink-noir.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in stark black-and-white comic ink, his azure eyes the only color" data-alt-b="Harlow, a seal-point Ragdoll cat, in stark black and white comic ink on marble steps at night, his azure eyes the only color">
+          <div class="stage-frame"><img src="assets/ink-noir-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in stark black-and-white comic ink, his azure eyes the only color" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; black ink, white paper, and the one spot of azure in his eyes.</span><span class="cap-b" hidden>The master &mdash; Harlow in ink noir; the eyes are the only color in the picture.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/ink-noir.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/ink-noir-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>Stark monochrome comic ink: heavy solid blacks, high-contrast chiaroscuro and fine pen hatching, with dramatic architectural night settings &mdash; marble steps, columns, arches, a full moon. The entire image is black, white and greys, with exactly one spot color: the subject&rsquo;s eyes. For Harlow that means his seal points go deep ink black, his blaze and ruff go pale, and his azure eyes carry the only color in the frame. Harvested style-only from three comic-noir illustrations Jon supplied &mdash; the finish crossed over; the character, costume, weapon and signage stayed behind. Distinct from DECO-NOIR (color cel) and BAROQUE-NOIR (painted): this one is pure ink discipline.</p>
@@ -2064,14 +2072,14 @@
         <p class="finish-line">&ldquo;Harlow on a rooftop at night &mdash; amber rim light, drifting embers, and a city asleep behind him.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/ember-cine.jpg" data-view-b="assets/ember-cine-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in cinematic painterly style on a dark rooftop, amber rim light and drifting embers" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in cinematic painterly realism with amber rim light and drifting embers">
-          <div class="stage-frame"><img src="assets/ember-cine.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in cinematic painterly style on a dark rooftop, amber rim light and drifting embers" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow in ember cine, heroic and quiet.</span><span class="cap-b" hidden>The portrait bust &mdash; amber rim light and drifting embers in close-up.</span></figcaption>
+        <figure class="stage" data-view-a="assets/ember-cine-harlow-bust.jpg" data-view-b="assets/ember-cine.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in cinematic painterly realism with amber rim light and drifting embers" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in cinematic painterly style on a dark rooftop, amber rim light and drifting embers">
+          <div class="stage-frame"><img src="assets/ember-cine-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in cinematic painterly realism with amber rim light and drifting embers" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; amber rim light and drifting embers in close-up.</span><span class="cap-b" hidden>The master &mdash; Harlow in ember cine, heroic and quiet.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/ember-cine.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/ember-cine-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>Cinematic painterly realism in deep shadow: a warm amber-orange rim light traces the silhouette &mdash; ears, ruff, tail &mdash; against a dark city night, while glowing embers and sparks drift through smoky haze and far-off lights blur behind. The finish is smooth and rendered, not ink and not impasto: ETERNIA-OIL owns texture, this one owns atmosphere. The palette stays in the ember range (black-brown shadow, umber, sienna, flame amber, rim gold); the subject&rsquo;s own colors warm under the light but stay true, and azure eyes glow against the warmth. Harvested style-only from four cinematic superhero illustrations Jon supplied &mdash; the craft crossed over; the characters, costumes, capes and emblems stayed behind.</p>
@@ -2107,14 +2115,14 @@
         <p class="finish-line">&ldquo;Harlow charged up &mdash; azure energy spiraling, ruff streaming, gaze locked on you.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/versus.jpg" data-view-b="assets/versus-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in modern painterly fighting-game anime style, azure energy spiraling around him against a deep indigo void" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in modern fighting-game painterly anime style with azure energy">
-          <div class="stage-frame"><img src="assets/versus.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in modern painterly fighting-game anime style, azure energy spiraling around him against a deep indigo void" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow in versus style, mid charge-up.</span><span class="cap-b" hidden>The portrait bust &mdash; frontal, azure energy spiralling, no reach pose.</span></figcaption>
+        <figure class="stage" data-view-a="assets/versus-harlow-bust.jpg" data-view-b="assets/versus.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in modern fighting-game painterly anime style with azure energy" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in modern painterly fighting-game anime style, azure energy spiraling around him against a deep indigo void">
+          <div class="stage-frame"><img src="assets/versus-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in modern fighting-game painterly anime style with azure energy" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; frontal, azure energy spiralling, no reach pose.</span><span class="cap-b" hidden>The master &mdash; Harlow in versus style, mid charge-up.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/versus.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/versus-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>Modern fighting-game anime: rich painterly cel shading &mdash; soft gradients over bold shapes, glossy and high-budget &mdash; with the style&rsquo;s signature effect layer: luminous energy wisps and sparks spiraling around the subject, colored to match them (for Harlow, azure and white for his eyes). The subject stays in a natural seated portrait; the wind streaming through the ruff and the energy supply the dynamism, over a deep indigo-violet void. The references&rsquo; foreshortened reach toward the camera was deliberately excluded &mdash; it breaks the paw lock. Distinct from ANIME (flat classic cel): VERSUS is the poster version, all charge and glow. Harvested style-only from two fighting-game illustrations Jon supplied &mdash; the craft crossed over; the fighters, clothing and signature stayed behind.</p>
@@ -2150,14 +2158,14 @@
         <p class="finish-line">&ldquo;Harlow under a Victorian lantern &mdash; cold blue fog all around, warm gold on his face.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/haunt-cine.jpg" data-view-b="assets/haunt-cine-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in dark cinematic realism under a Victorian street lantern on wet cobblestones, blue fog and moonlight behind" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in dark cinematic realism, cold moonlight and one warm lantern light">
-          <div class="stage-frame"><img src="assets/haunt-cine.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in dark cinematic realism under a Victorian street lantern on wet cobblestones, blue fog and moonlight behind" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow in haunt cine; the mood is in the weather, never in him.</span><span class="cap-b" hidden>The portrait bust &mdash; cold fog and the single warm lantern key in close-up.</span></figcaption>
+        <figure class="stage" data-view-a="assets/haunt-cine-harlow-bust.jpg" data-view-b="assets/haunt-cine.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in dark cinematic realism, cold moonlight and one warm lantern light" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in dark cinematic realism under a Victorian street lantern on wet cobblestones, blue fog and moonlight behind">
+          <div class="stage-frame"><img src="assets/haunt-cine-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in dark cinematic realism, cold moonlight and one warm lantern light" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; cold fog and the single warm lantern key in close-up.</span><span class="cap-b" hidden>The master &mdash; Harlow in haunt cine; the mood is in the weather, never in him.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/haunt-cine.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/haunt-cine-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>Dark cinematic realism built on a two-temperature light: cold blue ambient &mdash; moon, fog, clouded sky &mdash; against one warm amber lantern glow that keys the subject&rsquo;s face and ruff. Hyper-detailed surfaces everywhere: wet cobblestones pooling reflections, iron lantern scrollwork, mist-softened rooftops, bare winter branches. The subject stays calm, warm and whole &mdash; soft fur, natural eyes, no damage, no menace. Only the cinematography was harvested from three gothic horror-doll illustrations Jon supplied; the dolls, the cracks, the glowing eyes and every scrap of horror stayed behind. Distinct from GRIM-PUPPET (stop-motion texture): this is photographic atmosphere.</p>
@@ -2193,14 +2201,14 @@
         <p class="finish-line">&ldquo;Harlow rendered like a creature feature &mdash; every strand modeled, looming majestic, still himself.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/apex-3d.jpg" data-view-b="assets/apex-3d-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in photorealistic 3D creature-render style on a mossy log in a misty forest, fur detailed strand by strand" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust as a photoreal 3D creature render">
-          <div class="stage-frame"><img src="assets/apex-3d.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in photorealistic 3D creature-render style on a mossy log in a misty forest, fur detailed strand by strand" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow in apex 3D, a magnificent beast, not a monster.</span><span class="cap-b" hidden>The portrait bust &mdash; strand-level fur and a gentle expression, up close.</span></figcaption>
+        <figure class="stage" data-view-a="assets/apex-3d-harlow-bust.jpg" data-view-b="assets/apex-3d.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust as a photoreal 3D creature render" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in photorealistic 3D creature-render style on a mossy log in a misty forest, fur detailed strand by strand">
+          <div class="stage-frame"><img src="assets/apex-3d-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust as a photoreal 3D creature render" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; strand-level fur and a gentle expression, up close.</span><span class="cap-b" hidden>The master &mdash; Harlow in apex 3D, a magnificent beast, not a monster.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/apex-3d.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/apex-3d-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>Photorealistic 3D creature-feature rendering: individual fur strands, tufts and whiskers modeled, a wet-look sheen on the fur tips, shallow depth of field, and a low camera so the subject looms large and majestic &mdash; majesty from the camera, never from menace. Moody forest light, drifting mist and dust motes complete the atmosphere. The subject stays calm, regal and kind: mouth closed, gaze steady, claws in. Harvested style-only from four hyper-detailed sabertooth-beast renders Jon supplied &mdash; the rendering craft crossed over; the aggression, fangs, blood, scars and monster anatomy stayed behind, under a hard exclusion list in the recipe.</p>
@@ -2236,14 +2244,14 @@
         <p class="finish-line">&ldquo;Harlow as a game token &mdash; glossy vinyl, big head, proud on his display base.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/token.jpg" data-view-b="assets/token-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, as a glossy chibi vinyl figurine on a round blue and white display base against a peach backdrop" data-alt-b="Harlow as a glossy chibi vinyl figurine, portrait bust on a peach backdrop">
-          <div class="stage-frame"><img src="assets/token.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, as a glossy chibi vinyl figurine on a round blue and white display base against a peach backdrop" width="1086" height="1448" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow the collectible token.</span><span class="cap-b" hidden>The figurine bust &mdash; glossy vinyl on the peach backdrop, no base.</span></figcaption>
+        <figure class="stage" data-view-a="assets/token-harlow-bust.jpg" data-view-b="assets/token.jpg" data-alt-a="Harlow as a glossy chibi vinyl figurine, portrait bust on a peach backdrop" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, as a glossy chibi vinyl figurine on a round blue and white display base against a peach backdrop">
+          <div class="stage-frame"><img src="assets/token-harlow-bust.jpg" alt="Harlow as a glossy chibi vinyl figurine, portrait bust on a peach backdrop" width="1086" height="1448" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The figurine bust &mdash; glossy vinyl on the peach backdrop, no base.</span><span class="cap-b" hidden>The master &mdash; Harlow the collectible token.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/token.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/token-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>The subject as a collectible game-token figurine: glossy chibi vinyl-toy 3D &mdash; big head, compact cute proportions, fur simplified into smooth sculpted shapes with a vinyl sheen &mdash; standing proud on a round two-tier display base (white rim, sky-blue top) against a soft pastel backdrop under a gentle spotlight. This is the library&rsquo;s object format: merch, figurines, tokens and mascot assets that read instantly at tiny sizes, not a book-illustration style. Known dial, recorded in the recipe: the chibi gloss warms the coat toward caramel (markings exact, hue warm); a brief can pull it back to true seal brown on request. Harvested style-only from Monopoly GO token shelves Jon supplied &mdash; the format crossed over; every licensed character, the shelf and the game UI stayed behind.</p>
@@ -2279,14 +2287,14 @@
         <p class="finish-line">&ldquo;Harlow as the hero of a cozy family game &mdash; sunlit, soft, and ready for a cover.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/keyart-cozy.jpg" data-view-b="assets/keyart-cozy-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, in soft stylized 3D game-render style in a sunlit cozy room with plants and a cat tree" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in cozy stylized 3D game key art">
-          <div class="stage-frame"><img src="assets/keyart-cozy.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, in soft stylized 3D game-render style in a sunlit cozy room with plants and a cat tree" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow in keyart cozy, delivered clean for cover typography later.</span><span class="cap-b" hidden>The portrait bust &mdash; the cozy key-art finish in close-up, clean, no cover text.</span></figcaption>
+        <figure class="stage" data-view-a="assets/keyart-cozy-harlow-bust.jpg" data-view-b="assets/keyart-cozy.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in cozy stylized 3D game key art" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, in soft stylized 3D game-render style in a sunlit cozy room with plants and a cat tree">
+          <div class="stage-frame"><img src="assets/keyart-cozy-harlow-bust.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, portrait bust in cozy stylized 3D game key art" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; the cozy key-art finish in close-up, clean, no cover text.</span><span class="cap-b" hidden>The master &mdash; Harlow in keyart cozy, delivered clean for cover typography later.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/keyart-cozy.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/keyart-cozy-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>Cozy family-game key art: soft stylized 3D rendering with painterly fur and gentle rounded forms, bright warm sunlight pouring through windows into a soft-focus room of plants, rugs and cat furniture. The subject looks at the viewer with a gentle, welcoming expression &mdash; a game&rsquo;s main character. Graphics are delivered clean: no logos, no title lettering, no rating boxes, no cover frames, so typography can be set on top later. Warmer and rounder than APEX-3D&rsquo;s photoreal lane. Harvested style-only from two cozy cat-game graphics Jon supplied (a rescue-game cover and a stylized game still) &mdash; the finish crossed over; the other cats and cover furniture stayed behind. Chosen by Jon over its sibling test, the neon photoreal key-art direction, which was not banked.</p>
@@ -2322,14 +2330,14 @@
         <p class="finish-line">&ldquo;Harlow redesigned as the platformer hero himself &mdash; big head, bigger heart, mid-leap.&rdquo;</p>
 
         <div class="view-toggle" role="group" aria-label="Choose view">
-          <button type="button" class="vt-btn active" data-view="a">FULL BODY</button>
-          <button type="button" class="vt-btn" data-view="b">PORTRAIT</button>
+          <button type="button" class="vt-btn active" data-view="a">PORTRAIT</button>
+          <button type="button" class="vt-btn" data-view="b">FULL BODY</button>
         </div>
-        <figure class="stage" data-view-a="assets/platformer.jpg" data-view-b="assets/platformer-harlow-bust.jpg" data-alt-a="Harlow, a seal-point Ragdoll cat with azure eyes, redesigned as a glossy 3D platformer mascot character, leaping joyfully against a bright blue sky" data-alt-b="Harlow designed as a mascot platformer game character, portrait bust">
-          <div class="stage-frame"><img src="assets/platformer.jpg" alt="Harlow, a seal-point Ragdoll cat with azure eyes, redesigned as a glossy 3D platformer mascot character, leaping joyfully against a bright blue sky" width="1024" height="1536" loading="lazy" /></div>
-          <figcaption><span class="cap-a">The master &mdash; Harlow the platformer character, mid-leap.</span><span class="cap-b" hidden>The portrait bust &mdash; Harlow designed as the character himself, plain blue backdrop, no scenery.</span></figcaption>
+        <figure class="stage" data-view-a="assets/platformer-harlow-bust.jpg" data-view-b="assets/platformer.jpg" data-alt-a="Harlow designed as a mascot platformer game character, portrait bust" data-alt-b="Harlow, a seal-point Ragdoll cat with azure eyes, redesigned as a glossy 3D platformer mascot character, leaping joyfully against a bright blue sky">
+          <div class="stage-frame"><img src="assets/platformer-harlow-bust.jpg" alt="Harlow designed as a mascot platformer game character, portrait bust" width="1024" height="1536" loading="lazy" /></div>
+          <figcaption><span class="cap-a">The portrait bust &mdash; Harlow designed as the character himself, plain blue backdrop, no scenery.</span><span class="cap-b" hidden>The master &mdash; Harlow the platformer character, mid-leap.</span></figcaption>
         </figure>
-        <a class="dl-link" href="assets/platformer.jpg" download>DOWNLOAD IMAGE &darr;</a>
+        <a class="dl-link" href="assets/platformer-harlow-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
         <p>The subject redesigned as a playable mascot character: bigger rounder head, larger expressive eyes, shorter chunkier body, simplified bold fur shapes and a clean readable silhouette, in a glossy stylized 3D game render &mdash; posed dynamic and mid-action, leaping with a paw reaching out. The design is the style; scenery stays minimal (sky gradient, a cloud, a distant block) so the character carries the image. Born from Jon&rsquo;s correction of the first take: not the subject placed in a game background, but designed as the character who would be in the game. Everything stays generic platformer grammar &mdash; no costumes, no lettered blocks, no borrowed characters or logos.</p>
@@ -3690,6 +3698,40 @@
             }
           });
         })();
+      })();
+    </script>
+    <script>
+      (function () {
+        /* Global card view (Jon, Dec 21): every paired card to PORTRAITS or FULL
+           BODIES at once; pairs are normalized (a = portrait, b = full body).
+           Choice persists like the theme. */
+        var KEY = 'asl-cards';
+        var btns = { a: [document.getElementById('cvA'), document.getElementById('cvAP')],
+                     b: [document.getElementById('cvB'), document.getElementById('cvBP')] };
+        function sync(v) {
+          btns.a.forEach(function (b) { if (b) b.classList.toggle('active', v === 'a'); });
+          btns.b.forEach(function (b) { if (b) b.classList.toggle('active', v === 'b'); });
+        }
+        function setCardView(v, save) {
+          document.querySelectorAll('article.entry figure.stage[data-view-b]').forEach(function (f) {
+            var img = f.querySelector('img');
+            if (!img) return;
+            var cur = img.getAttribute('src') === f.getAttribute('data-view-b') ? 'b' : 'a';
+            if (cur !== v) {
+              var card = f.closest('article');
+              var sb = card && card.querySelector('.swap-btn');
+              if (sb) sb.click();
+            }
+          });
+          sync(v);
+          if (save) try { localStorage.setItem(KEY, v); } catch (e) {}
+        }
+        btns.a.forEach(function (b) { if (b) b.addEventListener('click', function () { setCardView('a', true); }); });
+        btns.b.forEach(function (b) { if (b) b.addEventListener('click', function () { setCardView('b', true); }); });
+        var saved = 'a';
+        try { saved = localStorage.getItem(KEY) || 'a'; } catch (e) {}
+        setCardView(saved === 'b' ? 'b' : 'a', false);
+        window.__aslSetCardView = setCardView;
       })();
     </script>
 </body>
