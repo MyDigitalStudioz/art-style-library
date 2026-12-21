@@ -534,6 +534,8 @@
       body.lb-open #toTop { opacity: 0 !important; pointer-events: none !important; }
       .viewbar { flex-wrap: wrap; row-gap: 10px; column-gap: 18px; }
       .vb-group { display: flex; align-items: center; gap: 12px; }
+      .browser h2 { font-size: clamp(26px, 6vw, 36px); margin: 4px 0 6px; }
+      .browser-note { font-size: 15px; margin: 0 0 16px; }
       .foot-mark { display: block; width: 54px; height: 54px; border-radius: 12px; margin: 6px auto 14px; }
       .foot-name { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.1; margin: 0 0 10px;
         background: linear-gradient(175deg, #f7e2a0 0%, #f3d194 34%, #dfae4e 58%, #a8741c 82%, #7b572e 100%);
@@ -839,7 +841,7 @@
       <section class="browser" id="style-browser">
         <p class="eyebrow">Style Browser</p>
         <h2>Flip through the styles</h2>
-        <p class="browser-note">The whole shelf on one deck &mdash; tap the arrows, swipe, or use your arrow keys to flip through every proven style. Tap the gold button on a picture to flip between its portrait and its full body; tap the picture itself to see it big; tap a style&rsquo;s name to jump to its full card below. The full cards are all still underneath; this is just the fun way to browse them.</p>
+        <p class="browser-note">The whole shelf on one deck &mdash; flip through every proven style.</p>
         <div class="deck">
           <button class="deck-btn" id="deck-prev" aria-label="Previous style">&#8249;</button>
           <figure class="deck-card">
