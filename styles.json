@@ -1707,6 +1707,92 @@
         "fullBody": "https://bookvizion.com/styles/assets/retrocel-full.jpg"
       },
       "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the RETRO-CEL — Retro Cel style (codename RETRO-CEL) from the Art Style Library. Gritty 1980s hand-drawn CEL ANIME at night, like a frame of vintage anime film photographed off a screen: heavy film grain, slight analog softness, flat cel shapes with minimal interior detail. Render the subject largely as a DEEP SHADOW MASS lit by one hard warm RIM LIGHT tracing its outline in pale ivory; its eyes are LUMINOUS in the dark but keep the subject's own natural eye color in BOTH eyes. Night palette: near-black shadows, desaturated teal-gray and rusty red-orange tones, muted and smoky; a simple dark backdrop with a faint warm rust glow low behind the subject and a hint of wet-pavement sheen. The subject keeps its natural coat colors read through the shadow and rim light, its markings legible where the rim light catches them. No text, letters or watermarks."
+    },
+    {
+      "codename": "UKIYO",
+      "recipeCodename": "UKIYO",
+      "name": "UKIYO — Ukiyo",
+      "pageAnchor": "#ukiyo",
+      "finishLine": "“A woodblock-print Harlow — bold key-block line, flat ink color, washi paper, one indigo band.”",
+      "summary": "A traditional Japanese WOODBLOCK PRINT: bold black key-block outlines, completely flat unmodulated ink color blocks with visible wood-grain texture in the broad areas, a subtle bokashi gradient band in the background ink, printed on warm cream washi paper that shows at the edges. The house backdrop is one flat INDIGO band low behind the subject with a few stylized flat wave curls at the base. The subject renders in its natural tones as flat ink blocks, azure as the one accent — for Harlow, flat azure ink insets for the eyes. No text, no kanji, no seals. The shelf's second printmaking finish, distinct from its sibling — INTAGLIO is etched line and cross-hatch on sepia; UKIYO is flat ink blocks and key-line on washi. A Trinity original, invented at Jon's invitation; no harvested references.",
+      "palette": [
+        {
+          "name": "Washi Cream",
+          "hex": "#FBE9C8"
+        },
+        {
+          "name": "Tan Ink",
+          "hex": "#D4925B"
+        },
+        {
+          "name": "Mid Ink",
+          "hex": "#8D5433"
+        },
+        {
+          "name": "Seal Ink",
+          "hex": "#5A331F"
+        },
+        {
+          "name": "Key-Block Brown",
+          "hex": "#302117"
+        },
+        {
+          "name": "Indigo Band",
+          "hex": "#3A5063"
+        },
+        {
+          "name": "Azure Ink",
+          "hex": "#1D86BB"
+        }
+      ],
+      "images": {
+        "portrait": "https://bookvizion.com/styles/assets/ukiyo-bust.jpg",
+        "fullBody": "https://bookvizion.com/styles/assets/ukiyo-full.jpg"
+      },
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the UKIYO — Ukiyo style (codename UKIYO) from the Art Style Library. A traditional Japanese WOODBLOCK PRINT: bold black key-block outlines, completely flat unmodulated ink color blocks with visible wood-grain texture in the broad areas, printed on warm cream washi paper that shows at the edges. Background: the plain cream paper with a single flat indigo band low behind the subject, a subtle bokashi gradient in the band, and a few stylized flat wave curls at the base. The subject renders in its natural tones as flat ink blocks, with its own eye color as flat ink insets. No text, kanji, seals or stamps."
+    },
+    {
+      "codename": "NOUVEAU",
+      "recipeCodename": "NOUVEAU",
+      "name": "NOUVEAU — Nouveau",
+      "pageAnchor": "#nouveau",
+      "finishLine": "“Art nouveau Harlow — whiplash line, muted lithograph tones, a halo of flowers behind him.”",
+      "summary": "An ART NOUVEAU lithograph poster in the manner of Alphonse Mucha: flowing whiplash contour lines, flat muted tones with fine lithographic grain, on aged cream paper. Behind the subject's head, a decorative circular HALO of stylized flat flowers and curling stems in ochre and dusty gold, and a tall arching decorative border frames the image — the ornament lives in the frame only, while the subject keeps its natural tones and clear azure eyes. No text or lettering anywhere. Distinct from GLAMOUR-INK — that finish is slick modern couture ink and sparkle; NOUVEAU is period lithography, muted and ornamental. A Trinity original, invented at Jon's invitation; no harvested references.",
+      "palette": [
+        {
+          "name": "Aged Paper",
+          "hex": "#F6CD95"
+        },
+        {
+          "name": "Ochre",
+          "hex": "#E0A361"
+        },
+        {
+          "name": "Dusty Gold",
+          "hex": "#A88D56"
+        },
+        {
+          "name": "Sienna Brown",
+          "hex": "#985A30"
+        },
+        {
+          "name": "Deep Umber",
+          "hex": "#764726"
+        },
+        {
+          "name": "Seal Dark",
+          "hex": "#5F351B"
+        },
+        {
+          "name": "Azure Nouveau",
+          "hex": "#4E95B4"
+        }
+      ],
+      "images": {
+        "portrait": "https://bookvizion.com/styles/assets/nouveau-bust.jpg",
+        "fullBody": "https://bookvizion.com/styles/assets/nouveau-full.jpg"
+      },
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the NOUVEAU — Nouveau style (codename NOUVEAU) from the Art Style Library. An ART NOUVEAU lithograph poster in the manner of Alphonse Mucha: flowing whiplash contour lines, flat muted tones with fine lithographic grain, aged cream paper. Behind the subject's head, a decorative circular halo of stylized flat flowers and curling stems in ochre and dusty gold, and a tall arching decorative border in the same line — ornament in the frame only. The subject keeps its natural colors and its own eye color. No text or lettering."
     }
   ]
 }
