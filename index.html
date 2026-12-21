@@ -530,6 +530,15 @@
         font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
         box-sizing: border-box; text-align: center; }
       article.entry .swap-btn { margin-top: 14px; }
+      /* deck flip (HHP-style): tap the picture or the gold button to see the other view */
+      .deck-card { position: relative; }
+      #deck-img { transition: transform .17s ease; transform-style: preserve-3d; }
+      #deck-img.flip-out { transform: rotateY(84deg); }
+      .deck-flip { position: absolute; right: 12px; bottom: 44px; width: 46px; height: 46px; border-radius: 50%;
+        border: 1px solid rgba(227,179,65,.65); background: rgba(16,17,19,.72); color: #e3b341;
+        display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      .deck-flip[hidden] { display: none; }
       /* font source link: a first-class bar on the card face, not buried in the recipe */
       article.entry .font-links { width: 100%; margin: 10px 0 0; display: block; }
       article.entry .font-links .src-link { display: flex; align-items: center; justify-content: center; width: 100%;
@@ -801,11 +810,12 @@
       <section class="browser" id="style-browser">
         <p class="eyebrow">Style Browser</p>
         <h2>Flip through the styles</h2>
-        <p class="browser-note">The whole shelf on one deck &mdash; tap the arrows, swipe, or use your arrow keys to flip through every proven style. Tap a picture to see it big; tap a style&rsquo;s name to jump to its full card below. The full cards are all still underneath; this is just the fun way to browse them.</p>
+        <p class="browser-note">The whole shelf on one deck &mdash; tap the arrows, swipe, or use your arrow keys to flip through every proven style. Tap a picture to flip between its portrait and its full body; tap a style&rsquo;s name to jump to its full card below. The full cards are all still underneath; this is just the fun way to browse them.</p>
         <div class="deck">
           <button class="deck-btn" id="deck-prev" aria-label="Previous style">&#8249;</button>
           <figure class="deck-card">
             <img id="deck-img" src="" alt="" />
+            <button type="button" class="deck-flip" id="deck-flip" aria-label="Flip between portrait and full body" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg></button>
             <figcaption><span id="deck-code"></span><span id="deck-title"></span></figcaption>
           </figure>
           <button class="deck-btn" id="deck-next" aria-label="Next style">&#8250;</button>
@@ -3196,30 +3206,69 @@
       (function () {
         var entries = [];
         document.querySelectorAll('article.entry').forEach(function (a) {
+          var fig = a.querySelector('figure');
           var img = a.querySelector('figure img');
           var code = a.querySelector('.codename');
           var h2 = a.querySelector('h2');
-          if (img && code) entries.push({ id: a.id, img: img.getAttribute('src'), alt: img.getAttribute('alt') || '', code: code.textContent.trim(), title: h2 ? h2.textContent.trim() : '' });
+          if (img && code) {
+            var va = fig ? fig.getAttribute('data-view-a') : null;
+            var vb = fig ? fig.getAttribute('data-view-b') : null;
+            entries.push({ id: a.id, img: img.getAttribute('src'), alt: img.getAttribute('alt') || '',
+              code: code.textContent.trim(), title: h2 ? h2.textContent.trim() : '',
+              a: va, b: vb, altA: fig ? (fig.getAttribute('data-alt-a') || '') : '', altB: fig ? (fig.getAttribute('data-alt-b') || '') : '',
+              paired: !!(va && vb) });
+          }
         });
         var di = 0, dImg = document.getElementById('deck-img'), dCode = document.getElementById('deck-code'),
             dTitle = document.getElementById('deck-title'), dCount = document.getElementById('deck-count');
+        var dView = 'a', dFlip = document.getElementById('deck-flip');
+        function renderDeck() {
+          var e = entries[di];
+          var src = e.img, alt = e.alt;
+          if (e.paired) {
+            if (dView === 'a') { src = (e.img === e.b) ? e.b : e.a; alt = (e.img === e.b) ? e.altB : e.altA; }
+            else { src = (e.img === e.b) ? e.a : e.b; alt = (e.img === e.b) ? e.altA : e.altB; }
+          }
+          dImg.src = src; dImg.alt = alt;
+          dCode.textContent = e.code; dTitle.textContent = e.title;
+          if (dFlip) dFlip.hidden = !e.paired;
+          dCount.textContent = (di + 1) + ' / ' + entries.length + ' \u00b7 swipe or tap the arrows to flip \u00b7 ' +
+            (e.paired ? 'tap the picture to flip between portrait and full body' : 'tap the picture to see it big');
+        }
         function showDeck(n) {
           if (!entries.length) return;
           di = ((n % entries.length) + entries.length) % entries.length;
+          dView = 'a';
+          renderDeck();
+        }
+        function flipDeck() {
           var e = entries[di];
-          dImg.src = e.img; dImg.alt = e.alt; dCode.textContent = e.code; dTitle.textContent = e.title;
-          dCount.textContent = (di + 1) + ' / ' + entries.length + ' \u00b7 swipe or tap the arrows to flip \u00b7 tap the picture to see it big';
+          if (!e || !e.paired) return;
+          dImg.classList.add('flip-out');
+          setTimeout(function () {
+            dView = dView === 'a' ? 'b' : 'a';
+            renderDeck();
+            dImg.classList.remove('flip-out');
+          }, 170);
         }
         if (dImg) {
+          if (dFlip) dFlip.addEventListener('click', function (ev) { ev.stopPropagation(); flipDeck(); });
+          dImg.addEventListener('click', function () {
+            if (Date.now() - lastSwipe < 400) return;
+            var e = entries[di];
+            if (e && e.paired) { flipDeck(); return; }
+            var gi = gallery.findIndex(function (g) { return g.src === dImg.getAttribute('src'); });
+            if (gi >= 0) openLb(gi);
+          });
           document.getElementById('deck-prev').addEventListener('click', function () { showDeck(di - 1); });
           document.getElementById('deck-next').addEventListener('click', function () { showDeck(di + 1); });
           dCode.addEventListener('click', function () { var t = document.getElementById(entries[di].id); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
-          var tx = null;
+          var tx = null, lastSwipe = 0;
           dImg.addEventListener('touchstart', function (ev) { tx = ev.touches[0].clientX; }, { passive: true });
           dImg.addEventListener('touchend', function (ev) {
             if (tx === null) return;
             var dx = ev.changedTouches[0].clientX - tx;
-            if (Math.abs(dx) > 40) showDeck(di + (dx < 0 ? 1 : -1));
+            if (Math.abs(dx) > 40) { lastSwipe = Date.now(); showDeck(di + (dx < 0 ? 1 : -1)); }
             tx = null;
           }, { passive: true });
           showDeck(0);
@@ -3246,10 +3295,7 @@
           lb.hidden = false; document.body.style.overflow = 'hidden';
         }
         function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
-        if (dImg) dImg.addEventListener('click', function () {
-          var k = gallery.findIndex(function (g) { return g.src === entries[di].img; });
-          openLb(k >= 0 ? k : 0);
-        });
+/* deck tap is handled by the flip/lightbox router above */
         document.getElementById('lb-close').addEventListener('click', closeLb);
         document.getElementById('lb-prev').addEventListener('click', function () { openLb(li - 1); });
         document.getElementById('lb-next').addEventListener('click', function () { openLb(li + 1); });
