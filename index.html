@@ -418,6 +418,27 @@
         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em;
         color: var(--ink-soft);
       }
+    
+      /* pass 27 — fonts section cohesion (Jon's ask): font cards stretch to
+         their row like the style cards' reserves make them, buttons pin to
+         the foot with real gaps, and Signature Alternates becomes a wide
+         block with its three hands side by side. Scoped to .fonts-band so
+         the style deck is untouched. */
+      .fonts-band .entries-grid { align-items: stretch; }
+      .fonts-band .entries-grid > article.entry { height: 100%; }
+      .fonts-band article.entry .font-links { display: flex; flex-direction: column; gap: 8px; margin: auto 0 8px; }
+      .fonts-band .entries-grid > article.entry:not(:has(> a.dl-link)) > .recipe-btn { margin-top: 0; }
+      @media (min-width: 700px) {
+        #font-signatures { grid-column: 1 / -1; }
+      }
+      #font-signatures .sig-row { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 4px 0 6px; }
+      @media (min-width: 700px) {
+        #font-signatures .sig-row { grid-template-columns: repeat(3, 1fr); }
+        #font-signatures .font-links { flex-direction: row; }
+        #font-signatures .font-links .src-link { flex: 1 1 0; }
+      }
+      #font-signatures .sig-cell { display: flex; flex-direction: column; }
+      #font-signatures .sig-cell .specimen { flex: 1; }
     </style>
       <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
     
@@ -3303,20 +3324,28 @@
         <h2>Signature Alternates</h2>
         <p class="finish-line">When a signature wants more flourish than the house hand &mdash; Jon&rsquo;s ranked alternates, in his order.</p>
 
-        <p class="sp-label">GREAT VIBES</p>
-        <div class="specimen sp-greatvibes">
-          <p class="sp-name">Lois Farrell</p>
-          <p class="sp-line">Great Vibes &mdash; Jon&rsquo;s #1 signature pick, generally</p>
-        </div>
-        <p class="sp-label">ALLURA</p>
-        <div class="specimen sp-allura">
-          <p class="sp-name">Lois Farrell</p>
-          <p class="sp-line">Allura &mdash; the second alternate</p>
-        </div>
-        <p class="sp-label">PINYON SCRIPT</p>
-        <div class="specimen sp-pinyon">
-          <p class="sp-name">Lois Farrell</p>
-          <p class="sp-line">Pinyon Script &mdash; the third alternate, the most formal hand</p>
+        <div class="sig-row">
+          <div class="sig-cell">
+            <p class="sp-label">GREAT VIBES</p>
+            <div class="specimen sp-greatvibes">
+              <p class="sp-name">Lois Farrell</p>
+              <p class="sp-line">Great Vibes &mdash; Jon&rsquo;s #1 signature pick, generally</p>
+            </div>
+          </div>
+          <div class="sig-cell">
+            <p class="sp-label">ALLURA</p>
+            <div class="specimen sp-allura">
+              <p class="sp-name">Lois Farrell</p>
+              <p class="sp-line">Allura &mdash; the second alternate</p>
+            </div>
+          </div>
+          <div class="sig-cell">
+            <p class="sp-label">PINYON SCRIPT</p>
+            <div class="specimen sp-pinyon">
+              <p class="sp-name">Lois Farrell</p>
+              <p class="sp-line">Pinyon Script &mdash; the third alternate, the most formal hand</p>
+            </div>
+          </div>
         </div>
 
         <h3>Where they work</h3>
