@@ -907,6 +907,9 @@
       .style-grid[hidden] { display: none; }
       .grid-tile { background: var(--chip-bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px; text-align: center; }
       .grid-tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; display: block; cursor: zoom-in; border: 1px solid var(--line); }
+      /* TV remote pass (2026-12-22): visible focus for D-pad navigation */
+      .grid-tile img:focus, article.entry figure img:focus, #deck-img:focus { outline: 3px solid var(--accent); outline-offset: 3px; }
+      .lb button:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
       .grid-code { display: block; margin-top: 7px; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .08em; color: var(--accent); cursor: pointer; }
       @media (max-width: 560px) { .style-grid { grid-template-columns: 1fr 1fr; } }
 
@@ -4125,6 +4128,8 @@
         }
         if (dImg) {
           if (dFlip) dFlip.addEventListener('click', function (ev) { ev.stopPropagation(); flipDeck(); });
+          dImg.tabIndex = 0;
+          dImg.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); dImg.click(); } });
           dImg.addEventListener('click', function () {
             if (Date.now() - lastSwipe < 400) return;
             var e = entries[di]; var p = e && cardLane[e.id];
@@ -4165,6 +4170,8 @@
           figs.forEach(function (f) {
             var img = f.querySelector('img');
             if (!img) return;
+            img.tabIndex = 0;
+            img.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); img.click(); } });
             if (f.getAttribute('data-view-b')) {
               var capA = f.querySelector('.cap-a'), capB = f.querySelector('.cap-b');
               cardLane[a.id] = { a: laneA.length, b: laneB.length };
@@ -4185,6 +4192,8 @@
           });
         });
         var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap'), li = 0, lbLane = 'a';
+        var lbReturn = null;
+        if (lb.parentNode !== document.body) document.body.appendChild(lb); /* the lightbox markup sits inside the last card, where the recipe builder traps it in a hidden section — move it to body level so it can actually show */
         var lbFlip = document.getElementById('lb-flip');
         function laneArr() { return lbLane === 'b' ? laneB : laneA; }
         function renderLb() {
@@ -4200,7 +4209,9 @@
           if (!arr.length) return;
           li = ((n % arr.length) + arr.length) % arr.length;
           renderLb();
+          lbReturn = document.activeElement;
           lb.hidden = false; document.body.style.overflow = 'hidden'; document.body.classList.add('lb-open');
+          var lbCb = document.getElementById('lb-close'); if (lbCb) lbCb.focus();
         }
         function stepLb(d) {
           var arr = laneArr();
@@ -4219,7 +4230,7 @@
             lbImg.classList.remove('flip-out');
           }, 170);
         }
-        function closeLb() { lb.hidden = true; document.body.style.overflow = ''; document.body.classList.remove('lb-open'); }
+        function closeLb() { lb.hidden = true; document.body.style.overflow = ''; document.body.classList.remove('lb-open'); if (lbReturn && document.body.contains(lbReturn) && lbReturn.focus) lbReturn.focus(); }
         document.getElementById('lb-close').addEventListener('click', closeLb);
         document.getElementById('lb-prev').addEventListener('click', function () { stepLb(-1); });
         document.getElementById('lb-next').addEventListener('click', function () { stepLb(1); });
@@ -4451,6 +4462,8 @@
             tile.setAttribute('data-card', e.id);
             var im = document.createElement('img');
             im.src = e.img; im.alt = e.alt; im.loading = 'lazy';
+            im.tabIndex = 0; im.setAttribute('role', 'button');
+            im.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); im.click(); } });
             im.addEventListener('click', function () {
               var p = window.__aslCardLane && window.__aslCardLane[e.id];
               if (!p || !window.__aslOpenLb) return;
