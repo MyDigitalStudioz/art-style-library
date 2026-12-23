@@ -918,6 +918,19 @@
         .tb-link { display: none; }
         .topbar .tb-brand { display: block; font-size: 10px; letter-spacing: .14em; }
       }
+
+      /* TV height-cap pass (2026-12-22): on a TV browser the card stage (4:5,
+         object-fit: cover) runs taller than the whole screen, so a style shows
+         as a cropped slice and the page scrolls forever. On short landscape
+         screens only (TVs, small-height windows), cap the stage at 78% of the
+         screen height and show the whole picture inside it, framed on the
+         stage background — the same treatment keep-contain entries already use.
+         Desktop and phone layouts are untouched: their screens are taller
+         than this query's ceiling, so the rule never applies there. */
+      @media (max-height: 720px) {
+        article.entry .stage-frame { max-height: 78vh; background: var(--stage-bg); }
+        article.entry .stage-frame img { object-fit: contain; }
+      }
     </style>
     <div class="wrap">
 
