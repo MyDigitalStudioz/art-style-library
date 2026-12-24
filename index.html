@@ -46,18 +46,24 @@
 {"@type":"ListItem","position":28,"name":"FLATFIELD — Flatfield","url":"https://bookvizion.com/styles/#flatfield"},
 {"@type":"ListItem","position":29,"name":"HEXFLAME — Hexflame","url":"https://bookvizion.com/styles/#hexflame"},
 {"@type":"ListItem","position":30,"name":"INTAGLIO — Intaglio","url":"https://bookvizion.com/styles/#intaglio"},
-{"@type":"ListItem","position":31,"name":"EMBER-CINE — Ember Cine","url":"https://bookvizion.com/styles/#ember-cine"},
-{"@type":"ListItem","position":32,"name":"VERSUS — Versus","url":"https://bookvizion.com/styles/#versus"},
-{"@type":"ListItem","position":33,"name":"HAUNT-CINE — Haunt Cine","url":"https://bookvizion.com/styles/#haunt-cine"},
-{"@type":"ListItem","position":34,"name":"APEX-3D — Apex 3D","url":"https://bookvizion.com/styles/#apex-3d"},
-{"@type":"ListItem","position":35,"name":"TOKEN — Token","url":"https://bookvizion.com/styles/#token"},
-{"@type":"ListItem","position":36,"name":"KEYART-COZY — Keyart Cozy","url":"https://bookvizion.com/styles/#keyart-cozy"},
-{"@type":"ListItem","position":37,"name":"PLATFORMER — Platformer","url":"https://bookvizion.com/styles/#platformer"},
-{"@type":"ListItem","position":38,"name":"BIT-16 — Bit 16","url":"https://bookvizion.com/styles/#bit-16"},
-{"@type":"ListItem","position":39,"name":"BIT-32 — Bit 32","url":"https://bookvizion.com/styles/#bit-32"},
-{"@type":"ListItem","position":40,"name":"Coloring Book Line","url":"https://bookvizion.com/styles/#cb-line"},
-{"@type":"ListItem","position":41,"name":"Coloring Book Line — ChatGPT Method","url":"https://bookvizion.com/styles/#cb-line-gpt"},
-{"@type":"ListItem","position":42,"name":"DS-MOTION — Dimensional Storybook, In Motion","url":"https://bookvizion.com/styles/#video"}
+{"@type":"ListItem","position":31,"name":"RETRO-CEL — Retro Cel","url":"https://bookvizion.com/styles/#retro-cel"},
+{"@type":"ListItem","position":32,"name":"UKIYO — Ukiyo","url":"https://bookvizion.com/styles/#ukiyo"},
+{"@type":"ListItem","position":33,"name":"NOUVEAU — Nouveau","url":"https://bookvizion.com/styles/#nouveau"},
+{"@type":"ListItem","position":34,"name":"BRICK — The Toy-Brick Build","url":"https://bookvizion.com/styles/#brick"},
+{"@type":"ListItem","position":35,"name":"MOSAIC — The Stone Tessera Mosaic","url":"https://bookvizion.com/styles/#mosaic"},
+{"@type":"ListItem","position":36,"name":"FELTED — The Needle-Felt Portrait","url":"https://bookvizion.com/styles/#felted"},
+{"@type":"ListItem","position":37,"name":"EMBER-CINE — Ember Cine","url":"https://bookvizion.com/styles/#ember-cine"},
+{"@type":"ListItem","position":38,"name":"VERSUS — Versus","url":"https://bookvizion.com/styles/#versus"},
+{"@type":"ListItem","position":39,"name":"HAUNT-CINE — Haunt Cine","url":"https://bookvizion.com/styles/#haunt-cine"},
+{"@type":"ListItem","position":40,"name":"APEX-3D — Apex 3D","url":"https://bookvizion.com/styles/#apex-3d"},
+{"@type":"ListItem","position":41,"name":"TOKEN — Token","url":"https://bookvizion.com/styles/#token"},
+{"@type":"ListItem","position":42,"name":"KEYART-COZY — Keyart Cozy","url":"https://bookvizion.com/styles/#keyart-cozy"},
+{"@type":"ListItem","position":43,"name":"PLATFORMER — Platformer","url":"https://bookvizion.com/styles/#platformer"},
+{"@type":"ListItem","position":44,"name":"BIT-16 — Bit 16","url":"https://bookvizion.com/styles/#bit-16"},
+{"@type":"ListItem","position":45,"name":"BIT-32 — Bit 32","url":"https://bookvizion.com/styles/#bit-32"},
+{"@type":"ListItem","position":46,"name":"Coloring Book Line","url":"https://bookvizion.com/styles/#cb-line"},
+{"@type":"ListItem","position":47,"name":"Coloring Book Line — ChatGPT Method","url":"https://bookvizion.com/styles/#cb-line-gpt"},
+{"@type":"ListItem","position":48,"name":"DS-MOTION — Dimensional Storybook, In Motion","url":"https://bookvizion.com/styles/#video"}
 ]}
     </script>
 
@@ -711,9 +717,11 @@
       .entries-grid > article.entry .codename { font-family: "Cormorant Garamond", Georgia, serif;
         font-size: 1.12rem; font-weight: 600; letter-spacing: .16em; }
       /* pass 20 spacing — air above the caption, room under More, buttons a touch closer */
+      /* fix pass 2026-12-23: the margin-top on the two pass-20 button rules below
+         cancelled pass 17's margin-top:auto footer pinning (same specificity, later
+         in the sheet) — margin-top removed from both; the bottom room stays. */
       .entries-grid > article.entry > figure.stage figcaption { margin-top: 14px; }
-      .entries-grid > article.entry > a.dl-link { margin-top: 12px; margin-bottom: 20px; }
-      .entries-grid > article.entry > .recipe-btn { margin-top: 8px; }
+      .entries-grid > article.entry > a.dl-link { margin-bottom: 20px; }
       .cap-slot { height: 24px; flex: none; }
       .swap-slot { height: 48px; margin-top: 14px; flex: none; }
       /* pass 22 — tighter card padding (top/bottom) and stack margins, desktop + tablet grids */
@@ -931,6 +939,18 @@
         article.entry .stage-frame { max-height: 78vh; background: var(--stage-bg); }
         article.entry .stage-frame img { object-fit: contain; }
       }
+      /* fix pass 2026-12-23 — the same height cap for 1080p TVs. The 720p rule
+         above misses a 1080p TV browser, but a plain height extension would
+         also catch ordinary desktop windows (the cards view runs stages taller
+         than 78vh by design there). The TV band is therefore gated on
+         (hover: none) — remote-driven TV browsers report no hover, desktop
+         mice do — and carries the cap only, no object-fit change: a capped
+         stage fits the screen and the picture stays full-bleed. Desktop and
+         phone rendering are untouched; the 720p band keeps its full Dec-22
+         contain treatment. */
+      @media (min-width: 1024px) and (min-height: 721px) and (max-height: 1080px) and (hover: none) {
+        article.entry .stage-frame { max-height: 78vh; background: var(--stage-bg); }
+      }
     </style>
     <div class="wrap">
 
@@ -954,17 +974,13 @@
             <a href="#arcane">ARCANE</a>
             <a href="#flatfield">FLATFIELD</a>
             <a href="#hexflame">HEXFLAME</a>
-            <a href="#intaglio">INTAGLIO</a>
-          <a href="#intaglio">INTAGLIO</a>
-          <a href="#hexflame">HEXFLAME</a>
-          <a href="#flatfield">FLATFIELD</a>
-          <a href="#arcane">ARCANE</a>
-          <a href="#ronin">RONIN</a>
-          <a href="#schema">SCHEMA</a>
-          <a href="#ash-grit">ASH-GRIT</a><a href="#vitrail">VITRAIL</a><a href="#papercut">PAPERCUT</a></div>
+            <a href="#intaglio">INTAGLIO</a><a href="#vitrail">VITRAIL</a><a href="#papercut">PAPERCUT</a>
+            <a href="#ukiyo">UKIYO</a>
+            <a href="#nouveau">NOUVEAU</a>
+            <a href="#mosaic">MOSAIC</a></div>
           <div class="tb-group"><h4>CINEMATIC</h4><a href="#snow-cine">SNOW-CINE</a><a href="#cine-toon">CINE-TOON</a><a href="#ember-cine">EMBER-CINE</a><a href="#haunt-cine">HAUNT-CINE</a><a href="#apex-3d">APEX-3D</a></div>
-          <div class="tb-group"><h4>TOON & FLAT</h4><a href="#digital-toon">DIGITAL-TOON</a><a href="#digital-toon-soft">DIGITAL-TOON-SOFT</a><a href="#neon-gloss">NEON-GLOSS</a><a href="#flatvec">FLATVEC</a><a href="#anime">ANIME</a><a href="#softstory">SOFTSTORY</a><a href="#deco-noir">DECO-NOIR</a><a href="#grim-puppet">GRIM-PUPPET</a><a href="#graff-drip">GRAFF-DRIP</a></div>
-          <div class="tb-group"><h4>GAME & OBJECT</h4><a href="#versus">VERSUS</a><a href="#token">TOKEN</a><a href="#keyart-cozy">KEYART-COZY</a><a href="#platformer">PLATFORMER</a><a href="#bit-16">BIT-16</a><a href="#bit-32">BIT-32</a></div>
+          <div class="tb-group"><h4>TOON & FLAT</h4><a href="#digital-toon">DIGITAL-TOON</a><a href="#digital-toon-soft">DIGITAL-TOON-SOFT</a><a href="#neon-gloss">NEON-GLOSS</a><a href="#flatvec">FLATVEC</a><a href="#anime">ANIME</a><a href="#softstory">SOFTSTORY</a><a href="#deco-noir">DECO-NOIR</a><a href="#grim-puppet">GRIM-PUPPET</a><a href="#graff-drip">GRAFF-DRIP</a><a href="#retro-cel">RETRO-CEL</a><a href="#felted">FELTED</a></div>
+          <div class="tb-group"><h4>GAME & OBJECT</h4><a href="#versus">VERSUS</a><a href="#token">TOKEN</a><a href="#keyart-cozy">KEYART-COZY</a><a href="#platformer">PLATFORMER</a><a href="#bit-16">BIT-16</a><a href="#bit-32">BIT-32</a><a href="#brick">BRICK</a></div>
           <div class="tb-group"><h4>VIDEO</h4><a href="#vid-marmalade">VID-MARMALADE</a></div>
           <div class="tb-panel-foot"><a href="#fonts">FONTS</a><a href="#board-standard">BOARD STANDARD</a></div>
         </div>
@@ -1140,14 +1156,7 @@
           </ul>
         </div>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 1, 2026 &mdash; NEVER list and world/paper scoping added on Ravyn&rsquo;s review. v1.0 &middot; Dec 1, 2026 &mdash; library created.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">gpt-image &middot; Sol, medium effort &mdash; as of Dec 1, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">DS-HARLOW-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; &middot; Line weight &mdash; <em>(slot left blank until trim is confirmed)</em></span></div>
-        </div>
+
       
 
       <!-- ============ 2 · DS-MARMALADE ============ -->
@@ -1207,14 +1216,7 @@
           </ul>
         </div>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 1, 2026 &mdash; NEVER list, world/paper scoping, known failures and print slot added on Ravyn&rsquo;s review. v1.0 &middot; Dec 1, 2026 &mdash; library created.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">gpt-6.1-sol &middot; medium effort &mdash; as of Dec 1, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">DS-MARMALADE-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; &middot; Line weight &mdash; <em>(slot left blank until Jon confirms Marmalade trim)</em></span></div>
-        </div>
+
         <figure class="stage">
           <div class="stage-frame"><img src="assets/ds-marmalade-harlow-full.jpg" alt="Harlow standing full-body in the warm golden Dimensional Storybook Marmalade finish" width="1086" height="1448" loading="lazy" /></div>
           <figcaption>The standing study &mdash; the earlier full-body take, kept on the record.</figcaption>
@@ -1226,7 +1228,7 @@
       <article class="entry" id="snow-cine">
         <div class="entry-top">
           <span class="codename">SNOW-CINE</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Figure Photography &middot; Selective Color &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Figure Photography &middot; Selective Color</span>
         </div>
         <h2>SNOW-CINE &mdash; Cinematic Photorealism</h2>
         <p class="finish-line">&ldquo;Cinematic photorealism &mdash; the high-end figure-photography look.&rdquo;</p>
@@ -1242,7 +1244,7 @@
         <a class="dl-link" href="assets/snow-cine.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
-        <p>Cinematic photorealism &mdash; the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself &mdash; Harlow&rsquo;s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant &mdash; props never bake into the style. Sourced from Jon&rsquo;s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces.</p>
+        <p>Cinematic photorealism &mdash; the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself &mdash; Harlow&rsquo;s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant &mdash; props never bake into the style. Sourced from a set of snowy figure-photography references, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces.</p>
 
         <figure class="stage" style="max-width:520px; margin-left:auto; margin-right:auto;">
           <div class="stage-frame"><img src="assets/snow-cine-scarf.jpg" alt="Showcase variant: Harlow in cinematic photorealism in falling snow, wearing a deep-green knitted scarf with white pom-poms" width="1254" height="1254" loading="lazy" /></div>
@@ -1261,15 +1263,7 @@
         </div>
         <p class="swatch-note">Sampled from the clean master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow (clean master + scarf showcase variant) and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">SNOW-CINE-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">SNOW-CINE.md &middot; snow-cine-clean-harlow-portrait.png (master) &middot; snow-cine-harlow-portrait.png (scarf variant) &middot; snow-cine-clean-portrait.txt &middot; snow-cine-portrait.txt &middot; refs/ref-snowcine-1..3.jpg</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ ETERNIA-OIL ============ -->
@@ -1345,14 +1339,7 @@
           </ul>
         </div>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 20, 2026 &mdash; Jon&rsquo;s clarification: darkness and golden rays are optional; the paint handling, vibe and stroke define the style. v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow (portrait + full body) and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex lane &middot; gpt-6.1-sol, medium effort &mdash; identity image attached full-size + 2 style refs attached (style only), as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">ETERNIA-OIL-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ DIGITAL-TOON ============ -->
@@ -1428,14 +1415,7 @@
           </ul>
         </div>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow&rsquo;s portrait and added to the library at Jon&rsquo;s ask, alongside its soft sibling.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Trinity image lane &middot; Harlow&rsquo;s canonical portrait attached as identity authority &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">DIGITAL-TOON-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ DIGITAL-TOON-SOFT ============ -->
@@ -1511,14 +1491,7 @@
           </ul>
         </div>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow&rsquo;s portrait and added to the library at Jon&rsquo;s ask, alongside DIGITAL-TOON.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Trinity image lane &middot; Harlow&rsquo;s canonical portrait attached as identity authority &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">DIGITAL-TOON-SOFT-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ SNOW-CINE ============ -->
@@ -1577,13 +1550,7 @@
           </ul>
         </div>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 1, 2026 &mdash; recipe record and known-failure note added on Ravyn&rsquo;s review. v1.0 &middot; Dec 1, 2026 &mdash; recipe saved; portraits and scene test proven.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">gpt-6.1-sol &middot; medium effort &mdash; as of Dec 1, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">LONGLOOK-&hellip;</span></div>
-        </div>
+
       
 
       <!-- ============ BAROQUE-NOIR ============ -->
@@ -1591,7 +1558,7 @@
       <article class="entry" id="baroque-noir">
         <div class="entry-top">
           <span class="codename">BAROQUE-NOIR</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Glossy Digital Paint &middot; Gold Filigree &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Glossy Digital Paint &middot; Gold Filigree</span>
         </div>
         <h2>BAROQUE-NOIR &mdash; Dark Baroque Maximalism</h2>
         <p class="finish-line">&ldquo;Dark baroque maximalism in glossy digital paint &mdash; ornament is the point.&rdquo;</p>
@@ -1620,15 +1587,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">BAROQUE-NOIR-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">BAROQUE-NOIR.md &middot; baroque-harlow-portrait.png &middot; baroque-portrait.txt &middot; refs/ref-baroque-1..3.jpg</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ NEON-GLOSS ============ -->
@@ -1636,7 +1595,7 @@
       <article class="entry" id="neon-gloss">
         <div class="entry-top">
           <span class="codename">NEON-GLOSS</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; 3D Render Finish &middot; Dual Rim Light &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; 3D Render Finish &middot; Dual Rim Light</span>
         </div>
         <h2>NEON-GLOSS &mdash; Glossy Cinematic CGI Key Art</h2>
         <p class="finish-line">&ldquo;Glossy cinematic CGI key art &mdash; the AAA game-poster finish.&rdquo;</p>
@@ -1665,15 +1624,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">NEON-GLOSS-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">NEON-GLOSS.md &middot; neon-gloss-harlow-portrait.png &middot; neon-gloss-portrait.txt &middot; refs/ref-neongloss-1..3.jpg</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ WASH-INK ============ -->
@@ -1681,7 +1632,7 @@
       <article class="entry" id="wash-ink">
         <div class="entry-top">
           <span class="codename">WASH-INK</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Watercolor &middot; Visible Ink &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Watercolor &middot; Visible Ink</span>
         </div>
         <h2>WASH-INK &mdash; Loose Watercolor &amp; Ink</h2>
         <p class="finish-line">&ldquo;Loose watercolor and ink on visible paper &mdash; the portrait dissolving into bare white.&rdquo;</p>
@@ -1710,15 +1661,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">WASH-INK-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">WASH-INK.md &middot; wash-ink-harlow-portrait.png &middot; wash-ink-portrait.txt &middot; refs/ref-washink-1..4.jpg</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ SPLASH ============ -->
@@ -1726,7 +1669,7 @@
       <article class="entry" id="splash">
         <div class="entry-top">
           <span class="codename">SPLASH</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Painterly Splash &middot; Poster Proportions &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Painterly Splash &middot; Poster Proportions</span>
         </div>
         <h2>SPLASH &mdash; Gritty Painterly Splash Art</h2>
         <p class="finish-line">&ldquo;AAA game splash-art &mdash; bold brushstrokes, weathered paint, one oversized element.&rdquo;</p>
@@ -1755,15 +1698,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">SPLASH-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">SPLASH.md &middot; splash-tail-harlow.png (master) &middot; splash-harlow-portrait.png &middot; splash-head-harlow.png &middot; splash-portrait.txt &middot; splash-poster-portrait.txt &middot; refs/ref-splash-1..5.jpg</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ CINE-TOON ============ -->
@@ -1771,7 +1706,7 @@
       <article class="entry" id="cine-toon">
         <div class="entry-top">
           <span class="codename">CINE-TOON</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Feature-Animation 3D &middot; Filmic &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Feature-Animation 3D &middot; Filmic</span>
         </div>
         <h2>CINE-TOON &mdash; Stylized Feature-Animation 3D</h2>
         <p class="finish-line">&ldquo;A frame lifted from a modern animated feature film.&rdquo;</p>
@@ -1802,15 +1737,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">CINE-TOON-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">CINE-TOON.md &middot; cinetoon-harlow-portrait.png &middot; cinetoon-portrait.txt &middot; cinetoon-scene-harlow.png &middot; cinetoon-scene.txt &middot; refs/ref-cinetoon-1..3.jpg</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ GOUACHE ============ -->
@@ -1818,7 +1745,7 @@
       <article class="entry" id="gouache">
         <div class="entry-top">
           <span class="codename">GOUACHE</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Gouache Paint &middot; Storybook Film &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Gouache Paint &middot; Storybook Film</span>
         </div>
         <h2>GOUACHE &mdash; Hand-Painted Gouache Animation</h2>
         <p class="finish-line">&ldquo;A storybook painting that happens to be a film frame.&rdquo;</p>
@@ -1847,15 +1774,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">GOUACHE-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">GOUACHE.md &middot; gouache-harlow-portrait.png &middot; gouache-portrait.txt &middot; refs/ref-gouache-1..4.jpg</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ SOFTSTORY ============ -->
@@ -1863,7 +1782,7 @@
       <article class="entry" id="softstory">
         <div class="entry-top">
           <span class="codename">SOFTSTORY</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Felt &amp; Paper Grain &middot; Preschool Storybook &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Felt &amp; Paper Grain &middot; Preschool Storybook</span>
         </div>
         <h2>SOFTSTORY &mdash; Soft Textured Preschool Storybook</h2>
         <p class="finish-line">&ldquo;Preschool storybook illustration with a hand-crafted feel.&rdquo;</p>
@@ -1892,15 +1811,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">SOFTSTORY-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">SOFTSTORY.md &middot; softstory-harlow-portrait.png &middot; softstory-portrait.txt &middot; refs/ref-softstory-1.jpg</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ FLATVEC ============ -->
@@ -1908,7 +1819,7 @@
       <article class="entry" id="flatvec">
         <div class="entry-top">
           <span class="codename">FLATVEC</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Flat Vector &middot; Coloring/Activity Books &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Flat Vector &middot; Coloring/Activity Books</span>
         </div>
         <h2>FLATVEC &mdash; Flat Vector Coloring-Book (Ages 8&ndash;10)</h2>
         <p class="finish-line">&ldquo;Coloring-book cover art for ages 8&ndash;10: flat, printable, but with real character.&rdquo;</p>
@@ -1937,15 +1848,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">FLATVEC-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">FLATVEC.md &middot; flatvec-v4-harlow-portrait.png (master) &middot; flatvec-portrait.txt (brief + version history) &middot; refs/ref-flatvec-1.jpg</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ ANIME ============ -->
@@ -1953,7 +1856,7 @@
       <article class="entry" id="anime">
         <div class="entry-top">
           <span class="codename">ANIME</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Cel Animation &middot; Ink &amp; Paint &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Cel Animation &middot; Ink &amp; Paint</span>
         </div>
         <h2>ANIME &mdash; Classic Hand-Drawn Japanese Animation</h2>
         <p class="finish-line">&ldquo;A frame from a beloved 1990s hand-drawn anime film.&rdquo;</p>
@@ -1982,15 +1885,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">ANIME-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">ANIME.md &middot; anime-harlow-portrait.png &middot; anime-portrait.txt &middot; no references (name-only style)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ VITRAIL ============ -->
@@ -1998,7 +1893,7 @@
       <article class="entry" id="vitrail">
         <div class="entry-top">
           <span class="codename">VITRAIL</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Leaded Glass &middot; Backlit &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Leaded Glass &middot; Backlit</span>
         </div>
         <h2>VITRAIL &mdash; Stained Glass (Trinity Original)</h2>
         <p class="finish-line">&ldquo;Harlow as a cathedral window &mdash; the light coming through him.&rdquo;</p>
@@ -2027,15 +1922,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">VITRAIL-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">VITRAIL.md &middot; vitrail-harlow-portrait.png &middot; vitrail-portrait.txt &middot; Trinity original &mdash; no references</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ PAPERCUT ============ -->
@@ -2043,7 +1930,7 @@
       <article class="entry" id="papercut">
         <div class="entry-top">
           <span class="codename">PAPERCUT</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Layered Paper &middot; Handmade &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Layered Paper &middot; Handmade</span>
         </div>
         <h2>PAPERCUT &mdash; Layered Cut-Paper Diorama (Trinity Original)</h2>
         <p class="finish-line">&ldquo;Harlow built from layered cut paper &mdash; a surface you could touch.&rdquo;</p>
@@ -2072,20 +1959,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and added to the library at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">PAPERCUT-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">PAPERCUT.md &middot; papercut-harlow-portrait.png &middot; papercut-portrait.txt &middot; Trinity original &mdash; no references</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="deco-noir">
         <div class="entry-top">
           <span class="codename">DECO-NOIR</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Deco Noir Cel &middot; Ink &amp; Paint &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Deco Noir Cel &middot; Ink &amp; Paint</span>
         </div>
         <h2>DECO-NOIR &mdash; Animated Deco Noir</h2>
         <p class="finish-line">&ldquo;Saturday-evening animation goes film noir &mdash; a cat, a skyline, and one rim of blue light.&rdquo;</p>
@@ -2114,20 +1993,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask; the first style under the Space-first flow.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">DECO-NOIR-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">DECO-NOIR.md &middot; deco-noir-harlow-portrait.png &middot; deco-noir-portrait.txt &middot; refs/ref-deconoire-1..2.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="grim-puppet">
         <div class="entry-top">
           <span class="codename">GRIM-PUPPET</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Gothic Stop-Motion Puppet &middot; Tactile Maquette &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Gothic Stop-Motion Puppet &middot; Tactile Maquette</span>
         </div>
         <h2>GRIM-PUPPET &mdash; Gothic Stop-Motion Puppet</h2>
         <p class="finish-line">&ldquo;A hand-made Harlow in the fog &mdash; felted fur, glass eyes, a haunted miniature set.&rdquo;</p>
@@ -2156,20 +2027,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">GRIM-PUPPET-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">GRIM-PUPPET.md &middot; grim-puppet-harlow-portrait.png &middot; grim-puppet-portrait.txt &middot; refs/ref-grimpuppet-1..3.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="glamour-ink">
         <div class="entry-top">
           <span class="codename">GLAMOUR-INK</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Couture Ink Illustration &middot; Glossy Cel Poster &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Couture Ink Illustration &middot; Glossy Cel Poster</span>
         </div>
         <h2>GLAMOUR-INK &mdash; Glamour Ink</h2>
         <p class="finish-line">&ldquo;Harlow as a couture poster &mdash; slick ink, gown-sweep fur, and gold sparkle on clean cream.&rdquo;</p>
@@ -2198,20 +2061,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow; banked in the Space first, added to the site at Jon&rsquo;s word; paws calibrated the same night.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">GLAMOUR-INK-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">GLAMOUR-INK.md &middot; glamour-ink-harlow-portrait.png &middot; glamour-ink-portrait.txt &middot; refs/ref-glamourink-1..3.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="graff-drip">
         <div class="entry-top">
           <span class="codename">GRAFF-DRIP</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Graffiti Poster Ink &middot; Neon Splatter &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Graffiti Poster Ink &middot; Neon Splatter</span>
         </div>
         <h2>GRAFF-DRIP &mdash; Graff Drip</h2>
         <p class="finish-line">&ldquo;Harlow as a graffiti poster &mdash; bold ink, wet gloss, and neon paint exploding on black.&rdquo;</p>
@@ -2240,20 +2095,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">GRAFF-DRIP-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">GRAFF-DRIP.md &middot; graff-drip-harlow-portrait.png &middot; graff-drip-portrait.txt &middot; refs/ref-graffdrip-1..2.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="ink-noir">
         <div class="entry-top">
           <span class="codename">INK-NOIR</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Monochrome Comic Ink &middot; Single Spot Color &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Monochrome Comic Ink &middot; Single Spot Color</span>
         </div>
         <h2>INK-NOIR &mdash; Ink Noir</h2>
         <p class="finish-line">&ldquo;Harlow in pure ink &mdash; black, white, and one flash of azure.&rdquo;</p>
@@ -2282,20 +2129,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">INK-NOIR-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">INK-NOIR.md &middot; ink-noir-harlow-portrait.png &middot; ink-noir-portrait.txt &middot; refs/ref-inknoir-1..3.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="ash-grit">
         <div class="entry-top">
           <span class="codename">ASH-GRIT</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Hand-Drawn Charcoal &middot; Total Monochrome &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Hand-Drawn Charcoal &middot; Total Monochrome</span>
         </div>
         <h2>ASH-GRIT &mdash; Ash Grit</h2>
         <p class="finish-line">&ldquo;Harlow drawn in charcoal &mdash; every stroke showing, not a drop of color.&rdquo;</p>
@@ -2324,20 +2163,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">ASH-GRIT-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">ASH-GRIT.md &middot; ash-grit-harlow-bust.png &middot; ash-grit-harlow-full.png &middot; ash-grit-portrait.txt &middot; ash-grit-full.txt &middot; refs/ref-ashgrit-1..4.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="schema">
         <div class="entry-top">
           <span class="codename">SCHEMA</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Technical Schematic Pencil &middot; Single Accent &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Technical Schematic Pencil &middot; Single Accent</span>
         </div>
         <h2>SCHEMA &mdash; Schema</h2>
         <p class="finish-line">&ldquo;Harlow, studied like a blueprint &mdash; every measurement taken, only his eyes in color.&rdquo;</p>
@@ -2366,20 +2197,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">SCHEMA-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">SCHEMA.md &middot; schema-harlow-bust.png &middot; schema-harlow-full.png &middot; schema-portrait.txt &middot; schema-full.txt &middot; refs/ref-schema-1..2.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="ronin">
         <div class="entry-top">
           <span class="codename">RONIN</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Gritty Comic Cover &middot; Natural Tones &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Gritty Comic Cover &middot; Natural Tones</span>
         </div>
         <h2>RONIN &mdash; Ronin</h2>
         <p class="finish-line">&ldquo;Harlow as a comic-cover poster &mdash; heavy ink, worn edges, vermilion slashes on black.&rdquo;</p>
@@ -2395,7 +2218,7 @@
         <a class="dl-link" href="assets/ronin-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
-        <p>Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything &mdash; speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references&rsquo; Japanese lettering never transfers, and neither do their lunging poses &mdash; the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon&rsquo;s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references&rsquo; costume colors &mdash; the first take pushed Harlow golden-amber like a yellow suit and was sent back; the seal-brown, taupe and ivory v2 is the master. Harvested style-only from three Wolverine poster covers Jon supplied.</p>
+        <p>Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything &mdash; speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references&rsquo; Japanese lettering never transfers, and neither do their lunging poses &mdash; the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon&rsquo;s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references&rsquo; costume colors &mdash; the first take pushed Harlow golden-amber like a yellow suit and was sent back; the seal-brown, taupe and ivory v2 is the master. Harvested style-only from three comic poster covers Jon supplied.</p>
 
         <h3>Palette &mdash; sampled from the master</h3>
         <div class="swatches">
@@ -2409,20 +2232,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">RONIN-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">RONIN.md &middot; ronin-harlow-bust.png &middot; ronin-harlow-full.png &middot; ronin-portrait.txt &middot; ronin-full.txt &middot; refs/ref-ronin-1..3.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="arcane">
         <div class="entry-top">
           <span class="codename">ARCANE</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Painterly 3D &middot; Sculpt-First &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Painterly 3D &middot; Sculpt-First</span>
         </div>
         <h2>ARCANE &mdash; Arcane</h2>
         <p class="finish-line">&ldquo;Harlow sculpted, then painted &mdash; amber light in the smoke.&rdquo;</p>
@@ -2453,20 +2268,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">ARCANE-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">ARCANE.md &middot; arcane-harlow-bust.png &middot; arcane-harlow-full.png &middot; arcane-portrait.txt &middot; arcane-full.txt &middot; refs/ref-arcane-1..6.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="flatfield">
         <div class="entry-top">
           <span class="codename">FLATFIELD</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Flat-Color Poster &middot; Clean Cel Ink &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Flat-Color Poster &middot; Clean Cel Ink</span>
         </div>
         <h2>FLATFIELD &mdash; Flatfield</h2>
         <p class="finish-line">&ldquo;Harlow on one perfect color &mdash; a poster, not a picture.&rdquo;</p>
@@ -2482,7 +2289,7 @@
         <a class="dl-link" href="assets/flatfield-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
-        <p>Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field &mdash; no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge &mdash; the deliberate opposite of RONIN&rsquo;s distress. The masters run a mustard-gold field; the references prove the dial &mdash; burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three X-Men poster covers Jon supplied; the heroes, costumes and carousel badges stayed behind.</p>
+        <p>Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field &mdash; no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge &mdash; the deliberate opposite of RONIN&rsquo;s distress. The masters run a mustard-gold field; the references prove the dial &mdash; burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three comic poster covers Jon supplied; the heroes, costumes and carousel badges stayed behind.</p>
 
         <h3>Palette &mdash; sampled from the master</h3>
         <div class="swatches">
@@ -2496,20 +2303,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">FLATFIELD-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">FLATFIELD.md &middot; flatfield-harlow-bust.png &middot; flatfield-harlow-full.png &middot; flatfield-portrait.txt &middot; flatfield-full.txt &middot; refs/ref-flatfield-1..3.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="hexflame">
         <div class="entry-top">
           <span class="codename">HEXFLAME</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Dark Cinematic Key Art &middot; Emerald Arcane &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Dark Cinematic Key Art &middot; Emerald Arcane</span>
         </div>
         <h2>HEXFLAME &mdash; Hexflame</h2>
         <p class="finish-line">&ldquo;Harlow out of the black, wreathed in emerald flame &mdash; calm at the center of it.&rdquo;</p>
@@ -2539,20 +2338,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">HEXFLAME-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">HEXFLAME.md &middot; hexflame-harlow-bust.png &middot; hexflame-harlow-full.png &middot; hexflame-portrait.txt &middot; hexflame-full.txt &middot; refs/ref-hexflame-1..3.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="intaglio">
         <div class="entry-top">
           <span class="codename">INTAGLIO</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Etching &middot; Sepia Duotone &middot; Oxblood Disc &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Etching &middot; Sepia Duotone &middot; Oxblood Disc</span>
         </div>
         <h2>INTAGLIO &mdash; Intaglio</h2>
         <p class="finish-line">&ldquo;An old master&rsquo;s etching of Harlow &mdash; sepia ink, cracked ground, one red sun behind him.&rdquo;</p>
@@ -2582,20 +2373,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">INTAGLIO-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">INTAGLIO.md &middot; intaglio-harlow-bust.png &middot; intaglio-harlow-full.png &middot; intaglio-portrait.txt &middot; intaglio-full.txt &middot; refs/ref-intaglio-1..2.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="retro-cel">
         <div class="entry-top">
           <span class="codename">RETRO-CEL</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Retro Cel Anime &middot; Film Grain &middot; Noir Night &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Retro Cel Anime &middot; Film Grain &middot; Noir Night</span>
         </div>
         <h2>RETRO-CEL &mdash; Retro Cel</h2>
         <p class="finish-line">&ldquo;Gritty 1980s cel anime &mdash; heavy film grain, a rim-lit shadow cat, azure eyes glowing in the dark.&rdquo;</p>
@@ -2625,20 +2408,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">RETRO-CEL-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">RETRO-CEL.md &middot; retrocel-harlow-bust.png &middot; retrocel-harlow-full.png &middot; retrocel-portrait.txt &middot; retrocel-full.txt &middot; refs/ref-retrocel-1..3.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="ukiyo">
         <div class="entry-top">
           <span class="codename">UKIYO</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Woodblock Print &middot; Ukiyo-e &middot; Key-Block Line &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Woodblock Print &middot; Ukiyo-e &middot; Key-Block Line</span>
         </div>
         <h2>UKIYO &mdash; Ukiyo</h2>
         <p class="finish-line">&ldquo;A woodblock-print Harlow &mdash; bold key-block line, flat ink color, washi paper, one indigo band.&rdquo;</p>
@@ -2668,20 +2443,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">UKIYO-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">UKIYO.md &middot; ukiyo-harlow-bust.png &middot; ukiyo-harlow-full.png &middot; ukiyo-portrait.txt &middot; ukiyo-full.txt &middot; no refs (Trinity original)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="nouveau">
         <div class="entry-top">
           <span class="codename">NOUVEAU</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Art Nouveau &middot; Lithograph &middot; Mucha Manner &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Art Nouveau &middot; Lithograph &middot; Mucha Manner</span>
         </div>
         <h2>NOUVEAU &mdash; Nouveau</h2>
         <p class="finish-line">&ldquo;Art nouveau Harlow &mdash; whiplash line, muted lithograph tones, a halo of flowers behind him.&rdquo;</p>
@@ -2711,20 +2478,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">NOUVEAU-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">NOUVEAU.md &middot; nouveau-harlow-bust.png &middot; nouveau-harlow-full.png &middot; nouveau-portrait.txt &middot; nouveau-full.txt &middot; no refs (Trinity original)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="brick">
         <div class="entry-top">
           <span class="codename">BRICK</span> <span class="new-badge">NEW</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Toy-Brick Build &middot; Studs &amp; Seams &middot; Product-Shot Light &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Toy-Brick Build &middot; Studs &amp; Seams &middot; Product-Shot Light</span>
         </div>
         <h2>BRICK &mdash; The Toy-Brick Build</h2>
         <p class="finish-line">&ldquo;Harlow built from toy bricks &mdash; studs, seams and slope-piece ruff, shot like a product photo.&rdquo;</p>
@@ -2754,21 +2513,13 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s approval, anchoring the new final row.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">BRICK-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">BRICK.md &middot; brick-harlow-bust.png &middot; brick-harlow-full.png &middot; brick-portrait.txt &middot; brick-full.txt &middot; no refs (Trinity original)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
 
       <article class="entry" id="mosaic">
         <div class="entry-top">
           <span class="codename">MOSAIC</span> <span class="new-badge">NEW</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Stone Tesserae &middot; Gold Ground &middot; Glass-Inset Eyes &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Stone Tesserae &middot; Gold Ground &middot; Glass-Inset Eyes</span>
         </div>
         <h2>MOSAIC &mdash; The Stone Tessera Mosaic</h2>
         <p class="finish-line">&ldquo;Harlow in cut stone and glass &mdash; tesserae in flowing rows over a gold-ochre ground.&rdquo;</p>
@@ -2798,21 +2549,13 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s word, completing the new final row.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">MOSAIC-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">MOSAIC.md &middot; mosaic-harlow-bust.png &middot; mosaic-harlow-full.png &middot; mosaic-portrait.txt &middot; mosaic-full.txt &middot; no refs (Trinity original)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
 
       <article class="entry" id="felted">
         <div class="entry-top">
           <span class="codename">FELTED</span> <span class="new-badge">NEW</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Needle-Felted Wool &middot; Layered Roving &middot; Craft-Room Soft &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Needle-Felted Wool &middot; Layered Roving &middot; Craft-Room Soft</span>
         </div>
         <h2>FELTED &mdash; The Needle-Felt Portrait</h2>
         <p class="finish-line">&ldquo;Harlow needle-felted in wool &mdash; layered roving, soft fuzz, glass-bead eyes, on woven linen.&rdquo;</p>
@@ -2842,15 +2585,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 21, 2026 &mdash; prototype-proven on Harlow as a matched pair and banked on Space + site at Jon&rsquo;s word, completing the new final row.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 21, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">FELTED-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">FELTED.md &middot; felted-harlow-bust.png &middot; felted-harlow-full.png &middot; felted-portrait.txt &middot; felted-full.txt &middot; no refs (Trinity original)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
 
 
@@ -2862,7 +2597,7 @@
       <article class="entry" id="ember-cine">
         <div class="entry-top">
           <span class="codename">EMBER-CINE</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Cinematic Painterly &middot; Ember Light &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Cinematic Painterly &middot; Ember Light</span>
         </div>
         <h2>EMBER-CINE &mdash; Ember Cine</h2>
         <p class="finish-line">&ldquo;Harlow on a rooftop at night &mdash; amber rim light, drifting embers, and a city asleep behind him.&rdquo;</p>
@@ -2891,20 +2626,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">EMBER-CINE-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">EMBER-CINE.md &middot; ember-cine-harlow-portrait.png &middot; ember-cine-portrait.txt &middot; refs/ref-embercine-1..4.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="versus">
         <div class="entry-top">
           <span class="codename">VERSUS</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Fighting-Game Anime &middot; Energy FX &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Fighting-Game Anime &middot; Energy FX</span>
         </div>
         <h2>VERSUS &mdash; Versus</h2>
         <p class="finish-line">&ldquo;Harlow charged up &mdash; azure energy spiraling, ruff streaming, gaze locked on you.&rdquo;</p>
@@ -2933,20 +2660,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">VERSUS-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">VERSUS.md &middot; versus-harlow-portrait.png &middot; versus-portrait.txt &middot; refs/ref-versus-1..2.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="haunt-cine">
         <div class="entry-top">
           <span class="codename">HAUNT-CINE</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Dark Cinematic Realism &middot; Lantern Light &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Dark Cinematic Realism &middot; Lantern Light</span>
         </div>
         <h2>HAUNT-CINE &mdash; Haunt Cine</h2>
         <p class="finish-line">&ldquo;Harlow under a Victorian lantern &mdash; cold blue fog all around, warm gold on his face.&rdquo;</p>
@@ -2975,20 +2694,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">HAUNT-CINE-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">HAUNT-CINE.md &middot; haunt-cine-harlow-portrait.png &middot; haunt-cine-portrait.txt &middot; refs/ref-hauntcine-1..3.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="apex-3d">
         <div class="entry-top">
           <span class="codename">APEX-3D</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Photoreal 3D Creature Render &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Photoreal 3D Creature Render</span>
         </div>
         <h2>APEX-3D &mdash; Apex 3D</h2>
         <p class="finish-line">&ldquo;Harlow rendered like a creature feature &mdash; every strand modeled, looming majestic, still himself.&rdquo;</p>
@@ -3017,20 +2728,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">APEX-3D-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">APEX-3D.md &middot; apex-3d-harlow-portrait.png &middot; apex-3d-portrait.txt &middot; refs/ref-apex3d-1..4.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="token">
         <div class="entry-top">
           <span class="codename">TOKEN</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Chibi Vinyl Figurine &middot; Collectible Object &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Chibi Vinyl Figurine &middot; Collectible Object</span>
         </div>
         <h2>TOKEN &mdash; Token</h2>
         <p class="finish-line">&ldquo;Harlow as a game token &mdash; glossy vinyl, big head, proud on his display base.&rdquo;</p>
@@ -3059,20 +2762,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">TOKEN-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">TOKEN.md &middot; token-harlow-portrait.png &middot; token-portrait.txt &middot; refs/ref-token-1..3.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="keyart-cozy">
         <div class="entry-top">
           <span class="codename">KEYART-COZY</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Stylized 3D Game Render &middot; Video-Game Key Art &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Stylized 3D Game Render &middot; Video-Game Key Art</span>
         </div>
         <h2>KEYART-COZY &mdash; Keyart Cozy</h2>
         <p class="finish-line">&ldquo;Harlow as the hero of a cozy family game &mdash; sunlit, soft, and ready for a cover.&rdquo;</p>
@@ -3101,20 +2796,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">KEYART-COZY-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">KEYART-COZY.md &middot; keyart-cozy-harlow-portrait.png &middot; keyart-cozy-portrait.txt &middot; refs/ref-keyartcozy-1..2.jpg (style only)</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="platformer">
         <div class="entry-top">
           <span class="codename">PLATFORMER</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Mascot Character Design &middot; Glossy 3D Game Render &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Mascot Character Design &middot; Glossy 3D Game Render</span>
         </div>
         <h2>PLATFORMER &mdash; Platformer</h2>
         <p class="finish-line">&ldquo;Harlow redesigned as the platformer hero himself &mdash; big head, bigger heart, mid-leap.&rdquo;</p>
@@ -3143,20 +2830,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">PLATFORMER-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">PLATFORMER.md &middot; platformer-harlow-portrait.png &middot; platformer-portrait.txt</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="bit-16">
         <div class="entry-top">
           <span class="codename">BIT-16</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Pixel Art &middot; 16-Bit Game Sprite &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Pixel Art &middot; 16-Bit Game Sprite</span>
         </div>
         <h2>BIT-16 &mdash; Bit 16</h2>
         <p class="finish-line">&ldquo;Harlow as a 16-bit hero sprite &mdash; chunky pixels, brave stance, ready player one.&rdquo;</p>
@@ -3185,20 +2864,12 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">BIT-16-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">BIT-16.md &middot; bit16-harlow-portrait.png &middot; bit16-portrait.txt</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       </article>
       <article class="entry" id="bit-32">
         <div class="entry-top">
           <span class="codename">BIT-32</span>
-          <span class="status">PROTOTYPE-PROVEN &middot; Pre-Rendered Sprite &middot; 32-Bit Game Character &middot; Codex Lane</span>
+          <span class="status">PROTOTYPE-PROVEN &middot; Pre-Rendered Sprite &middot; 32-Bit Game Character</span>
         </div>
         <h2>BIT-32 &mdash; Bit 32</h2>
         <p class="finish-line">&ldquo;Harlow as a 32-bit rendered sprite &mdash; mid-90s gloss, mascot build, select-screen poise.&rdquo;</p>
@@ -3227,15 +2898,7 @@
         </div>
         <p class="swatch-note">Sampled from the master image file.</p>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 20, 2026 &mdash; prototype-proven on Harlow and banked on Space + site at Jon&rsquo;s ask.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex Lane &mdash; as of Dec 20, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">BIT-32-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">FILES</span><span class="m-val">BIT-32.md &middot; bit32-harlow-portrait.png &middot; bit32-portrait.txt</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">Trim &mdash; &middot; Bleed &mdash; &middot; PPI &mdash; <em>(slot left blank until a book adopts the style)</em></span></div>
-        </div>
+
       
 
       <!-- ============ 4 · BOARD STANDARD ============ -->
@@ -3243,7 +2906,7 @@
       <article class="entry" id="board-standard">
         <div class="entry-top">
           <span class="codename">SYSTEM</span>
-          <span class="status">Book Project Kit &mdash; <em>kit/docs/CHARACTER-BOARD-STANDARD.md</em></span>
+          <span class="status">Book Project Kit &mdash; the character board standard</span>
         </div>
         <h2>Character Board Standard</h2>
         <p class="finish-line">The board system &mdash; Harlow&rsquo;s board is the locked grid for every board that follows.</p>
@@ -3292,11 +2955,7 @@
         <h3>Cast tiers &amp; background</h3>
         <p>Boards are for <strong>main characters only</strong>. Supporting cast get a dialed-in recipe plus a portrait and a full body &mdash; no board. Every board, portrait and full body sits on the background standard: the <strong>golden warm-ivory wash</strong>, &asymp; RGB 252, 224, 184.</p>
 
-        <h3>Record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 1, 2026 &mdash; current-lock box and Toolbox hierarchy added on Ravyn&rsquo;s review. v1.0 &middot; Dec 1, 2026 &mdash; library created.</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-        </div>
+
       
 
       <!-- ============ 5 · CB-LINE ============ -->
@@ -3363,14 +3022,7 @@
           </ul>
         </div>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 4, 2026 &mdash; S16 spread conversion added. v1.0 &middot; Dec 4, 2026 &mdash; prototype-proven on the cover the same day.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Codex lane &middot; gpt-6.1-sol, medium effort &mdash; as of Dec 4, 2026</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">CB-LINE-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">US Letter 8.5 &times; 11 in print-ready PDF &middot; Master = thresholded pure B/W PNG &middot; Trim/bleed n/a (home-print coloring page)</span></div>
-        </div>
+
       
 
       <!-- ============ 6 · CB-LINE-GPT ============ -->
@@ -3432,14 +3084,7 @@
           </ul>
         </div>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.1 &middot; Dec 4, 2026 &mdash; trial run (fine-line cover + Edward spread) added. v1.0 &middot; Dec 4, 2026 &mdash; recipe banked at Jon&rsquo;s ask. If this card and the verbatim recipe ever disagree, the verbatim recipe wins.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">ChatGPT image generation, image-edit mode; Codex lane (gpt-6.1-sol, medium effort) stands in on Trinity&rsquo;s desk &mdash; as of Dec 4, 2026 &middot; Transparent background: false &middot; No seed, no numerical line weights</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity &middot; Method authority: ChatGPT&rsquo;s recipe, supplied by Jon</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">CB-LINE-GPT-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">PRINT</span><span class="m-val">US Letter 8.5 &times; 11 in print-ready PDF &middot; Master = the generated PNG exactly as returned &middot; Trim/bleed n/a (home-print coloring page)</span></div>
-        </div>
+
       
 
       <div class="fonts-band">
@@ -4020,15 +3665,7 @@
           </ul>
         </div>
 
-        <h3>Recipe record</h3>
-        <div class="meta-rows">
-          <div class="meta-row"><span class="m-key">VERSION</span><span class="m-val">v1.0 &middot; Dec 16, 2026 &mdash; video section opened; first entry proven on the Marmalade storm test the same day.</span></div>
-          <div class="meta-row"><span class="m-key">MODEL &amp; SETTINGS</span><span class="m-val">Muse Video (Meta native) &mdash; text brief, sound generated with picture; no outside video service</span></div>
-          <div class="meta-row"><span class="m-key">FORMAT</span><span class="m-val">12 sec &middot; 1280 &times; 720 &middot; 16:9 &middot; MP4 (H.264 + AAC) &middot; Web copy compressed from the 22 MB master, poster frame from the clip itself</span></div>
-          <div class="meta-row"><span class="m-key">STEWARD</span><span class="m-val">Trinity</span></div>
-          <div class="meta-row"><span class="m-key">FILE / PROMPT PREFIX</span><span class="m-val">VID-MARMALADE-&hellip;</span></div>
-          <div class="meta-row"><span class="m-key">STILL PARENT</span><span class="m-val">DS-MARMALADE &mdash; this style is that finish in motion; the still card&rsquo;s palette and NEVER list carry over</span></div>
-        </div>
+
           <div class="video-meta" aria-label="Clip facts">
           <span>12 SEC</span>
           <span>1280 &times; 720 &middot; 16:9</span>
@@ -4049,7 +3686,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.46 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.47 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
