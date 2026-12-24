@@ -3723,7 +3723,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.53.1 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.53.2 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -3894,7 +3894,7 @@
         });
         var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap'), li = 0, lbLane = 'a';
         var lbStage = document.getElementById('lb-stage'), lbCode = document.getElementById('lb-code'), lbName = document.getElementById('lb-name'), lbPos = document.getElementById('lb-pos');
-        var lbArMap = {};
+        var lbArMap = window.__lbArMap = window.__lbArMap || {};
         function lbArFor(it) { if (!it) return 0; if (it.ar) return it.ar; return lbArMap[new URL(it.src, location.href).href] || 0; }
         function sizeStage(ar) {
           if (!lbStage || !ar) return;
@@ -4611,8 +4611,7 @@ article.entry .stage-frame img.is-loaded, .grid-tile img.is-loaded, .deck-card i
   document.querySelectorAll('figure.stage[data-view-a][data-view-b]').forEach(function (f) {
     var img = f.querySelector('img'); if (!img) return;
     var a = f.getAttribute('data-view-a'), b = f.getAttribute('data-view-b');
-    var other = (img.getAttribute('src') === a) ? b : a;
-    if (other && !seen[other]) { seen[other] = 1; urls.push(other); }
+    [a, b].forEach(function (u) { if (u && !seen[u]) { seen[u] = 1; urls.push(u); } });
   });
   var qi = 0, active = 0;
   function pump() {
@@ -4620,7 +4619,8 @@ article.entry .stage-frame img.is-loaded, .grid-tile img.is-loaded, .deck-card i
       (function (u) {
         active++;
         var im = new Image();
-        im.onload = im.onerror = function () { active--; pump(); };
+        im.onload = function () { if (im.naturalWidth) (window.__lbArMap = window.__lbArMap || {})[im.src] = im.naturalWidth / im.naturalHeight; active--; pump(); };
+        im.onerror = function () { active--; pump(); };
         im.src = u;
       })(urls[qi++]);
     }
