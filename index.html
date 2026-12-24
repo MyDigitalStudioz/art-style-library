@@ -3723,7 +3723,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.53.0 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.53.1 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -3969,7 +3969,7 @@
           if (!lbImg.naturalWidth) return;
           lbArMap[lbImg.src] = lbImg.naturalWidth / lbImg.naturalHeight;
           var it = laneArr()[li];
-          if (it && !lbArFor(it)) sizeStage(lbArMap[lbImg.src]);
+          if (it && new URL(it.src, location.href).href === lbImg.src) sizeStage(lbArMap[lbImg.src]);
         });
         window.addEventListener('resize', function () { if (!lb.hidden) { var it = laneArr()[li]; var ar = it && lbArFor(it); if (ar) sizeStage(ar); } });
         document.getElementById('lb-close').addEventListener('click', closeLb);
