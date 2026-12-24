@@ -158,7 +158,7 @@
       article.entry {
         background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
         box-shadow: var(--shadow); padding: clamp(22px, 4.5vw, 44px);
-        margin-top: 44px; scroll-margin-top: 20px;
+        margin-top: 44px; scroll-margin-top: 76px;
       }
       .entry-top {
         display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
@@ -249,7 +249,7 @@
         position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(8px);
         background: var(--ink); color: var(--paper); padding: 9px 18px; border-radius: 999px;
         font-size: .92rem; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
-        z-index: 10;
+        z-index: 70;
       }
       .copied-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
       @media (prefers-reduced-motion: reduce) { .copied-toast { transition: none; } }
@@ -559,7 +559,7 @@
       html[data-theme="light"] .crest { box-shadow: 0 10px 26px rgba(90,60,10,.28), 0 0 0 1px rgba(156,116,16,.35); }
       html.asl-gridmode article.entry.style-entry { display: none; }
       @media (min-width: 1024px) {
-        .entries-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; margin-bottom: 26px; }
+        .entries-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; margin-bottom: 26px; }
         .entries-grid > article.entry { margin-bottom: 0; }
       }
       .grid-note { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--accent); margin: 10px 0 0; }
@@ -692,8 +692,8 @@
          same 4/5 box, and the download + recipe buttons pin to the card foot,
          so rows line up at the swap button, the image, and the bottom buttons. */
       @media (min-width: 700px) {
-        .entries-grid { align-items: start; }
-        .entries-grid > article.entry { height: auto; }
+        .entries-grid { align-items: stretch; }
+        .entries-grid > article.entry { height: 100%; }
         .entries-grid > article.entry > .entry-top { min-height: 42px; }
         .entries-grid > article.entry > h2 { min-height: 50px; }
         .entries-grid > article.entry > .finish-line { min-height: 62px; }
@@ -3689,7 +3689,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.48 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.49 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -3699,6 +3699,10 @@
     <script>
       (function () {
         var toast = document.getElementById('toast');
+        /* v1.49: the parser traps #toast inside the last card, whose builders
+           sweep it into a hidden recipe panel — move it to body level (same
+           fix the lightbox got on Dec 22) so it can actually display. */
+        if (toast && toast.parentNode !== document.body) document.body.appendChild(toast);
         var timer = null;
         function showToast(msg) {
           toast.textContent = msg;
@@ -3706,6 +3710,7 @@
           if (timer) clearTimeout(timer);
           timer = setTimeout(function () { toast.classList.remove('show'); }, 1600);
         }
+        window.showToast = showToast;
         document.querySelectorAll('button.swatch').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var hex = btn.getAttribute('data-hex');
@@ -3856,6 +3861,20 @@
           var p = cardLane[it.card];
           if (lbFlip) lbFlip.hidden = !(p && p.b !== null && p.b !== undefined);
         }
+        var lbInerted = [];
+        function aslInertBg(on) {
+          if (on) {
+            if (lbInerted.length) aslInertBg(false);
+            lbInerted = [];
+            Array.prototype.slice.call(document.body.children).forEach(function (el) {
+              if (el === lb || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+              el.inert = true; el.setAttribute('aria-hidden', 'true'); lbInerted.push(el);
+            });
+          } else {
+            lbInerted.forEach(function (el) { el.inert = false; el.removeAttribute('aria-hidden'); });
+            lbInerted = [];
+          }
+        }
         function openLb(lane, n) {
           lbLane = lane === 'b' ? 'b' : 'a';
           var arr = laneArr();
@@ -3863,7 +3882,7 @@
           li = ((n % arr.length) + arr.length) % arr.length;
           renderLb();
           lbReturn = document.activeElement;
-          lb.hidden = false; document.body.style.overflow = 'hidden'; document.body.classList.add('lb-open');
+          lb.hidden = false; document.body.style.overflow = 'hidden'; document.body.classList.add('lb-open'); aslInertBg(true);
           var lbCb = document.getElementById('lb-close'); if (lbCb) lbCb.focus();
         }
         function stepLb(d) {
@@ -3883,7 +3902,7 @@
             lbImg.classList.remove('flip-out');
           }, 170);
         }
-        function closeLb() { lb.hidden = true; document.body.style.overflow = ''; document.body.classList.remove('lb-open'); if (lbReturn && document.body.contains(lbReturn) && lbReturn.focus) lbReturn.focus(); }
+        function closeLb() { lb.hidden = true; aslInertBg(false); document.body.style.overflow = ''; document.body.classList.remove('lb-open'); if (lbReturn && document.body.contains(lbReturn) && lbReturn.focus) lbReturn.focus(); }
         document.getElementById('lb-close').addEventListener('click', closeLb);
         document.getElementById('lb-prev').addEventListener('click', function () { stepLb(-1); });
         document.getElementById('lb-next').addEventListener('click', function () { stepLb(1); });
@@ -3972,11 +3991,16 @@
             g.head.classList.add('acc-head');
             g.head.setAttribute('role', 'button');
             g.head.setAttribute('aria-expanded', 'false');
-            g.head.addEventListener('click', function () {
+            function toggleAcc() {
               var open = wrap.hidden;
               wrap.hidden = !open;
               g.head.classList.toggle('open', open);
               g.head.setAttribute('aria-expanded', String(open));
+            }
+            g.head.addEventListener('click', toggleAcc);
+            g.head.tabIndex = 0;
+            g.head.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); toggleAcc(); }
             });
           });
         });
@@ -4164,6 +4188,19 @@
         vBtns.grid.forEach(function (b) { if (b) b.addEventListener('click', function () { setView(true); closePanel(); }); });
         function closePanel() { var p = document.getElementById('stylesPanel'); if (p && !p.hidden) { p.hidden = true; var sb = document.getElementById('stylesBtn'); if (sb) sb.setAttribute('aria-expanded', 'false'); } }
         if (document.documentElement.classList.contains('asl-gridmode')) setView(true);
+        /* v1.49: a #style link followed while in GRID view switches back to
+           CARDS and scrolls to the named card (same move as a grid tile name). */
+        function goHash() {
+          var id = (window.location.hash || '').replace(/^#/, '');
+          if (!id) return;
+          var t = document.getElementById(id);
+          if (t && t.classList.contains('style-entry') && document.documentElement.classList.contains('asl-gridmode')) {
+            setView(false);
+            setTimeout(function () { t.scrollIntoView({ behavior: 'smooth' }); }, 60);
+          }
+        }
+        window.addEventListener('hashchange', goHash);
+        goHash();
         /* pass 16: compact cards — recipe wrap, single swap button, layout exceptions */
         (function () {
           ['cb-line', 'cb-line-2', 'board-standard'].forEach(function (id) {
