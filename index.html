@@ -3708,7 +3708,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.51.1 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.51.2 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -4557,6 +4557,35 @@ article.entry .stage-frame img.is-loaded, .grid-tile img.is-loaded, .deck-card i
     if (im.complete && im.naturalWidth > 0) done();
     else { im.addEventListener('load', done); im.addEventListener('error', done); }
   });
+  /* idle background preload: fetch each stage figure's other view a few at a
+     time while the browser is idle, so flips and the portrait/full-body
+     toggle are instant. Skipped on data-saver and slow links. */
+  var conn = navigator.connection || {};
+  if (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g') return;
+  var urls = [], seen = {};
+  document.querySelectorAll('figure.stage[data-view-a][data-view-b]').forEach(function (f) {
+    var img = f.querySelector('img'); if (!img) return;
+    var a = f.getAttribute('data-view-a'), b = f.getAttribute('data-view-b');
+    var other = (img.getAttribute('src') === a) ? b : a;
+    if (other && !seen[other]) { seen[other] = 1; urls.push(other); }
+  });
+  var qi = 0, active = 0;
+  function pump() {
+    while (active < 3 && qi < urls.length) {
+      (function (u) {
+        active++;
+        var im = new Image();
+        im.onload = im.onerror = function () { active--; pump(); };
+        im.src = u;
+      })(urls[qi++]);
+    }
+  }
+  function kick() {
+    if (window.requestIdleCallback) requestIdleCallback(pump, { timeout: 3000 });
+    else setTimeout(pump, 600);
+  }
+  if (document.readyState === 'complete') setTimeout(kick, 1200);
+  else window.addEventListener('load', function () { setTimeout(kick, 1200); });
 })();
 </script>
 </body>
