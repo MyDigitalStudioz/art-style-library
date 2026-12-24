@@ -3090,6 +3090,7 @@
 
       
 
+      </article>
       <div class="fonts-band">
       <!-- ============ FONTS SECTION ============ -->
       <div class="section-head" id="fonts">
@@ -3100,7 +3101,6 @@
       </div>
 
       <!-- ============ F1 · ANDIKA ============ -->
-      </article>
       <article class="entry" id="font-andika">
         <div class="entry-top">
           <span class="codename">ANDIKA</span>
@@ -3576,6 +3576,7 @@
       
         <p class="font-links"><a class="src-link" href="https://fonts.google.com/specimen/EB+Garamond" target="_blank" rel="noopener">EB GARAMOND SOURCE &nearr;</a></p>
       
+      </article>
       </div><!-- /fonts-band -->
 
       <!-- ============ VIDEO SECTION ============ -->
@@ -3587,7 +3588,6 @@
       </div>
 
       <!-- ============ V1 · VID-MARMALADE ============ -->
-      </article>
       <article class="entry" id="vid-marmalade">
         <div class="entry-top">
           <span class="codename">VID-MARMALADE</span>
@@ -3678,6 +3678,7 @@
         </div>
       
 
+      </article>
       <footer class="colophon">
         <div class="rule-orn" aria-hidden="true"><span>❦</span></div>
         <img class="foot-mark" src="assets/icon-192.png" alt="" width="192" height="192" />
@@ -3689,7 +3690,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.49.1 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.49.2 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -4209,6 +4210,35 @@
         }
         window.addEventListener('hashchange', goHash);
         goHash();
+        /* v1.49.2: clicking a #style link whose hash is ALREADY the current
+           hash fires no hashchange, so in GRID view nothing happened — run
+           the same grid-to-cards move on click for that case. */
+        document.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+          if (!a) return;
+          var h = a.getAttribute('href');
+          if (h && h.length > 1 && h === window.location.hash) goHash();
+        });
+        /* v1.49.2: on a fresh load with a #hash, lazy images can shift the
+           target after the browser's first jump — re-run the positioning
+           once layout settles (window load / fonts ready), unless the
+           reader has already started scrolling on their own. */
+        if (window.location.hash) {
+          var hashMoved = false;
+          ['wheel', 'touchstart', 'keydown'].forEach(function (t) {
+            window.addEventListener(t, function () { hashMoved = true; }, { passive: true });
+          });
+          var settleHash = function () {
+            if (hashMoved) return;
+            var id = (window.location.hash || '').replace(/^#/, '');
+            var t = id && document.getElementById(id);
+            if (!t) return;
+            if (t.classList.contains('style-entry') && document.documentElement.classList.contains('asl-gridmode')) goHash();
+            else t.scrollIntoView();
+          };
+          window.addEventListener('load', function () { setTimeout(settleHash, 150); });
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(settleHash, 150); });
+        }
         /* pass 16: compact cards — recipe wrap, single swap button, layout exceptions */
         (function () {
           ['cb-line', 'cb-line-2', 'board-standard'].forEach(function (id) {
@@ -4495,5 +4525,4 @@ body.lb-open #lb-copy{display:flex}
 </script>
 </body>
 </html>
-      </article>
       
