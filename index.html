@@ -428,6 +428,15 @@
         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em;
         color: var(--ink-soft);
       }
+      /* v1.49.3 — phone footer inset: the footer is a direct body child,
+         outside .wrap, so at phone widths its lines ran edge-to-edge and
+         the fixed #toTop button (bottom:18px + 46px tall) sat on the link
+         row at page bottom. Mirror .wrap's 20px side inset, and add
+         bottom room so the last content clears the button. Phone widths
+         only — the desktop footer is untouched. */
+      @media (max-width: 640px) {
+        footer.colophon { padding: 0 20px 76px; }
+      }
     
       /* pass 27 — fonts section cohesion (Jon's ask): font cards stretch to
          their row like the style cards' reserves make them, buttons pin to
@@ -3690,7 +3699,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.49.2 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.49.3 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
