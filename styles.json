@@ -1,6 +1,6 @@
 {
   "library": "Art Style Library — DigitalStudioz",
-  "version": "v1.47",
+  "version": "v1.48",
   "updated": "2026-12-23",
   "count": 48,
   "about": "A working library of proven art finishes. Every style was tested on one subject (Harlow, a seal-point Ragdoll cat) but applies to ANY character or subject. Kept by Trinity for DigitalStudioz.",
@@ -1953,12 +1953,13 @@
       ]
     },
     {
-      "codename": "CB-LINE-GPT",
+      "codename": "CB-LINE-2",
+      "formerly": "CB-LINE-GPT",
       "recipeCodename": "COLORING-BOOK-LINE-GPT",
-      "name": "Coloring Book Line — ChatGPT Method",
-      "pageAnchor": "#cb-line-gpt",
+      "name": "Coloring Book Line II",
+      "pageAnchor": "#cb-line-2",
       "finishLine": "The fine-line edition — crisp contours, tapered strokes, open white, used as returned.",
-      "summary": "The alternate lane to CB-LINE, from ChatGPT’s own documented recipe — a separate option to choose between, never merged with Trinity’s method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched.",
+      "summary": "The alternate lane to CB-LINE, from a second documented recipe — a separate option to choose between, never merged with Trinity’s method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched.",
       "palette": [
         {
           "name": "Line Black",
@@ -1970,15 +1971,15 @@
         }
       ],
       "images": {
-        "portrait": "https://bookvizion.com/styles/assets/cbgpt-cover.png",
-        "fullBody": "https://bookvizion.com/styles/assets/cbgpt-full.png"
+        "portrait": "https://bookvizion.com/styles/assets/cbgpt-cover.jpg",
+        "fullBody": "https://bookvizion.com/styles/assets/cbgpt-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line — ChatGPT Method style (codename CB-LINE-GPT) from the Art Style Library. The alternate lane to CB-LINE, from ChatGPT’s own documented recipe — a separate option to choose between, never merged with Trinity’s method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line II style (codename CB-LINE-2) from the Art Style Library. The alternate lane to CB-LINE, from a second documented recipe — a separate option to choose between, never merged with Trinity’s method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
       "record": {
         "version": "v1.1 · Dec 4, 2026 — trial run (fine-line cover + Edward spread) added. v1.0 · Dec 4, 2026 — recipe banked at Jon’s ask. If this card and the verbatim recipe ever disagree, the verbatim recipe wins.",
-        "model": "ChatGPT image generation, image-edit mode; Codex lane (gpt-6.1-sol, medium effort) stands in on Trinity’s desk — as of Dec 4, 2026 · Transparent background: false · No seed, no numerical line weights",
-        "steward": "Trinity · Method authority: ChatGPT’s recipe, supplied by Jon",
-        "prefix": "CB-LINE-GPT-…",
+        "model": "Image generation, image-edit mode; Codex lane (gpt-6.1-sol, medium effort) stands in on Trinity’s desk — as of Dec 4, 2026 · Transparent background: false · No seed, no numerical line weights",
+        "steward": "Trinity · Method authority: the second recipe, supplied by Jon",
+        "prefix": "CB-LINE-2-…",
         "print": "US Letter 8.5 × 11 in print-ready PDF · Master = the generated PNG exactly as returned · Trim/bleed n/a (home-print coloring page)"
       },
       "never": [
