@@ -3689,7 +3689,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.49 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.49.1 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -3703,6 +3703,14 @@
            sweep it into a hidden recipe panel — move it to body level (same
            fix the lightbox got on Dec 22) so it can actually display. */
         if (toast && toast.parentNode !== document.body) document.body.appendChild(toast);
+        /* v1.49.1: the same trap swallowed the footer and the back-to-top
+           button — both parsed into the last card and were swept into its
+           hidden recipe panel, so neither ever displayed. Move them out
+           to body level too, before the builders run. */
+        var foot = document.querySelector('footer.colophon');
+        if (foot && foot.parentNode !== document.body) document.body.appendChild(foot);
+        var toTopBtn = document.getElementById('toTop');
+        if (toTopBtn && toTopBtn.parentNode !== document.body) document.body.appendChild(toTopBtn);
         var timer = null;
         function showToast(msg) {
           toast.textContent = msg;
