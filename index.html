@@ -568,7 +568,7 @@
       html[data-theme="light"] .crest { box-shadow: 0 10px 26px rgba(90,60,10,.28), 0 0 0 1px rgba(156,116,16,.35); }
       html.asl-gridmode article.entry.style-entry { display: none; }
       @media (min-width: 1024px) {
-        .entries-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; margin-bottom: 26px; }
+        .entries-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; margin-bottom: 26px; }
         .entries-grid > article.entry { margin-bottom: 0; }
       }
       .grid-note { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--accent); margin: 10px 0 0; }
@@ -576,7 +576,7 @@
       .viewbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 2px; margin: 26px 0 18px; }
       .vb-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .22em; color: var(--accent); }
       .vb-switch { margin-top: 0; }
-      .tb-viewrow { column-span: all; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .tb-viewrow { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
       .tb-viewlabel { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .2em; color: var(--muted); }
       .vb-btn { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; padding: 7px 14px; background: transparent; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); cursor: pointer; }
       .vb-btn.active { background: var(--accent); border-color: var(--accent); color: #141414; font-weight: 700; }
@@ -593,7 +593,7 @@
       article.entry.keep-contain .stage-frame { position: relative; }
       article.entry.keep-contain .stage-frame::before { content: ""; position: absolute; inset: -30px;
         background-image: var(--fill, none); background-size: cover; background-position: center;
-        filter: blur(26px) brightness(.5) saturate(1.15); }
+        filter: blur(26px) brightness(.42) saturate(1.2) sepia(.35); }
       article.entry.keep-contain .stage-frame img { position: relative; z-index: 1; }
       article.entry.keep-layout figure.stage { order: 0; margin: 0 0 12px; }
       article.entry.keep-layout .stage-frame { border: 1px solid var(--line); border-radius: 10px; background: var(--stage-bg); }
@@ -706,8 +706,8 @@
          same 4/5 box, and the download + recipe buttons pin to the card foot,
          so rows line up at the swap button, the image, and the bottom buttons. */
       @media (min-width: 700px) {
-        .entries-grid { align-items: stretch; }
-        .entries-grid > article.entry { height: 100%; }
+        .entries-grid { align-items: start; }
+        .entries-grid > article.entry { height: auto; }
         .entries-grid > article.entry > .entry-top { min-height: 42px; }
         .entries-grid > article.entry > h2 { min-height: 50px; }
         .entries-grid > article.entry > .finish-line { min-height: 62px; }
@@ -790,16 +790,16 @@
       .tb-caret { color: #E3B341; font-size: 10px; }
       .tb-panel { position: absolute; top: calc(100% + 1px); left: 0; right: 0; z-index: 61;
         background: #141518; border: 1px solid rgba(227,179,65,.35); border-top: none;
-        display: block; column-count: 3; column-gap: 16px; padding: 18px 20px 20px;
+        display: block; padding: 18px 20px 20px;
         max-height: 72vh; overflow-y: auto; box-shadow: 0 24px 48px rgba(0,0,0,.55); }
       .tb-panel[hidden] { display: none; }
-      .tb-group { margin: 0 0 16px; break-inside: avoid; background: rgba(255,255,255,.03); border: 1px solid rgba(227,179,65,.20); border-radius: 10px; padding: 12px 14px 6px; }
+      .tb-group { margin: 0; break-inside: avoid; background: rgba(255,255,255,.03); border: 1px solid rgba(227,179,65,.20); border-radius: 10px; padding: 12px 14px 6px; }
       .tb-group h4 { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .24em; color: #E3B341; margin: 0 0 8px; font-weight: 600; }
       .tb-group a { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .06em; color: #F3EFE6;
         text-decoration: none; padding: 4px 0; border-bottom: 1px solid rgba(243,239,230,.07); }
       .tb-group a:hover { color: #E3B341; }
-      @media (max-width: 720px) { .tb-panel { column-count: 2; } .tb-brand { display: none; } }
-      @media (max-width: 460px) { .tb-panel { column-count: 1; } }
+      @media (max-width: 720px) { .tb-cols { grid-template-columns: repeat(2, 1fr); } .tb-brand { display: none; } }
+      @media (max-width: 460px) { .tb-cols { grid-template-columns: 1fr; } }
 
       .fonts-band { background: transparent; clip-path: inset(0 -100vmax); position: relative; z-index: 0;
         padding: 34px 0 42px; margin-top: 34px; }
@@ -868,14 +868,16 @@
       html[data-theme="light"] .tb-group a { color: #3a2413; border-bottom-color: rgba(58,36,19,.10); }
       html[data-theme="light"] .tb-group a:hover { color: #856008; }
       html[data-theme="light"] .tb-group { background: rgba(58,36,19,.05); border-color: rgba(122,84,32,.28); }
-      .tb-search { column-span: all; margin-bottom: 14px; }
+      .tb-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+      .tb-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+      .tb-search { margin-bottom: 14px; }
       .tb-search input { width: 100%; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .08em;
         background: transparent; border: none; border-bottom: 1px solid rgba(227,179,65,.5); color: var(--ink);
         padding: 6px 2px 8px; outline: none; border-radius: 0; }
       .tb-search input:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
       .tb-search input::placeholder { color: var(--muted); }
       html[data-theme="light"] .tb-search input { border-bottom-color: rgba(156,116,16,.55); }
-      .tb-panel-foot { column-span: all; display: flex; gap: 22px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
+      .tb-panel-foot { display: flex; gap: 22px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
       .tb-panel-foot a { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em; color: var(--ink); text-decoration: none; }
       .tb-panel-foot a:hover { color: var(--accent); }
 
@@ -984,8 +986,13 @@
           <div class="tb-viewrow"><span class="tb-viewlabel">VIEW</span><button type="button" class="vb-btn active" id="viewCardsP">CARDS</button><button type="button" class="vb-btn" id="viewGridP">GRID</button></div>
           <div class="tb-viewrow"><span class="tb-viewlabel">CARD VIEW</span><button type="button" class="vb-btn active" id="cvAP">PORTRAITS</button><button type="button" class="vb-btn" id="cvBP">FULL BODIES</button></div>
           <div class="tb-search"><input id="styleSearch" type="search" placeholder="FILTER STYLES&hellip;" aria-label="Filter styles" autocomplete="off" /></div>
-          <div class="tb-group"><h4>HOUSE STANDARDS</h4><a href="#ds-harlow">DS-HARLOW</a><a href="#ds-marmalade">DS-MARMALADE</a><a href="#longlook">LONGLOOK</a><a href="#cb-line">CB-LINE</a><a href="#cb-line-2">CB-LINE-2</a><a href="#video">DS-MOTION</a></div>
-          <div class="tb-group"><h4>PAINT & INK</h4><a href="#eternia-oil">ETERNIA-OIL</a><a href="#gouache">GOUACHE</a><a href="#wash-ink">WASH-INK</a><a href="#splash">SPLASH</a><a href="#baroque-noir">BAROQUE-NOIR</a><a href="#glamour-ink">GLAMOUR-INK</a><a href="#ink-noir">INK-NOIR</a>
+          
+          
+          
+          
+          
+          
+          <div class="tb-cols"><div class="tb-col"><div class="tb-group"><h4>HOUSE STANDARDS</h4><a href="#ds-harlow">DS-HARLOW</a><a href="#ds-marmalade">DS-MARMALADE</a><a href="#longlook">LONGLOOK</a><a href="#cb-line">CB-LINE</a><a href="#cb-line-2">CB-LINE-2</a><a href="#video">DS-MOTION</a></div><div class="tb-group"><h4>CINEMATIC</h4><a href="#snow-cine">SNOW-CINE</a><a href="#cine-toon">CINE-TOON</a><a href="#ember-cine">EMBER-CINE</a><a href="#haunt-cine">HAUNT-CINE</a><a href="#apex-3d">APEX-3D</a></div><div class="tb-group"><h4>VIDEO</h4><a href="#vid-marmalade">VID-MARMALADE</a></div></div><div class="tb-col"><div class="tb-group"><h4>PAINT & INK</h4><a href="#eternia-oil">ETERNIA-OIL</a><a href="#gouache">GOUACHE</a><a href="#wash-ink">WASH-INK</a><a href="#splash">SPLASH</a><a href="#baroque-noir">BAROQUE-NOIR</a><a href="#glamour-ink">GLAMOUR-INK</a><a href="#ink-noir">INK-NOIR</a>
             <a href="#ash-grit">ASH-GRIT</a>
             <a href="#schema">SCHEMA</a>
             <a href="#ronin">RONIN</a>
@@ -995,11 +1002,7 @@
             <a href="#intaglio">INTAGLIO</a><a href="#vitrail">VITRAIL</a><a href="#papercut">PAPERCUT</a>
             <a href="#ukiyo">UKIYO</a>
             <a href="#nouveau">NOUVEAU</a>
-            <a href="#mosaic">MOSAIC</a></div>
-          <div class="tb-group"><h4>CINEMATIC</h4><a href="#snow-cine">SNOW-CINE</a><a href="#cine-toon">CINE-TOON</a><a href="#ember-cine">EMBER-CINE</a><a href="#haunt-cine">HAUNT-CINE</a><a href="#apex-3d">APEX-3D</a></div>
-          <div class="tb-group"><h4>TOON & FLAT</h4><a href="#digital-toon">DIGITAL-TOON</a><a href="#digital-toon-soft">DIGITAL-TOON-SOFT</a><a href="#neon-gloss">NEON-GLOSS</a><a href="#flatvec">FLATVEC</a><a href="#anime">ANIME</a><a href="#softstory">SOFTSTORY</a><a href="#deco-noir">DECO-NOIR</a><a href="#grim-puppet">GRIM-PUPPET</a><a href="#graff-drip">GRAFF-DRIP</a><a href="#retro-cel">RETRO-CEL</a><a href="#felted">FELTED</a></div>
-          <div class="tb-group"><h4>GAME & OBJECT</h4><a href="#versus">VERSUS</a><a href="#token">TOKEN</a><a href="#keyart-cozy">KEYART-COZY</a><a href="#platformer">PLATFORMER</a><a href="#bit-16">BIT-16</a><a href="#bit-32">BIT-32</a><a href="#brick">BRICK</a></div>
-          <div class="tb-group"><h4>VIDEO</h4><a href="#vid-marmalade">VID-MARMALADE</a></div>
+            <a href="#mosaic">MOSAIC</a></div></div><div class="tb-col"><div class="tb-group"><h4>TOON & FLAT</h4><a href="#digital-toon">DIGITAL-TOON</a><a href="#digital-toon-soft">DIGITAL-TOON-SOFT</a><a href="#neon-gloss">NEON-GLOSS</a><a href="#flatvec">FLATVEC</a><a href="#anime">ANIME</a><a href="#softstory">SOFTSTORY</a><a href="#deco-noir">DECO-NOIR</a><a href="#grim-puppet">GRIM-PUPPET</a><a href="#graff-drip">GRAFF-DRIP</a><a href="#retro-cel">RETRO-CEL</a><a href="#felted">FELTED</a></div><div class="tb-group"><h4>GAME & OBJECT</h4><a href="#versus">VERSUS</a><a href="#token">TOKEN</a><a href="#keyart-cozy">KEYART-COZY</a><a href="#platformer">PLATFORMER</a><a href="#bit-16">BIT-16</a><a href="#bit-32">BIT-32</a><a href="#brick">BRICK</a></div></div></div>
           <div class="tb-panel-foot"><a href="#fonts">FONTS</a><a href="#board-standard">BOARD STANDARD</a></div>
         </div>
       </div>
@@ -3705,7 +3708,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.51 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.51.1 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -4258,8 +4261,10 @@
         (function () {
           ['cb-line', 'cb-line-2', 'board-standard'].forEach(function (id) {
             var el = document.getElementById(id); if (!el) return; el.classList.add('keep-contain');
-            var f = el.querySelector('.stage-frame'), im = f && f.querySelector('img');
-            if (f && im) f.style.setProperty('--fill', 'url("' + im.src + '")');
+            el.querySelectorAll('.stage-frame').forEach(function (f) {
+              var im = f.querySelector('img');
+              if (im) f.style.setProperty('--fill', 'url("' + im.src + '")');
+            });
           });
           
           document.querySelectorAll('article.entry').forEach(function (card) {
@@ -4375,6 +4380,10 @@ html[data-theme="light"] .copy-img-btn:hover{background:#E3B341;color:#141414}
 body.lb-open #lb-copy{display:flex}
 #lb-copy:hover{background:#E3B341;color:#141414}
 #lb-copy svg{width:20px;height:20px;display:block}
+article.entry .stage-frame img, .grid-tile img, .deck-card img, .duo img { opacity: 0; transition: opacity .6s ease; }
+article.entry .stage-frame img.is-loaded, .grid-tile img.is-loaded, .deck-card img.is-loaded, .duo img.is-loaded { opacity: 1; }
+.grid-tile { background: var(--stage-bg); }
+@media (prefers-reduced-motion: reduce) { article.entry .stage-frame img, .grid-tile img, .deck-card img, .duo img { transition: none; } }
 </style>
 <script>
 (function(){
@@ -4538,6 +4547,16 @@ body.lb-open #lb-copy{display:flex}
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(setup, 30); });
   else window.addEventListener('load', setup);
+})();
+</script>
+<script>
+(function () {
+  var sel = 'article.entry .stage-frame img, .grid-tile img, .deck-card img, .duo img';
+  document.querySelectorAll(sel).forEach(function (im) {
+    var done = function () { im.classList.add('is-loaded'); };
+    if (im.complete && im.naturalWidth > 0) done();
+    else { im.addEventListener('load', done); im.addEventListener('error', done); }
+  });
 })();
 </script>
 </body>
