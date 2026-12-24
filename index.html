@@ -576,7 +576,7 @@
       .viewbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 2px; margin: 26px 0 18px; }
       .vb-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .22em; color: var(--accent); }
       .vb-switch { margin-top: 0; }
-      .tb-viewrow { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .tb-viewrow { column-span: all; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
       .tb-viewlabel { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .2em; color: var(--muted); }
       .vb-btn { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; padding: 7px 14px; background: transparent; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); cursor: pointer; }
       .vb-btn.active { background: var(--accent); border-color: var(--accent); color: #141414; font-weight: 700; }
@@ -590,6 +590,11 @@
       article.entry .stage-frame img { object-fit: cover; object-position: center 25%; border-radius: 0; }
       article.entry.keep-contain .stage-frame { background: var(--stage-bg); }
       article.entry.keep-contain .stage-frame img { object-fit: contain; }
+      article.entry.keep-contain .stage-frame { position: relative; }
+      article.entry.keep-contain .stage-frame::before { content: ""; position: absolute; inset: -30px;
+        background-image: var(--fill, none); background-size: cover; background-position: center;
+        filter: blur(26px) brightness(.5) saturate(1.15); }
+      article.entry.keep-contain .stage-frame img { position: relative; z-index: 1; }
       article.entry.keep-layout figure.stage { order: 0; margin: 0 0 12px; }
       article.entry.keep-layout .stage-frame { border: 1px solid var(--line); border-radius: 10px; background: var(--stage-bg); }
       article.entry .specimen { order: 0; margin: 16px calc(var(--ep) * -1) 16px; border-radius: 0; }
@@ -785,16 +790,16 @@
       .tb-caret { color: #E3B341; font-size: 10px; }
       .tb-panel { position: absolute; top: calc(100% + 1px); left: 0; right: 0; z-index: 61;
         background: #141518; border: 1px solid rgba(227,179,65,.35); border-top: none;
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 28px; padding: 18px 20px 20px;
+        display: block; column-count: 3; column-gap: 16px; padding: 18px 20px 20px;
         max-height: 72vh; overflow-y: auto; box-shadow: 0 24px 48px rgba(0,0,0,.55); }
       .tb-panel[hidden] { display: none; }
-      .tb-group { margin-bottom: 14px; }
+      .tb-group { margin: 0 0 16px; break-inside: avoid; background: rgba(255,255,255,.03); border: 1px solid rgba(227,179,65,.20); border-radius: 10px; padding: 12px 14px 6px; }
       .tb-group h4 { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .24em; color: #E3B341; margin: 0 0 8px; font-weight: 600; }
       .tb-group a { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .06em; color: #F3EFE6;
         text-decoration: none; padding: 4px 0; border-bottom: 1px solid rgba(243,239,230,.07); }
       .tb-group a:hover { color: #E3B341; }
-      @media (max-width: 720px) { .tb-panel { grid-template-columns: repeat(2, 1fr); } .tb-brand { display: none; } }
-      @media (max-width: 460px) { .tb-panel { grid-template-columns: 1fr; } }
+      @media (max-width: 720px) { .tb-panel { column-count: 2; } .tb-brand { display: none; } }
+      @media (max-width: 460px) { .tb-panel { column-count: 1; } }
 
       .fonts-band { background: transparent; clip-path: inset(0 -100vmax); position: relative; z-index: 0;
         padding: 34px 0 42px; margin-top: 34px; }
@@ -862,14 +867,15 @@
       html[data-theme="light"] .tb-group h4 { color: #856008; }
       html[data-theme="light"] .tb-group a { color: #3a2413; border-bottom-color: rgba(58,36,19,.10); }
       html[data-theme="light"] .tb-group a:hover { color: #856008; }
-      .tb-search { grid-column: 1 / -1; margin-bottom: 12px; }
+      html[data-theme="light"] .tb-group { background: rgba(58,36,19,.05); border-color: rgba(122,84,32,.28); }
+      .tb-search { column-span: all; margin-bottom: 14px; }
       .tb-search input { width: 100%; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .08em;
         background: transparent; border: none; border-bottom: 1px solid rgba(227,179,65,.5); color: var(--ink);
         padding: 6px 2px 8px; outline: none; border-radius: 0; }
       .tb-search input:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
       .tb-search input::placeholder { color: var(--muted); }
       html[data-theme="light"] .tb-search input { border-bottom-color: rgba(156,116,16,.55); }
-      .tb-panel-foot { grid-column: 1 / -1; display: flex; gap: 22px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
+      .tb-panel-foot { column-span: all; display: flex; gap: 22px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
       .tb-panel-foot a { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em; color: var(--ink); text-decoration: none; }
       .tb-panel-foot a:hover { color: var(--accent); }
 
@@ -972,7 +978,6 @@
         <nav class="tb-nav" aria-label="Library menu">
           <button class="tb-btn" id="stylesBtn" aria-expanded="false" aria-haspopup="true">STYLES <span class="tb-caret">&#9662;</span></button>
           <a class="tb-link" href="#fonts">FONTS</a>
-          <a class="tb-link" href="#board-standard">BOARD STANDARD</a>
           <button class="tb-btn theme-toggle" id="themeToggle" aria-label="Switch between ivory and dark theme" aria-pressed="false"><span class="ts-track"><span class="ts-knob"></span></span></button>
         </nav>
         <div class="tb-panel" id="stylesPanel" hidden>
@@ -3700,7 +3705,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.50.3 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.51 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -4252,7 +4257,9 @@
         /* pass 16: compact cards — recipe wrap, single swap button, layout exceptions */
         (function () {
           ['cb-line', 'cb-line-2', 'board-standard'].forEach(function (id) {
-            var el = document.getElementById(id); if (el) el.classList.add('keep-contain');
+            var el = document.getElementById(id); if (!el) return; el.classList.add('keep-contain');
+            var f = el.querySelector('.stage-frame'), im = f && f.querySelector('img');
+            if (f && im) f.style.setProperty('--fill', 'url("' + im.src + '")');
           });
           
           document.querySelectorAll('article.entry').forEach(function (card) {
