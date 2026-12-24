@@ -649,7 +649,7 @@
         backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
       #lb-img { transition: transform .17s ease; }
       #lb-img.flip-out { transform: rotateY(84deg); }
-      .lb-flip { position: absolute; right: 18px; bottom: 86px; width: 48px; height: 48px; border-radius: 50%;
+      .lb-flip { position: absolute; right: 18px; bottom: 86px; width: 48px; height: 48px; border-radius: 10px;
         border: 1px solid rgba(227,179,65,.65); background: rgba(16,17,19,.72); color: #e3b341; z-index: 5;
         display: flex; align-items: center; justify-content: center; cursor: pointer;
         backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -660,7 +660,7 @@
       .deck-card { position: relative; }
       #deck-img { transition: transform .17s ease; transform-style: preserve-3d; }
       #deck-img.flip-out { transform: rotateY(84deg); }
-      .deck-flip { position: absolute; right: 12px; bottom: 44px; width: 46px; height: 46px; border-radius: 50%;
+      .deck-flip { position: absolute; right: 12px; bottom: 44px; width: 46px; height: 46px; border-radius: 10px;
         border: 1px solid rgba(227,179,65,.65); background: rgba(16,17,19,.72); color: #e3b341;
         display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3;
         backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -956,12 +956,13 @@
          also catch ordinary desktop windows (the cards view runs stages taller
          than 78vh by design there). The TV band is therefore gated on
          (hover: none) — remote-driven TV browsers report no hover, desktop
-         mice do — and carries the cap only, no object-fit change: a capped
-         stage fits the screen and the picture stays full-bleed. Desktop and
-         phone rendering are untouched; the 720p band keeps its full Dec-22
-         contain treatment. */
+         mice do — and carries the same contain treatment as the 720p
+         band (v1.50: never crop the art): a capped stage fits the screen
+         and the whole picture stays visible. Desktop and phone rendering
+         are untouched. */
       @media (min-width: 1024px) and (min-height: 721px) and (max-height: 1080px) and (hover: none) {
         article.entry .stage-frame { max-height: 78vh; background: var(--stage-bg); }
+        article.entry .stage-frame img { object-fit: contain; }
       }
     </style>
     <div class="wrap">
@@ -1132,8 +1133,8 @@
 
         <h3>Governance</h3>
         <ul>
-          <li><strong>Governed off the keeper.</strong> Style is held against each spread&rsquo;s original approved keeper frame, attached as the style authority &mdash; never off the latest take, never by description alone.</li>
-          <li><strong>Never chain revisions.</strong> A keeper changes only by a localized edit on the keeper&rsquo;s own pixels, verified with a change map. Each edit-of-an-edit hop drifts glossier and more photographic.</li>
+          <li><strong>Matched to the approved original.</strong> Style is held against each spread&rsquo;s original approved frame, attached as the style reference &mdash; never against the latest revision, never by description alone.</li>
+          <li><strong>Never build one revision on another.</strong> An approved image changes only by a localized edit on the original image, verified by checking the changed area. Each repeated revision drifts glossier and more photographic.</li>
           <li><strong>Identity wins over stylization.</strong> Preserve the character first; stylize second. Reference priority: original photos, then approved master illustration, board, turnaround, recipe.</li>
           <li><strong>Whole-frame verdict first</strong> at every gate &mdash; candidate vs keeper side by side; passage crops are not sufficient evidence.</li>
         </ul>
@@ -1164,7 +1165,7 @@
         <div class="callout">
           <h4>Known failures &mdash; don&rsquo;t repeat</h4>
           <ul>
-            <li><strong>Chained revisions.</strong> Each edit-of-an-edit hop drifts glossier and more photographic. A keeper changes only by a localized edit on the keeper&rsquo;s own pixels, verified with a change map.</li>
+            <li><strong>Repeated revisions.</strong> Each revision made from the previous one drifts glossier and more photographic. An approved image changes only by a localized edit on the original image, verified by checking the changed area.</li>
           </ul>
         </div>
 
@@ -1283,7 +1284,7 @@
       <article class="entry" id="eternia-oil">
         <div class="entry-top">
           <span class="codename">ETERNIA-OIL</span>
-          <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait + full body, Jon&rsquo;s ask</span>
+          <span class="status">Exploratory style &middot; Prototype-proven Dec 20, 2026 &mdash; Harlow portrait + full body</span>
         </div>
         <h2>Eternia Oil &mdash; Painterly Fantasy Oil</h2>
         <p class="finish-line">&ldquo;1970s pulp-fantasy oil &mdash; heavy impasto, sculpted brushwork, an epic legendary vibe.&rdquo;</p>
@@ -2230,7 +2231,7 @@
         <a class="dl-link" href="assets/ronin-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
-        <p>Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything &mdash; speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references&rsquo; Japanese lettering never transfers, and neither do their lunging poses &mdash; the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon&rsquo;s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references&rsquo; costume colors &mdash; the first take pushed Harlow golden-amber like a yellow suit and was sent back; the seal-brown, taupe and ivory v2 is the master. Harvested style-only from three comic poster covers Jon supplied.</p>
+        <p>Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything &mdash; speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references&rsquo; Japanese lettering never transfers, and neither do their lunging poses &mdash; the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon&rsquo;s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references&rsquo; costume colors &mdash; an earlier version pushed Harlow golden-amber like a yellow suit and did not meet the standard; the seal-brown, taupe and ivory version shown here is the master. Harvested style-only from three comic poster covers.</p>
 
         <h3>Palette &mdash; sampled from the master</h3>
         <div class="swatches">
@@ -2301,7 +2302,7 @@
         <a class="dl-link" href="assets/flatfield-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
-        <p>Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field &mdash; no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge &mdash; the deliberate opposite of RONIN&rsquo;s distress. The masters run a mustard-gold field; the references prove the dial &mdash; burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three comic poster covers Jon supplied; the heroes, costumes and carousel badges stayed behind.</p>
+        <p>Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field &mdash; no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge &mdash; the deliberate opposite of RONIN&rsquo;s distress. The masters run a mustard-gold field; the references prove the dial &mdash; burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three comic poster covers; the heroes, costumes and carousel badges stayed behind.</p>
 
         <h3>Palette &mdash; sampled from the master</h3>
         <div class="swatches">
@@ -2441,7 +2442,7 @@
         <a class="dl-link" href="assets/ukiyo-bust.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>Recipe summary</h3>
-        <p>A traditional Japanese WOODBLOCK PRINT: bold black key-block outlines, completely flat unmodulated ink color blocks with visible wood-grain texture in the broad areas, a subtle bokashi gradient band in the background ink, printed on warm cream washi paper that shows at the edges. The house backdrop is one flat INDIGO band low behind the subject with a few stylized flat wave curls at the base. The subject renders in its natural tones as flat ink blocks, azure as the one accent — for Harlow, flat azure ink insets for the eyes. No text, no kanji, no seals. The shelf's second printmaking finish, distinct from its sibling — INTAGLIO is etched line and cross-hatch on sepia; UKIYO is flat ink blocks and key-line on washi. A Trinity original, invented at Jon's invitation; no harvested references.</p>
+        <p>A traditional Japanese WOODBLOCK PRINT: bold black key-block outlines, completely flat unmodulated ink color blocks with visible wood-grain texture in the broad areas, a subtle bokashi gradient band in the background ink, printed on warm cream washi paper that shows at the edges. The house backdrop is one flat INDIGO band low behind the subject with a few stylized flat wave curls at the base. The subject renders in its natural tones as flat ink blocks, azure as the one accent — for Harlow, flat azure ink insets for the eyes. No text, no kanji, no seals. The shelf's second printmaking finish, distinct from its sibling — INTAGLIO is etched line and cross-hatch on sepia; UKIYO is flat ink blocks and key-line on washi. An original finish created for this library; no harvested references.</p>
 
         <h3>Palette &mdash; sampled from the master</h3>
         <div class="swatches">
@@ -2993,7 +2994,7 @@
         <h3>What it is</h3>
         <p>A <strong>conversion style</strong>: it turns a finished color illustration &mdash; a book cover or spread &mdash; into a traditional hand-colorable coloring page. Pure black lines on white, every region closed and colorable, no gray shading anywhere. Tonal areas become line texture or stay open white. The conversion changes the rendering only &mdash; composition, character identity, markings and layout come from the source art, never re-composed.</p>
 
-        <h3>The method &mdash; Codex two-image</h3>
+        <h3>The method &mdash; two-image reference</h3>
         <ul>
           <li><strong>Two images attached:</strong> (a) the source color art as composition and likeness authority; (b) a line-style authority that sets the line density. The v2 cover job used Jon&rsquo;s mid-density reference; future jobs attach the approved v2 page itself as the authority.</li>
           <li><strong>Density target:</strong> Jon&rsquo;s mid reference &mdash; richer than a bold/simple outline pass, short of the densest reference. Fur gets texture strokes; flowers and leaves are drawn individually; clouds are outlined puffs; skies stay mostly open.</li>
@@ -3042,7 +3043,7 @@
       <article class="entry" id="cb-line-2">
         <div class="entry-top">
           <span class="codename">CB-LINE-2</span>
-          <span class="status">Coloring conversion &middot; A second documented method, supplied by Jon &mdash; trial cover + S16 Edward spread, Dec 4, 2026</span>
+          <span class="status">Coloring conversion &middot; A second documented method &mdash; trial cover + S16 Edward spread, Dec 4, 2026</span>
         </div>
         <h2>Coloring Book Line II</h2>
         <p class="finish-line">The fine-line edition &mdash; crisp contours, tapered strokes, open white, used as returned.</p>
@@ -3058,12 +3059,12 @@
         <a class="dl-link" href="assets/cbgpt-cover.jpg" download>DOWNLOAD IMAGE &darr;</a>
 
         <h3>What makes this method different</h3>
-        <p>The alternate lane to CB-LINE, from a second documented recipe &mdash; a separate option to choose between, never merged with Trinity&rsquo;s method. Where CB-LINE targets a mid density and thresholds its master, this method is the <strong>detailed fine-line edition</strong> and keeps the generated PNG untouched.</p>
+        <p>The alternate lane to CB-LINE, from a second documented recipe &mdash; a separate option to choose between, and distinct from the CB-LINE method. Where CB-LINE targets a mid density and thresholds its master, this method is the <strong>detailed fine-line edition</strong> and keeps the generated PNG untouched.</p>
         <ul>
           <li><strong>As-returned, always:</strong> generated PNGs are used exactly as the generator returns them. No grayscale conversion, no thresholding, no edge tracing, no vectorization, no manual inking, no post-processing of any kind. Anti-aliased gray edge pixels remain in the file &mdash; accepted by design; a garble is reported, never retouched.</li>
           <li><strong>Reference order is law:</strong> Image 1 = the spread&rsquo;s own original color illustration &mdash; it alone controls layout, cropping, likenesses, poses, outfits, props and scenery. Image 2 = the approved fine-line cover &mdash; a style sample only: it controls how the drawing is inked, and nothing else. Never import the cover&rsquo;s composition, title, typography or props into a spread.</li>
           <li><strong>The cover comes first, from color alone:</strong> the fine-line cover is generated first, attaching only the full-color cover with the recipe&rsquo;s exact cover prompt. Every interior spread then hangs off that approved cover as Image 2.</li>
-          <li><strong>Spreads = exact shared prompt + one scene paragraph,</strong> pasted verbatim from the banked recipe &mdash; never paraphrased. The recipe ships three scene paragraphs (Popcorn at the ballpark &middot; Lois and Harlow in the Mustang &middot; Edward hugs Harlow); a new paragraph in the same form covers any other illustration. One spread per generation, each generated independently.</li>
+          <li><strong>Spreads = exact shared prompt + one scene paragraph,</strong> pasted verbatim from the recipe &mdash; never paraphrased. The recipe ships three scene paragraphs (Popcorn at the ballpark &middot; Lois and Harlow in a vintage car &middot; Edward hugs Harlow); a new paragraph in the same form covers any other illustration. One spread per generation, each generated independently.</li>
           <li><strong>Density is intricate:</strong> distinguishable daisies and lupine florets, barn siding with selective wood grain, Mustang wheel hubs and windshield trim, tapered feathering at the fur&rsquo;s edge &mdash; balanced by ample open white inside fur, title letters, sky, car panels and road. Explicitly not a bold simple coloring page.</li>
           <li><strong>Lettering:</strong> title and byline retained as outlined hollow letters, spelled exactly; Edward&rsquo;s vest lettering &ldquo;Emotional Support Dog&rdquo; preserved readable. Native sizes: cover &asymp;1189 &times; 1323 px portrait; spreads exactly 2:1 (1774 &times; 887 px).</li>
         </ul>
@@ -3080,7 +3081,7 @@
             <li><strong>No post-processing:</strong> no threshold, no grayscale conversion, no cleanup, no retouch &mdash; the PNG as returned <em>is</em> the master.</li>
             <li><strong>No swapping the reference order:</strong> color art first (composition), fine-line cover second (ink only).</li>
             <li><strong>No importing cover elements into spreads:</strong> no cover composition, title, typography or props via Image 2.</li>
-            <li><strong>No paraphrasing the prompts:</strong> cover prompt, shared prompt and scene paragraphs are used verbatim from the banked recipe file.</li>
+            <li><strong>No paraphrasing the prompts:</strong> cover prompt, shared prompt and scene paragraphs are used verbatim from the recipe file.</li>
             <li><strong>No bold/simple density:</strong> this method is the detailed fine-line edition.</li>
             <li><strong>No gray wash, shading fills or solid dark fill</strong> beyond small features like pupils.</li>
           </ul>
@@ -3092,7 +3093,7 @@
             <li><strong>Lettering garble has no repair lane:</strong> the method forbids post-processing, so a misspelled title or vest line can only be answered with a fresh generation &mdash; proof glyph-by-glyph and report honestly.</li>
             <li><strong>Anti-aliased edges stay:</strong> as-returned PNGs carry gray edge pixels, so lines print a touch softer, less jet-black than CB-LINE&rsquo;s thresholded master. The method&rsquo;s accepted trade for zero processing.</li>
             <li><strong>Generation variance:</strong> no seed is set; a re-run reproduces the look, not the exact strokes. The approved PNGs are the only exact record &mdash; bank them.</li>
-            <li><strong>Fine-line density cuts both ways:</strong> the intricate edition suits an adult colorist with time &mdash; it was designed for Lois; small regions (distant crowd, florets, grass tufts) are tighter than CB-LINE&rsquo;s mid-density target.</li>
+            <li><strong>Fine-line density cuts both ways:</strong> the intricate edition suits an adult colorist with time &mdash; it was designed for longer, detailed coloring sessions; small regions (distant crowd, florets, grass tufts) are tighter than CB-LINE&rsquo;s mid-density target.</li>
           </ul>
         </div>
 
@@ -3699,7 +3700,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.49.3 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.50 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -4355,7 +4356,7 @@
 
 <style>
 .stage-frame{position:relative}
-.copy-img-btn{position:absolute;top:10px;right:10px;z-index:6;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(13,14,16,.52);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(227,179,65,.45);color:#E3B341;cursor:pointer;padding:0}
+.copy-img-btn{position:absolute;top:10px;right:10px;z-index:6;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(13,14,16,.52);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(227,179,65,.45);color:#E3B341;cursor:pointer;padding:0}
 .copy-img-btn:hover{background:#E3B341;color:#141414}
 .copy-img-btn svg{width:19px;height:19px;display:block}
 /* v1.48: brand-mark display sizes pinned in CSS so the img width/height attrs can carry the true file dimensions */
@@ -4363,7 +4364,7 @@
 .crest{width:84px;height:84px}
 html[data-theme="light"] .copy-img-btn{background:rgba(247,238,218,.55);color:#8a6a1d;border-color:rgba(138,106,29,.4)}
 html[data-theme="light"] .copy-img-btn:hover{background:#E3B341;color:#141414}
-#lb-copy{position:absolute;right:64px;bottom:18px;z-index:8;width:46px;height:46px;border-radius:50%;display:none;align-items:center;justify-content:center;background:rgba(13,14,16,.52);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(227,179,65,.45);color:#E3B341;cursor:pointer;padding:0}
+#lb-copy{position:absolute;right:64px;bottom:18px;z-index:8;width:46px;height:46px;border-radius:10px;display:none;align-items:center;justify-content:center;background:rgba(13,14,16,.52);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(227,179,65,.45);color:#E3B341;cursor:pointer;padding:0}
 body.lb-open #lb-copy{display:flex}
 #lb-copy:hover{background:#E3B341;color:#141414}
 #lb-copy svg{width:20px;height:20px;display:block}
