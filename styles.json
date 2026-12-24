@@ -1,6 +1,6 @@
 {
   "library": "Art Style Library — DigitalStudioz",
-  "version": "v1.50",
+  "version": "v1.50.1",
   "updated": "2026-12-23",
   "count": 48,
   "about": "A working library of proven art finishes. Every style was tested on one subject (Harlow, a seal-point Ragdoll cat) but applies to ANY character or subject. Kept by Trinity for DigitalStudioz.",
@@ -2166,7 +2166,7 @@
       "name": "NOUVEAU — Nouveau",
       "pageAnchor": "#nouveau",
       "finishLine": "“Art nouveau Harlow — whiplash line, muted lithograph tones, a halo of flowers behind him.”",
-      "summary": "An ART NOUVEAU lithograph poster in the manner of Alphonse Mucha: flowing whiplash contour lines, flat muted tones with fine lithographic grain, on aged cream paper. Behind the subject's head, a decorative circular HALO of stylized flat flowers and curling stems in ochre and dusty gold, and a tall arching decorative border frames the image — the ornament lives in the frame only, while the subject keeps its natural tones and clear azure eyes. No text or lettering anywhere. Distinct from GLAMOUR-INK — that finish is slick modern couture ink and sparkle; NOUVEAU is period lithography, muted and ornamental. A Trinity original, invented at Jon's invitation; no harvested references.",
+      "summary": "An ART NOUVEAU lithograph poster in the manner of Alphonse Mucha: flowing whiplash contour lines, flat muted tones with fine lithographic grain, on aged cream paper. Behind the subject's head, a decorative circular HALO of stylized flat flowers and curling stems in ochre and dusty gold, and a tall arching decorative border frames the image — the ornament lives in the frame only, while the subject keeps its natural tones and clear azure eyes. No text or lettering anywhere. Distinct from GLAMOUR-INK — that finish is slick modern couture ink and sparkle; NOUVEAU is period lithography, muted and ornamental. An original finish created for this library; no harvested references.",
       "palette": [
         {
           "name": "Aged Paper",
@@ -2217,7 +2217,7 @@
       "name": "BRICK — The Toy-Brick Build",
       "pageAnchor": "#brick",
       "finishLine": "“Harlow built from toy bricks — studs, seams and slope-piece ruff, shot like a product photo.”",
-      "summary": "Harlow as a buildable brick sculpture: studs and seams everywhere, slope pieces layering the ruff and plume tail, translucent azure pieces for the eyes — on a baseplate under soft studio light. The blaze reads slightly narrow and segmented — that is how bricks stack, and it is part of the finish's honesty. A Trinity original, invented at Jon's invitation; no harvested references.",
+      "summary": "Harlow as a buildable brick sculpture: studs and seams everywhere, slope pieces layering the ruff and plume tail, translucent azure pieces for the eyes — on a baseplate under soft studio light. The blaze reads slightly narrow and segmented — that is how bricks stack, and it is part of the finish's honesty. An original finish created for this library; no harvested references.",
       "palette": [
         {
           "name": "Baseplate Tan",
