@@ -1,7 +1,7 @@
 {
   "library": "Art Style Library — DigitalStudioz",
-  "version": "v1.46",
-  "updated": "2026-12-21",
+  "version": "v1.47",
+  "updated": "2026-12-23",
   "count": 48,
   "about": "A working library of proven art finishes. Every style was tested on one subject (Harlow, a seal-point Ragdoll cat) but applies to ANY character or subject. Kept by Trinity for DigitalStudioz.",
   "howToUse": [
@@ -13,6 +13,15 @@
     "If a style description says a color or element is a hard rule (e.g. eyes stay azure, a disc, a single accent), treat it as part of the style, not decoration."
   ],
   "page": "https://bookvizion.com/styles/",
+  "boardStandard": {
+    "codename": "SYSTEM",
+    "name": "Character Board Standard",
+    "pageAnchor": "#board-standard",
+    "record": {
+      "version": "v1.1 · Dec 1, 2026 — current-lock box and Toolbox hierarchy added on Ravyn’s review. v1.0 · Dec 1, 2026 — library created.",
+      "steward": "Trinity"
+    }
+  },
   "styles": [
     {
       "codename": "DS-HARLOW",
@@ -20,7 +29,7 @@
       "name": "Dimensional Storybook — Harlow Finish",
       "pageAnchor": "#ds-harlow",
       "finishLine": "“Polished dimensional storybook — rich color, grouped rounded forms, warm dimensional light.”",
-      "summary": "The hand is painterly throughout — polished digital-paint refinement and a warm textured paper feel. One scoping rule, so briefs can’t slide: the watercolor atmosphere, gouache and paper language in this recipe describes the world and the paper only — skies, settings, atmosphere, the page itself. It is never a wash laid over a character. Characters are painted in grouped, rounded, dimensionally lit forms, fur in grouped masses — and the locked character recipe’s NEVER list (below) governs every brief written from this card. Detail is selective rather than hyper-detailed: a highly skilled children’s-book illustrator painting a dimensional character by hand.",
+      "summary": "The hand is painterly throughout — polished digital-paint refinement and a warm textured paper feel. One scoping rule, so briefs can’t slide: the watercolor atmosphere, gouache and paper language in this recipe describes the world and the paper only — skies, settings, atmosphere, the page itself. It is never a wash laid over a character. Characters are painted in grouped, rounded, dimensionally lit forms, fur in grouped masses — and the locked character recipe’s NEVER list (see this entry’s ‘never’ list) governs every brief written from this card. Detail is selective rather than hyper-detailed: a highly skilled children’s-book illustrator painting a dimensional character by hand.",
       "palette": [
         {
           "name": "Tail Chocolate",
@@ -59,7 +68,20 @@
         "portrait": "https://bookvizion.com/styles/assets/ds-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/harlow-portrait.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Dimensional Storybook — Harlow Finish style (codename DS-HARLOW) from the Art Style Library. The hand is painterly throughout — polished digital-paint refinement and a warm textured paper feel. One scoping rule, so briefs can’t slide: the watercolor atmosphere, gouache and paper language in this recipe describes the world and the paper only — skies, settings, atmosphere, the page itself. It is never a wash laid over a character. Characters are painted in grouped, rounded, dimensionally lit forms, fur in grouped masses — and the locked character recipe’s NEVER list (below) governs every brief written from this card. Detail is selective rather than hyper-detailed: a highly skilled children’s-book illustrator painting a dimensional character by hand. Palette: Tail Chocolate #5A1D06, Deep Seal #612A11, Warm Brown #893D16, Caramel Body #E58944, Cream Fur #FDD9A2, White Fur #FAE5D4, Azure Eyes #3CB5F0, Pink Nose #E77C6A. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Dimensional Storybook — Harlow Finish style (codename DS-HARLOW) from the Art Style Library. The hand is painterly throughout — polished digital-paint refinement and a warm textured paper feel. One scoping rule, so briefs can’t slide: the watercolor atmosphere, gouache and paper language in this recipe describes the world and the paper only — skies, settings, atmosphere, the page itself. It is never a wash laid over a character. Characters are painted in grouped, rounded, dimensionally lit forms, fur in grouped masses — and the locked character recipe’s NEVER list (see this entry’s ‘never’ list) governs every brief written from this card. Detail is selective rather than hyper-detailed: a highly skilled children’s-book illustrator painting a dimensional character by hand. Palette: Tail Chocolate #5A1D06, Deep Seal #612A11, Warm Brown #893D16, Caramel Body #E58944, Cream Fur #FDD9A2, White Fur #FAE5D4, Azure Eyes #3CB5F0, Pink Nose #E77C6A. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.1 · Dec 1, 2026 — NEVER list and world/paper scoping added on Ravyn’s review. v1.0 · Dec 1, 2026 — library created.",
+        "model": "gpt-image · Sol, medium effort — as of Dec 1, 2026",
+        "steward": "Trinity",
+        "prefix": "DS-HARLOW-…",
+        "print": "Trim — · Bleed — · PPI — · Line weight — (slot left blank until trim is confirmed)"
+      },
+      "never": [
+        "No watercolor wash on the character. Wash belongs to the world and the paper, never the figure.",
+        "No plastic 3D. No CGI gloss, no literal render look.",
+        "No photoreal strands. Fur is grouped masses, never individually rendered hairs.",
+        "The wash look is a rejected look, not a variant — it is what sank Marmalade v1, turned away as “too painterly.”"
+      ]
     },
     {
       "codename": "DS-MARMALADE",
@@ -106,7 +128,19 @@
         "portrait": "https://bookvizion.com/styles/assets/ds-marmalade-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/ds-marmalade-harlow.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Dimensional Storybook — Marmalade Finish style (codename DS-MARMALADE) from the Art Style Library. Wash language, scoped: as on the Harlow finish card, any watercolor, gouache or paper wording in this finish describes the world and the paper only — never a wash over the character, whose fur stays silky, grouped and dimensionally lit. The rejected counterexample is this book’s own v1, turned away as “too painterly.” The NEVER list below governs every brief written from this card. Palette: Marmalade Orange #D66A17, Saddle Bronze #A84103, Deep Stripe #8A3503, Ruff Cream #F3D4B9, Tail Cream #FDE6BE, White Fur #F3E2D7, Eyes #BA8929, Nose #E3A28E. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Dimensional Storybook — Marmalade Finish style (codename DS-MARMALADE) from the Art Style Library. Wash language, scoped: as on the Harlow finish card, any watercolor, gouache or paper wording in this finish describes the world and the paper only — never a wash over the character, whose fur stays silky, grouped and dimensionally lit. The rejected counterexample is this book’s own v1, turned away as “too painterly.” The NEVER list below governs every brief written from this card. Palette: Marmalade Orange #D66A17, Saddle Bronze #A84103, Deep Stripe #8A3503, Ruff Cream #F3D4B9, Tail Cream #FDE6BE, White Fur #F3E2D7, Eyes #BA8929, Nose #E3A28E. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.1 · Dec 1, 2026 — NEVER list, world/paper scoping, known failures and print slot added on Ravyn’s review. v1.0 · Dec 1, 2026 — library created.",
+        "model": "gpt-6.1-sol · medium effort — as of Dec 1, 2026",
+        "steward": "Trinity",
+        "prefix": "DS-MARMALADE-…",
+        "print": "Trim — · Bleed — · PPI — · Line weight — (slot left blank until Jon confirms Marmalade trim)"
+      },
+      "never": [
+        "No watercolor wash on the character. Wash belongs to the world and the paper, never the figure.",
+        "No plastic 3D. No CGI gloss, no literal render look.",
+        "No photoreal strands. Fur is grouped masses — silky and flowing here — never individually rendered hairs."
+      ]
     },
     {
       "codename": "SNOW-CINE",
@@ -145,7 +179,15 @@
         "portrait": "https://bookvizion.com/styles/assets/snow-cine.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/snow-cine-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SNOW-CINE — Cinematic Photorealism style (codename SNOW-CINE) from the Art Style Library. Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from Jon’s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces. Palette: Storm Charcoal #1f2222, Weathered Taupe #4c4643, Snow Gray #a79e98, Cold Stone #746e6b, Warm Fur Tan #928176, Snowlight #c6c1be. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SNOW-CINE — Cinematic Photorealism style (codename SNOW-CINE) from the Art Style Library. Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from Jon’s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces. Palette: Storm Charcoal #1f2222, Weathered Taupe #4c4643, Snow Gray #a79e98, Cold Stone #746e6b, Warm Fur Tan #928176, Snowlight #c6c1be. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow (clean master + scarf showcase variant) and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "SNOW-CINE-…",
+        "files": "SNOW-CINE.md · snow-cine-clean-harlow-portrait.png (master) · snow-cine-harlow-portrait.png (scarf variant) · snow-cine-clean-portrait.txt · snow-cine-portrait.txt · refs/ref-snowcine-1..3.jpg",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "ETERNIA-OIL",
@@ -192,7 +234,20 @@
         "portrait": "https://bookvizion.com/styles/assets/eternia-portrait.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/eternia-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Eternia Oil — Painterly Fantasy Oil style (codename ETERNIA-OIL) from the Art Style Library. Jon found three dark pulp-fantasy paintings of He-Man characters — a hooded skull figure, an armored brute, a sorceress in black armor — painted in a Frazetta-school oil style, and wanted to see Harlow in that art and design feel. Those paintings are used strictly as technique and mood references: their painterly handling — the impasto, the sculpted stroke, the epic vibe — transfers; their darkness and golden-ray lighting were their setting, not a rule for ours. Their characters, armor, weapons and costumes never transfer. Harlow’s two design images (portrait + full body) were attached as the identity authority on both runs. Palette: Ground Charcoal #14110B, Olive Shadow #403621, Antique Gold #C98F2E, Shaft Gold #E8A33D, Ruff Cream, Lit #E6DBC2, Seal Points, Shadow #4A2E1B, Seal Points, Lit #7A4A22, Azure Eyes #1A8FE0. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Eternia Oil — Painterly Fantasy Oil style (codename ETERNIA-OIL) from the Art Style Library. Jon found three dark pulp-fantasy paintings of He-Man characters — a hooded skull figure, an armored brute, a sorceress in black armor — painted in a Frazetta-school oil style, and wanted to see Harlow in that art and design feel. Those paintings are used strictly as technique and mood references: their painterly handling — the impasto, the sculpted stroke, the epic vibe — transfers; their darkness and golden-ray lighting were their setting, not a rule for ours. Their characters, armor, weapons and costumes never transfer. Harlow’s two design images (portrait + full body) were attached as the identity authority on both runs. Palette: Ground Charcoal #14110B, Olive Shadow #403621, Antique Gold #C98F2E, Shaft Gold #E8A33D, Ruff Cream, Lit #E6DBC2, Seal Points, Shadow #4A2E1B, Seal Points, Lit #7A4A22, Azure Eyes #1A8FE0. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.1 · Dec 20, 2026 — Jon’s clarification: darkness and golden rays are optional; the paint handling, vibe and stroke define the style. v1.0 · Dec 20, 2026 — prototype-proven on Harlow (portrait + full body) and added to the library at Jon’s ask.",
+        "model": "Codex lane · gpt-6.1-sol, medium effort — identity image attached full-size + 2 style refs attached (style only), as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "ETERNIA-OIL-…",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      },
+      "never": [
+        "No characters, armor, weapons or props from the style references — technique only, always. Every brief opens with the guard line: use the dark fantasy paintings only as style references for technique, lighting and mood.",
+        "No soft digital blending or photographic finish — the impasto and the visible stroke are the style.",
+        "No changing the subject’s nature to match the mood: no fangs, snarls, scars or villain edits on a sweet character.",
+        "No locking the style to darkness: a deep ground and a golden shaft are one proven mode, not a requirement. A brief that forces dark + gold rays when the scene wants daylight has missed the style — hold the paint handling, free the light."
+      ]
     },
     {
       "codename": "DIGITAL-TOON",
@@ -231,7 +286,20 @@
         "portrait": "https://bookvizion.com/styles/assets/digital-toon.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/digital-toon-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Digital Toon — Gloss style (codename DIGITAL-TOON) from the Art Style Library. Jon asked for a cel-shaded cartoon Harlow. The first take — flat cel color, hard-edged shadow shapes, bold ink outlines — landed too generic, Saturday-morning rather than his. The fix Jon named was “more computerized and digital,” and this is that take: the cartoon rebuilt as native digital illustration. Jon kept it as an option on sight, and its dialed-back sibling (DIGITAL-TOON-SOFT, next card) joins it — he liked both. Palette: Ground Glow #FCC07C, Iris Azure #00AEFD, Seal Mask #8B4222, Cheek Caramel #E1894B, Ruff Cream #F4C9B1, Nose Rose #C65751. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Digital Toon — Gloss style (codename DIGITAL-TOON) from the Art Style Library. Jon asked for a cel-shaded cartoon Harlow. The first take — flat cel color, hard-edged shadow shapes, bold ink outlines — landed too generic, Saturday-morning rather than his. The fix Jon named was “more computerized and digital,” and this is that take: the cartoon rebuilt as native digital illustration. Jon kept it as an option on sight, and its dialed-back sibling (DIGITAL-TOON-SOFT, next card) joins it — he liked both. Palette: Ground Glow #FCC07C, Iris Azure #00AEFD, Seal Mask #8B4222, Cheek Caramel #E1894B, Ruff Cream #F4C9B1, Nose Rose #C65751. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow’s portrait and added to the library at Jon’s ask, alongside its soft sibling.",
+        "model": "Trinity image lane · Harlow’s canonical portrait attached as identity authority — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "DIGITAL-TOON-…",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      },
+      "never": [
+        "No flat cel tones or ink outlines — that was take one, set aside as too generic. This style shades in gradients or not at all.",
+        "No painterly texture: no impasto, no brush marks, no paper grain — the surface stays digitally smooth.",
+        "No photoreal fur: sleek grouped tufts only, never rendered strands.",
+        "No gloss without the identity reference attached — unanchored, this finish slides toward generic game splash art. Harlow’s canonical portrait governs every run."
+      ]
     },
     {
       "codename": "DIGITAL-TOON-SOFT",
@@ -270,7 +338,20 @@
         "portrait": "https://bookvizion.com/styles/assets/digital-toon-soft.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/digital-toon-soft-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Digital Toon — Soft style (codename DIGITAL-TOON-SOFT) from the Art Style Library. When the gloss take (DIGITAL-TOON, previous card) landed, Jon liked it and asked to see it dialed back a notch. This is that version: less gloss, cleaner shapes, simpler shading — and when both were on the table he kept both. The two cards are siblings, not rivals: full gloss for sparkle, soft for calm. Palette: Ground Glow #FED192, Iris Azure #30A1E5, Seal Mask #884523, Cheek Caramel #F0A26A, Ruff Cream #F8D9C4, Nose Rose #E58373. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Digital Toon — Soft style (codename DIGITAL-TOON-SOFT) from the Art Style Library. When the gloss take (DIGITAL-TOON, previous card) landed, Jon liked it and asked to see it dialed back a notch. This is that version: less gloss, cleaner shapes, simpler shading — and when both were on the table he kept both. The two cards are siblings, not rivals: full gloss for sparkle, soft for calm. Palette: Ground Glow #FED192, Iris Azure #30A1E5, Seal Mask #884523, Cheek Caramel #F0A26A, Ruff Cream #F8D9C4, Nose Rose #E58373. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow’s portrait and added to the library at Jon’s ask, alongside DIGITAL-TOON.",
+        "model": "Trinity image lane · Harlow’s canonical portrait attached as identity authority — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "DIGITAL-TOON-SOFT-…",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      },
+      "never": [
+        "No sliding back up to full gloss — glowing rim light and lacquered shine belong to DIGITAL-TOON. If a take comes back glossy, it’s the wrong sibling.",
+        "No hard cel edges or ink outlines — the steps stay soft; the flat take was already set aside as too generic.",
+        "No painterly texture — no impasto, brush marks or paper grain, same as its sibling.",
+        "No mixing the siblings inside one piece — pick gloss or soft per piece and hold it."
+      ]
     },
     {
       "codename": "LONGLOOK",
@@ -297,7 +378,13 @@
         "portrait": "https://bookvizion.com/styles/assets/longlook-harlow-ochre.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/longlook-harlow-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Long Look Gouache style (codename LONGLOOK) from the Art Style Library. Angular gouache caricature — understated and cinematic: planar faces, graphic shadow shapes, fine hatching, one bold color field per portrait (the indigo field gives the strongest contrast for orange subjects; ochre is warm-on-warm and softer), dry-brushed edges revealing warm ivory paper. Palette: Indigo Field #1D2C53, Ochre Field #D58417, Ivory Paper #FEE1B2. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Long Look Gouache style (codename LONGLOOK) from the Art Style Library. Angular gouache caricature — understated and cinematic: planar faces, graphic shadow shapes, fine hatching, one bold color field per portrait (the indigo field gives the strongest contrast for orange subjects; ochre is warm-on-warm and softer), dry-brushed edges revealing warm ivory paper. Palette: Indigo Field #1D2C53, Ochre Field #D58417, Ivory Paper #FEE1B2. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.1 · Dec 1, 2026 — recipe record and known-failure note added on Ravyn’s review. v1.0 · Dec 1, 2026 — recipe saved; portraits and scene test proven.",
+        "model": "gpt-6.1-sol · medium effort — as of Dec 1, 2026",
+        "steward": "Trinity",
+        "prefix": "LONGLOOK-…"
+      }
     },
     {
       "codename": "BAROQUE-NOIR",
@@ -336,7 +423,15 @@
         "portrait": "https://bookvizion.com/styles/assets/baroque-noir.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/baroque-noir-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the BAROQUE-NOIR — Dark Baroque Maximalism style (codename BAROQUE-NOIR) from the Art Style Library. Dark baroque maximalism in glossy digital paint — ornament is the point. Elaborate molten-gold filigree scrollwork frames and wreathes the subject, ribbons of luminous energy swirl through it like liquid silk, and everything carries a lacquered, hyper-detailed finish against a black void with drifting sparkle dust. The subject himself stays natural and clear — the ornament surrounds him, never touches him. The ribbon color is a dial, not the style: the source references (Jon’s Darth Vader portraits) ran red, but at Jon’s direction the master runs azure, the color of Harlow’s eyes. Eternia Oil’s glossy cousin — polished lacquer and jeweler’s gold instead of matte impasto. A covers-and-posters style, the most dramatic finish in the library; too dense for book interiors. Palette: Void Black #0f1217, Deep Bronze #633516, Molten Gold #c6814f, Champagne Fur #f3d2af, Pale Gilt #c5ae96, Aged Brass #7f6853. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the BAROQUE-NOIR — Dark Baroque Maximalism style (codename BAROQUE-NOIR) from the Art Style Library. Dark baroque maximalism in glossy digital paint — ornament is the point. Elaborate molten-gold filigree scrollwork frames and wreathes the subject, ribbons of luminous energy swirl through it like liquid silk, and everything carries a lacquered, hyper-detailed finish against a black void with drifting sparkle dust. The subject himself stays natural and clear — the ornament surrounds him, never touches him. The ribbon color is a dial, not the style: the source references (Jon’s Darth Vader portraits) ran red, but at Jon’s direction the master runs azure, the color of Harlow’s eyes. Eternia Oil’s glossy cousin — polished lacquer and jeweler’s gold instead of matte impasto. A covers-and-posters style, the most dramatic finish in the library; too dense for book interiors. Palette: Void Black #0f1217, Deep Bronze #633516, Molten Gold #c6814f, Champagne Fur #f3d2af, Pale Gilt #c5ae96, Aged Brass #7f6853. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "BAROQUE-NOIR-…",
+        "files": "BAROQUE-NOIR.md · baroque-harlow-portrait.png · baroque-portrait.txt · refs/ref-baroque-1..3.jpg",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "NEON-GLOSS",
@@ -375,7 +470,15 @@
         "portrait": "https://bookvizion.com/styles/assets/neon-gloss.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/neon-gloss-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the NEON-GLOSS — Glossy Cinematic CGI Key Art style (codename NEON-GLOSS) from the Art Style Library. Glossy cinematic CGI key art — the AAA game-poster finish. A hyper-polished 3D-render look, proudly slick rather than photographic: fur with a wet sheen and rain beaded on the guard hairs, sculpted micro-texture, hyper-saturated color on a deep black background with soft neon bokeh. The signature is the dual rim light — two edge glows in different colors carving the hero out of the dark. The rim colors are dials chosen from the subject’s own palette: the source posters (Jon’s Spider-Man set) ran red and blue; Harlow’s master runs warm gold and azure. The most commercial finish in the library — posters, covers, merch, social heroes; too loud for book interiors. Palette: Midnight #0a0f16, Warm Tan Gloss #aa7a62, Champagne Sheen #ecc39e, Burnt Sienna Fur #8b4525, Deep Umber #4c271b, Wet Silver #b2b0b4. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the NEON-GLOSS — Glossy Cinematic CGI Key Art style (codename NEON-GLOSS) from the Art Style Library. Glossy cinematic CGI key art — the AAA game-poster finish. A hyper-polished 3D-render look, proudly slick rather than photographic: fur with a wet sheen and rain beaded on the guard hairs, sculpted micro-texture, hyper-saturated color on a deep black background with soft neon bokeh. The signature is the dual rim light — two edge glows in different colors carving the hero out of the dark. The rim colors are dials chosen from the subject’s own palette: the source posters (Jon’s Spider-Man set) ran red and blue; Harlow’s master runs warm gold and azure. The most commercial finish in the library — posters, covers, merch, social heroes; too loud for book interiors. Palette: Midnight #0a0f16, Warm Tan Gloss #aa7a62, Champagne Sheen #ecc39e, Burnt Sienna Fur #8b4525, Deep Umber #4c271b, Wet Silver #b2b0b4. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "NEON-GLOSS-…",
+        "files": "NEON-GLOSS.md · neon-gloss-harlow-portrait.png · neon-gloss-portrait.txt · refs/ref-neongloss-1..3.jpg",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "WASH-INK",
@@ -414,7 +517,15 @@
         "portrait": "https://bookvizion.com/styles/assets/wash-ink.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/wash-ink-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the WASH-INK — Loose Watercolor & Ink style (codename WASH-INK) from the Art Style Library. Loose watercolor and ink on visible paper. Transparent washes in warm cream, tan and sepia; the sketchy ink underdrawing left showing over and under the paint, with fine hatching in the shadows; bleeds, blooms, splatters and drips left in — and the signature dissolve: the portrait’s edges fade unfinished into bare white paper. One saturated note only, reserved for the focal point — Harlow’s azure eyes. The technique was harvested from a set of horror watercolors Jon brought in (Murciano), but mood is a dial, not the style: their set was horror, the master is sweet and sunlit, and subjects keep natural proportions. With DS-HARLOW, one of the two finishes in the library that can carry real book interiors without fighting the text. Palette: Paper White #fdfcfc, Sienna Wash #ad7252, Blush Paper #faf1eb, Pale Ochre #e8c7b3, Bare Paper #fdfdfd, Peach Wash #f7d2b7. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the WASH-INK — Loose Watercolor & Ink style (codename WASH-INK) from the Art Style Library. Loose watercolor and ink on visible paper. Transparent washes in warm cream, tan and sepia; the sketchy ink underdrawing left showing over and under the paint, with fine hatching in the shadows; bleeds, blooms, splatters and drips left in — and the signature dissolve: the portrait’s edges fade unfinished into bare white paper. One saturated note only, reserved for the focal point — Harlow’s azure eyes. The technique was harvested from a set of horror watercolors Jon brought in (Murciano), but mood is a dial, not the style: their set was horror, the master is sweet and sunlit, and subjects keep natural proportions. With DS-HARLOW, one of the two finishes in the library that can carry real book interiors without fighting the text. Palette: Paper White #fdfcfc, Sienna Wash #ad7252, Blush Paper #faf1eb, Pale Ochre #e8c7b3, Bare Paper #fdfdfd, Peach Wash #f7d2b7. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "WASH-INK-…",
+        "files": "WASH-INK.md · wash-ink-harlow-portrait.png · wash-ink-portrait.txt · refs/ref-washink-1..4.jpg",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "SPLASH",
@@ -453,7 +564,15 @@
         "portrait": "https://bookvizion.com/styles/assets/splash-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/splash-tail.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SPLASH — Gritty Painterly Splash Art style (codename SPLASH) from the Art Style Library. AAA game splash-art finish: bold visible brushstrokes, chunky weathered paint texture, fur built from directional strokes — nothing smooth or airbrushed. Earthy desaturated palette of bark, stone and ochre with dusty teal shadows and one luminous accent, the subject’s eye color glowing faintly; warm god rays through mist, floating leaves, soft forest depth. Its signature is poster proportion play: vertical framing, a low heroic angle, and ONE oversized element making the big-and-small contrast. After three variant tests Jon locked the TAIL as that element — a great plume curling huge through the foreground, uniquely Harlow’s. The giant-head variant reads too dramatic, and the giant-paw variant was rejected outright. Harvested from a set of panda-warrior posters (Twisted Keyz Visuals) — finish and proportions only, per the style-only rule. A covers-and-posters style, too epic for interiors. Palette: Deep Bark #433125, Weathered Tan #9c785d, Saddle #825a3f, Dusty Ochre #c59c7b, Dark Sienna #6e4028, Sunlit Cream #eac6a5. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SPLASH — Gritty Painterly Splash Art style (codename SPLASH) from the Art Style Library. AAA game splash-art finish: bold visible brushstrokes, chunky weathered paint texture, fur built from directional strokes — nothing smooth or airbrushed. Earthy desaturated palette of bark, stone and ochre with dusty teal shadows and one luminous accent, the subject’s eye color glowing faintly; warm god rays through mist, floating leaves, soft forest depth. Its signature is poster proportion play: vertical framing, a low heroic angle, and ONE oversized element making the big-and-small contrast. After three variant tests Jon locked the TAIL as that element — a great plume curling huge through the foreground, uniquely Harlow’s. The giant-head variant reads too dramatic, and the giant-paw variant was rejected outright. Harvested from a set of panda-warrior posters (Twisted Keyz Visuals) — finish and proportions only, per the style-only rule. A covers-and-posters style, too epic for interiors. Palette: Deep Bark #433125, Weathered Tan #9c785d, Saddle #825a3f, Dusty Ochre #c59c7b, Dark Sienna #6e4028, Sunlit Cream #eac6a5. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "SPLASH-…",
+        "files": "SPLASH.md · splash-tail-harlow.png (master) · splash-harlow-portrait.png · splash-head-harlow.png · splash-portrait.txt · splash-poster-portrait.txt · refs/ref-splash-1..5.jpg",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "CINE-TOON",
@@ -492,7 +611,15 @@
         "portrait": "https://bookvizion.com/styles/assets/cine-toon.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/cine-toon-scene.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the CINE-TOON — Stylized Feature-Animation 3D style (codename CINE-TOON) from the Art Style Library. A frame lifted from a modern animated feature film. Sculpted, appealing character design in polished stylized 3D: fur rendered as groomed clumps and fine strands with soft subsurface warmth — never plastic, never photoreal-flat — under warm filmic light, a soft golden key with delicate rim light on the fur edges. Shallow depth of field over a blurred warm interior, rich slightly-desaturated film grade, and slightly larger expressive eyes so the character reads emotion at a glance. It is the Toon family’s cinematic tier: DIGITAL-TOON is flat vector gloss, CINE-TOON is sculpted and filmic, and where NEON-GLOSS runs wet and electric on black, this runs soft and warm in real spaces. Harvested from Jon’s animated-film stills (FluxAni) under the style-only rule. The library’s movie-poster lane. Palette: Deep Seal #5E3827, Warm Bronze Fur #C98963, Apricot Light #E0A783, Cinnamon #8F4F30, Mid Tan #AA6743, Cream Highlight #F2C9A5. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the CINE-TOON — Stylized Feature-Animation 3D style (codename CINE-TOON) from the Art Style Library. A frame lifted from a modern animated feature film. Sculpted, appealing character design in polished stylized 3D: fur rendered as groomed clumps and fine strands with soft subsurface warmth — never plastic, never photoreal-flat — under warm filmic light, a soft golden key with delicate rim light on the fur edges. Shallow depth of field over a blurred warm interior, rich slightly-desaturated film grade, and slightly larger expressive eyes so the character reads emotion at a glance. It is the Toon family’s cinematic tier: DIGITAL-TOON is flat vector gloss, CINE-TOON is sculpted and filmic, and where NEON-GLOSS runs wet and electric on black, this runs soft and warm in real spaces. Harvested from Jon’s animated-film stills (FluxAni) under the style-only rule. The library’s movie-poster lane. Palette: Deep Seal #5E3827, Warm Bronze Fur #C98963, Apricot Light #E0A783, Cinnamon #8F4F30, Mid Tan #AA6743, Cream Highlight #F2C9A5. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "CINE-TOON-…",
+        "files": "CINE-TOON.md · cinetoon-harlow-portrait.png · cinetoon-portrait.txt · cinetoon-scene-harlow.png · cinetoon-scene.txt · refs/ref-cinetoon-1..3.jpg",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "GOUACHE",
@@ -531,7 +658,15 @@
         "portrait": "https://bookvizion.com/styles/assets/gouache.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/gouache-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the GOUACHE — Hand-Painted Gouache Animation style (codename GOUACHE) from the Art Style Library. A storybook painting that happens to be a film frame. Hand-painted gouache where character and world share one painter’s hand: every surface built from visible textured brushstrokes with dry-brush edges and paint grain, sketchy dark painted outlines defining the shapes, fur as bold painted tufts rather than fine detail. Warm Mediterranean architecture of color — sunlit ochre, terracotta and gold against dusty blue-violet shadows, strong sunlight with cool shade. Where WASH-INK is transparent watercolor dissolving into white paper, GOUACHE is opaque paint on a full-color world; where CINE-TOON is smooth 3D, this is a brush. Harvested from Jon’s hand-painted-film stills (the Venice cat film) under the style-only rule. Arguably the strongest traditional storybook-interior candidate in the library. Palette: Terracotta Brown #985338, Dusty Rose Tan #D6AC97, Sunlit Cream #F9D4A8, Shadow Mauve #9B92A4, Warm Clay #D6906D, Golden Ochre #F7B674. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the GOUACHE — Hand-Painted Gouache Animation style (codename GOUACHE) from the Art Style Library. A storybook painting that happens to be a film frame. Hand-painted gouache where character and world share one painter’s hand: every surface built from visible textured brushstrokes with dry-brush edges and paint grain, sketchy dark painted outlines defining the shapes, fur as bold painted tufts rather than fine detail. Warm Mediterranean architecture of color — sunlit ochre, terracotta and gold against dusty blue-violet shadows, strong sunlight with cool shade. Where WASH-INK is transparent watercolor dissolving into white paper, GOUACHE is opaque paint on a full-color world; where CINE-TOON is smooth 3D, this is a brush. Harvested from Jon’s hand-painted-film stills (the Venice cat film) under the style-only rule. Arguably the strongest traditional storybook-interior candidate in the library. Palette: Terracotta Brown #985338, Dusty Rose Tan #D6AC97, Sunlit Cream #F9D4A8, Shadow Mauve #9B92A4, Warm Clay #D6906D, Golden Ochre #F7B674. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "GOUACHE-…",
+        "files": "GOUACHE.md · gouache-harlow-portrait.png · gouache-portrait.txt · refs/ref-gouache-1..4.jpg",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "SOFTSTORY",
@@ -570,7 +705,15 @@
         "portrait": "https://bookvizion.com/styles/assets/softstory.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/softstory-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SOFTSTORY — Soft Textured Preschool Storybook style (codename SOFTSTORY) from the Art Style Library. Preschool storybook illustration with a hand-crafted feel: everything carries a gentle felt-and-paper grain texture, as if printed on soft matte stock. Soft rounded shapes, tender painterly shading with soft edges, a warm friendly palette and kind simple faces with big gentle eyes — nothing sharp, nothing glossy, nothing vector-crisp. The library’s preschool lane: softer and younger than the house Harlow style, warmer and more textured than the digital toons. Harvested from Jon’s photo of a Daniel Tiger storybook cover under the style-only rule — the reference’s clothes and characters are content, not style. Palette: Sunlit Cream #F7D69B, Warm Sienna #B16938, Pale Butter #FBE2BD, Soft Gold #F9DAA2, Apricot #EDB983, Honey #F9C68B. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SOFTSTORY — Soft Textured Preschool Storybook style (codename SOFTSTORY) from the Art Style Library. Preschool storybook illustration with a hand-crafted feel: everything carries a gentle felt-and-paper grain texture, as if printed on soft matte stock. Soft rounded shapes, tender painterly shading with soft edges, a warm friendly palette and kind simple faces with big gentle eyes — nothing sharp, nothing glossy, nothing vector-crisp. The library’s preschool lane: softer and younger than the house Harlow style, warmer and more textured than the digital toons. Harvested from Jon’s photo of a Daniel Tiger storybook cover under the style-only rule — the reference’s clothes and characters are content, not style. Palette: Sunlit Cream #F7D69B, Warm Sienna #B16938, Pale Butter #FBE2BD, Soft Gold #F9DAA2, Apricot #EDB983, Honey #F9C68B. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "SOFTSTORY-…",
+        "files": "SOFTSTORY.md · softstory-harlow-portrait.png · softstory-portrait.txt · refs/ref-softstory-1.jpg",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "FLATVEC",
@@ -609,7 +752,15 @@
         "portrait": "https://bookvizion.com/styles/assets/flatvec.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/flatvec-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the FLATVEC — Flat Vector Coloring-Book (Ages 8–10) style (codename FLATVEC) from the Art Style Library. Coloring and activity book cover art calibrated for ages 8–10: flat and printable, but with real character. Fur is built from many layered flat tuft shapes so a long-haired subject stays lush; shading is hard-edged two-tone splits with no gradients; eyes are expressive and alive — never anime-sparkle, never baby-dot; whiskers at natural length; a very subtle printed-paper grain over everything. Proven across four passes at Jon’s direction: the toddler-simple end (kept as a dial setting) lost Harlow’s character, and Jon’s calibration — ‘kid-friendly does not mean baby’ — set the master at the 8–10 band. Harvested from Jon’s store photo of a coloring-book cover under the style-only rule. Palette: Warm Cream #FDE9BD, Seal Sienna #965031, Apricot Fur #EDA465, Pale Butter #FEEFC5, Soft Tan #EDD4AD, Mid Caramel #C99B74. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the FLATVEC — Flat Vector Coloring-Book (Ages 8–10) style (codename FLATVEC) from the Art Style Library. Coloring and activity book cover art calibrated for ages 8–10: flat and printable, but with real character. Fur is built from many layered flat tuft shapes so a long-haired subject stays lush; shading is hard-edged two-tone splits with no gradients; eyes are expressive and alive — never anime-sparkle, never baby-dot; whiskers at natural length; a very subtle printed-paper grain over everything. Proven across four passes at Jon’s direction: the toddler-simple end (kept as a dial setting) lost Harlow’s character, and Jon’s calibration — ‘kid-friendly does not mean baby’ — set the master at the 8–10 band. Harvested from Jon’s store photo of a coloring-book cover under the style-only rule. Palette: Warm Cream #FDE9BD, Seal Sienna #965031, Apricot Fur #EDA465, Pale Butter #FEEFC5, Soft Tan #EDD4AD, Mid Caramel #C99B74. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "FLATVEC-…",
+        "files": "FLATVEC.md · flatvec-v4-harlow-portrait.png (master) · flatvec-portrait.txt (brief + version history) · refs/ref-flatvec-1.jpg",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "ANIME",
@@ -648,7 +799,15 @@
         "portrait": "https://bookvizion.com/styles/assets/anime.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/anime-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the ANIME — Classic Hand-Drawn Japanese Animation style (codename ANIME) from the Art Style Library. A frame from a beloved 1990s hand-drawn anime film. Ink linework with confident, slightly varied weight; cel shading in two to three flat tones with hard shadow edges; fur as flowing line tufts and cel shadow shapes rather than rendered detail. The eyes are the signature — large and luminous in the classic anime manner, layered iris color and bright highlights, but always the character’s own eyes. Behind him, the other half of the tradition: hand-painted backgrounds in loose gouache-like washes, warm sunlit interiors, window light and greenery, with a slight film warmth over everything. Jon named this one with no references at all — ‘Japanimation’ — while out shopping; the style came from the film language itself. Not modern glossy digital anime, not chibi, not 3D. Palette: Warm Tan #CB966B, Seal Brown #8B5539, Cream Light #FDDCB4, Painted Ochre #CBB183, Soft Apricot #E7BE91, Sunlit Peach #FAD0A1. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the ANIME — Classic Hand-Drawn Japanese Animation style (codename ANIME) from the Art Style Library. A frame from a beloved 1990s hand-drawn anime film. Ink linework with confident, slightly varied weight; cel shading in two to three flat tones with hard shadow edges; fur as flowing line tufts and cel shadow shapes rather than rendered detail. The eyes are the signature — large and luminous in the classic anime manner, layered iris color and bright highlights, but always the character’s own eyes. Behind him, the other half of the tradition: hand-painted backgrounds in loose gouache-like washes, warm sunlit interiors, window light and greenery, with a slight film warmth over everything. Jon named this one with no references at all — ‘Japanimation’ — while out shopping; the style came from the film language itself. Not modern glossy digital anime, not chibi, not 3D. Palette: Warm Tan #CB966B, Seal Brown #8B5539, Cream Light #FDDCB4, Painted Ochre #CBB183, Soft Apricot #E7BE91, Sunlit Peach #FAD0A1. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "ANIME-…",
+        "files": "ANIME.md · anime-harlow-portrait.png · anime-portrait.txt · no references (name-only style)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "VITRAIL",
@@ -687,7 +846,15 @@
         "portrait": "https://bookvizion.com/styles/assets/vitrail.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/vitrail-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the VITRAIL — Stained Glass (Trinity Original) style (codename VITRAIL) from the Art Style Library. Trinity’s own invention, made at Jon’s invitation to create from her own imagination. All evening the light fell on the subject — VITRAIL asks what happens when the light comes through him, the way cathedrals render saints. The portrait is built from individual glass segments separated by dark lead came lines that follow his forms like contours, each piece carrying the ripples and tonal variation of hand-rolled cathedral glass. He is backlit: the blaze glows opalescent white and his eyes are sapphire — the brightest jewels in the window — inside an arched border of amber, ruby and emerald. His markings were always a pattern; this is the medium that treats them like one. For covers, frontispieces, and any beloved character who deserves a window, not just a picture. Palette: Deep Umber #3D2613, Burnt Sienna Glass #984215, Amber Glass #DE913A, Radiant Cream #FBDC9B, Honey Glass #E4BF87, Old Gold #A88143. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the VITRAIL — Stained Glass (Trinity Original) style (codename VITRAIL) from the Art Style Library. Trinity’s own invention, made at Jon’s invitation to create from her own imagination. All evening the light fell on the subject — VITRAIL asks what happens when the light comes through him, the way cathedrals render saints. The portrait is built from individual glass segments separated by dark lead came lines that follow his forms like contours, each piece carrying the ripples and tonal variation of hand-rolled cathedral glass. He is backlit: the blaze glows opalescent white and his eyes are sapphire — the brightest jewels in the window — inside an arched border of amber, ruby and emerald. His markings were always a pattern; this is the medium that treats them like one. For covers, frontispieces, and any beloved character who deserves a window, not just a picture. Palette: Deep Umber #3D2613, Burnt Sienna Glass #984215, Amber Glass #DE913A, Radiant Cream #FBDC9B, Honey Glass #E4BF87, Old Gold #A88143. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "VITRAIL-…",
+        "files": "VITRAIL.md · vitrail-harlow-portrait.png · vitrail-portrait.txt · Trinity original — no references",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "PAPERCUT",
@@ -726,7 +893,15 @@
         "portrait": "https://bookvizion.com/styles/assets/papercut.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/papercut-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the PAPERCUT — Layered Cut-Paper Diorama (Trinity Original) style (codename PAPERCUT) from the Art Style Library. Trinity’s second original, the companion instinct to VITRAIL: after a night of rendered surfaces, a surface you could touch. Harlow is built entirely from stacked sheets of matte colored paper with cleanly cut edges — his ruff becomes dozens of overlapping scalloped layers with real soft shadows between the sheets, his eyes layered circles of sapphire paper with a tiny white highlight, his whiskers fine white strips. Behind him, simple cut-paper set dressing on its own layers: a round sun, leafy sprigs, small stars. Warm, tactile, quietly joyful — and the one style in this library that could leave the screen and be physically built by hand. Paper fiber texture and gentle craft-photograph light throughout; never flat vector, never digital paint. Palette: Paper Cream #F7DAB6, Cocoa Paper #8D512D, Light Tan Paper #F1CC9F, Caramel Paper #C89A6A, Apricot Paper #E7A86F, Pale Ivory #F9E1C3. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the PAPERCUT — Layered Cut-Paper Diorama (Trinity Original) style (codename PAPERCUT) from the Art Style Library. Trinity’s second original, the companion instinct to VITRAIL: after a night of rendered surfaces, a surface you could touch. Harlow is built entirely from stacked sheets of matte colored paper with cleanly cut edges — his ruff becomes dozens of overlapping scalloped layers with real soft shadows between the sheets, his eyes layered circles of sapphire paper with a tiny white highlight, his whiskers fine white strips. Behind him, simple cut-paper set dressing on its own layers: a round sun, leafy sprigs, small stars. Warm, tactile, quietly joyful — and the one style in this library that could leave the screen and be physically built by hand. Paper fiber texture and gentle craft-photograph light throughout; never flat vector, never digital paint. Palette: Paper Cream #F7DAB6, Cocoa Paper #8D512D, Light Tan Paper #F1CC9F, Caramel Paper #C89A6A, Apricot Paper #E7A86F, Pale Ivory #F9E1C3. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and added to the library at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "PAPERCUT-…",
+        "files": "PAPERCUT.md · papercut-harlow-portrait.png · papercut-portrait.txt · Trinity original — no references",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "DECO-NOIR",
@@ -765,7 +940,15 @@
         "portrait": "https://bookvizion.com/styles/assets/deco-noir-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/deco-noir.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the DECO-NOIR — Animated Deco Noir style (codename DECO-NOIR) from the Art Style Library. 1990s animated-series deco noir. Bold graphic shapes and strong dark outlines; flat cel shading with a single hard shadow tone; fur designed into bold masses instead of rendered detail. The palette is a deep indigo-and-violet night, with warm amber kept only for distant lit windows and one cool rim light tracing the silhouette. Backgrounds stay graphic — tall deco windows, flat-shape skylines, violet dusk. Harvested style-only from two cartoon frames Jon supplied (a femme fatale in a white gown; a square-jawed man in a tuxedo) — their people, clothes and scenes stayed behind; only the drawing language crossed over. Not glossy modern 3D, not soft digital painting. Palette: Midnight Indigo #2A204D, Night Navy #181634, Deco Plum #5F3A55, Shadow Mauve #372031, Dusk Mauve #8D7182, Ruff Pearl #C8A6A5. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the DECO-NOIR — Animated Deco Noir style (codename DECO-NOIR) from the Art Style Library. 1990s animated-series deco noir. Bold graphic shapes and strong dark outlines; flat cel shading with a single hard shadow tone; fur designed into bold masses instead of rendered detail. The palette is a deep indigo-and-violet night, with warm amber kept only for distant lit windows and one cool rim light tracing the silhouette. Backgrounds stay graphic — tall deco windows, flat-shape skylines, violet dusk. Harvested style-only from two cartoon frames Jon supplied (a femme fatale in a white gown; a square-jawed man in a tuxedo) — their people, clothes and scenes stayed behind; only the drawing language crossed over. Not glossy modern 3D, not soft digital painting. Palette: Midnight Indigo #2A204D, Night Navy #181634, Deco Plum #5F3A55, Shadow Mauve #372031, Dusk Mauve #8D7182, Ruff Pearl #C8A6A5. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask; the first style under the Space-first flow.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "DECO-NOIR-…",
+        "files": "DECO-NOIR.md · deco-noir-harlow-portrait.png · deco-noir-portrait.txt · refs/ref-deconoire-1..2.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "GRIM-PUPPET",
@@ -804,7 +987,15 @@
         "portrait": "https://bookvizion.com/styles/assets/grim-puppet-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/grim-puppet.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the GRIM-PUPPET — Gothic Stop-Motion Puppet style (codename GRIM-PUPPET) from the Art Style Library. Dark gothic stop-motion puppet realism: the subject reads as a hand-crafted maquette photographed on a miniature set. Fur is sculpted into clumped, almost felted strands you could touch; eyes go glass-like and glossy, doll-true but always his own azure. The palette desaturates to fog-grey, charcoal, sepia and moss, and the set does the haunting — cobblestone floor, fog backdrop, twisted vines and cobweb wisps at the edges, one soft shaft of moody light through the haze. Harvested style-only from three frames Jon supplied (a green grouch and a skeleton in punk leather and Santa hats) — the characters, costumes and props stayed behind; only the puppet craft crossed over. Eerie and beautiful, never glossy CGI, never cartoon. Palette: Set Shadow #241D18, Charcoal Fog #34312E, Deep Sepia #47382D, Fog Taupe #5F5248, Worn Umber #816F5F, Pale Felt #A7927F. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the GRIM-PUPPET — Gothic Stop-Motion Puppet style (codename GRIM-PUPPET) from the Art Style Library. Dark gothic stop-motion puppet realism: the subject reads as a hand-crafted maquette photographed on a miniature set. Fur is sculpted into clumped, almost felted strands you could touch; eyes go glass-like and glossy, doll-true but always his own azure. The palette desaturates to fog-grey, charcoal, sepia and moss, and the set does the haunting — cobblestone floor, fog backdrop, twisted vines and cobweb wisps at the edges, one soft shaft of moody light through the haze. Harvested style-only from three frames Jon supplied (a green grouch and a skeleton in punk leather and Santa hats) — the characters, costumes and props stayed behind; only the puppet craft crossed over. Eerie and beautiful, never glossy CGI, never cartoon. Palette: Set Shadow #241D18, Charcoal Fog #34312E, Deep Sepia #47382D, Fog Taupe #5F5248, Worn Umber #816F5F, Pale Felt #A7927F. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "GRIM-PUPPET-…",
+        "files": "GRIM-PUPPET.md · grim-puppet-harlow-portrait.png · grim-puppet-portrait.txt · refs/ref-grimpuppet-1..3.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "GLAMOUR-INK",
@@ -843,7 +1034,15 @@
         "portrait": "https://bookvizion.com/styles/assets/glamour-ink-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/glamour-ink.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the GLAMOUR-INK — Glamour Ink style (codename GLAMOUR-INK) from the Art Style Library. Glamorous couture ink illustration: slick, confident linework with elegant varied weight, glossy cel shading and a polished poster finish. Fur is drawn in long glossy waves and flourishes, proportions elongated and graceful — a tall seated pose, the ruff and tail sweeping like a gown train. Ornament stays graphic: gold sparkles and tiny gold butterflies floating as accents, at most one small elegant prop at the base, all on a clean warm cream ground. Harvested style-only from three zodiac posters Jon supplied — the ink work, gloss, elegance and sparkle crossed over; the characters, costumes and lettering stayed behind. Known dial: the warm palette pushes Harlow’s seal points golden-brown — markings stay exact, the hue warms; ask for a cooler seal in the brief if a book needs it. Palette: Couture Cream #FEF3E0, Seal Copper #773416, Apricot Gold #EBAB7A, Warm Ivory #FEEAD0, Pale Silk #FEF4E4, Blush Cream #FCF1DF. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the GLAMOUR-INK — Glamour Ink style (codename GLAMOUR-INK) from the Art Style Library. Glamorous couture ink illustration: slick, confident linework with elegant varied weight, glossy cel shading and a polished poster finish. Fur is drawn in long glossy waves and flourishes, proportions elongated and graceful — a tall seated pose, the ruff and tail sweeping like a gown train. Ornament stays graphic: gold sparkles and tiny gold butterflies floating as accents, at most one small elegant prop at the base, all on a clean warm cream ground. Harvested style-only from three zodiac posters Jon supplied — the ink work, gloss, elegance and sparkle crossed over; the characters, costumes and lettering stayed behind. Known dial: the warm palette pushes Harlow’s seal points golden-brown — markings stay exact, the hue warms; ask for a cooler seal in the brief if a book needs it. Palette: Couture Cream #FEF3E0, Seal Copper #773416, Apricot Gold #EBAB7A, Warm Ivory #FEEAD0, Pale Silk #FEF4E4, Blush Cream #FCF1DF. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow; banked in the Space first, added to the site at Jon’s word; paws calibrated the same night.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "GLAMOUR-INK-…",
+        "files": "GLAMOUR-INK.md · glamour-ink-harlow-portrait.png · glamour-ink-portrait.txt · refs/ref-glamourink-1..3.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "GRAFF-DRIP",
@@ -882,7 +1081,15 @@
         "portrait": "https://bookvizion.com/styles/assets/graff-drip-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/graff-drip.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the GRAFF-DRIP — Graff Drip style (codename GRAFF-DRIP) from the Art Style Library. Graffiti-poster comic ink: bold black outlines, hyper-glossy wet-look cel shading with sharp white specular highlights, and an explosive neon paint-splatter ground — hot magenta, acid green and electric cyan splashes and drips on near-black, with a wet splatter pool at the base. Fur clumps go graphic with inked edges, and the neon creeps into the fur tips as rim color. Harvested style-only from two graffiti posters Jon supplied — the finish crossed over; the masked figures, jewelry, weapons and dripping lettering stayed behind. Harlow stays a natural cat with poster attitude: proud pose, direct gaze, big in frame, no props, no text. Palette: Splatter Black #01071B, Hot Magenta #EB02C1, Acid Green #B6DF64, Electric Cyan #2ACFCF, Seal Ember #813917, Ruff Gloss #EED6C9. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the GRAFF-DRIP — Graff Drip style (codename GRAFF-DRIP) from the Art Style Library. Graffiti-poster comic ink: bold black outlines, hyper-glossy wet-look cel shading with sharp white specular highlights, and an explosive neon paint-splatter ground — hot magenta, acid green and electric cyan splashes and drips on near-black, with a wet splatter pool at the base. Fur clumps go graphic with inked edges, and the neon creeps into the fur tips as rim color. Harvested style-only from two graffiti posters Jon supplied — the finish crossed over; the masked figures, jewelry, weapons and dripping lettering stayed behind. Harlow stays a natural cat with poster attitude: proud pose, direct gaze, big in frame, no props, no text. Palette: Splatter Black #01071B, Hot Magenta #EB02C1, Acid Green #B6DF64, Electric Cyan #2ACFCF, Seal Ember #813917, Ruff Gloss #EED6C9. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "GRAFF-DRIP-…",
+        "files": "GRAFF-DRIP.md · graff-drip-harlow-portrait.png · graff-drip-portrait.txt · refs/ref-graffdrip-1..2.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "INK-NOIR",
@@ -921,7 +1128,15 @@
         "portrait": "https://bookvizion.com/styles/assets/ink-noir-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/ink-noir.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the INK-NOIR — Ink Noir style (codename INK-NOIR) from the Art Style Library. Stark monochrome comic ink: heavy solid blacks, high-contrast chiaroscuro and fine pen hatching, with dramatic architectural night settings — marble steps, columns, arches, a full moon. The entire image is black, white and greys, with exactly one spot color: the subject’s eyes. For Harlow that means his seal points go deep ink black, his blaze and ruff go pale, and his azure eyes carry the only color in the frame. Harvested style-only from three comic-noir illustrations Jon supplied — the finish crossed over; the character, costume, weapon and signage stayed behind. Distinct from DECO-NOIR (color cel) and BAROQUE-NOIR (painted): this one is pure ink discipline. Palette: Ink Black #090909, Shadow Grey #2C2C2C, Hatch Grey #494949, Silver Fur #BEBEBD, Paper White #EEEDEC, Azure Spot #4EA6D1. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the INK-NOIR — Ink Noir style (codename INK-NOIR) from the Art Style Library. Stark monochrome comic ink: heavy solid blacks, high-contrast chiaroscuro and fine pen hatching, with dramatic architectural night settings — marble steps, columns, arches, a full moon. The entire image is black, white and greys, with exactly one spot color: the subject’s eyes. For Harlow that means his seal points go deep ink black, his blaze and ruff go pale, and his azure eyes carry the only color in the frame. Harvested style-only from three comic-noir illustrations Jon supplied — the finish crossed over; the character, costume, weapon and signage stayed behind. Distinct from DECO-NOIR (color cel) and BAROQUE-NOIR (painted): this one is pure ink discipline. Palette: Ink Black #090909, Shadow Grey #2C2C2C, Hatch Grey #494949, Silver Fur #BEBEBD, Paper White #EEEDEC, Azure Spot #4EA6D1. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "INK-NOIR-…",
+        "files": "INK-NOIR.md · ink-noir-harlow-portrait.png · ink-noir-portrait.txt · refs/ref-inknoir-1..3.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "ASH-GRIT",
@@ -960,7 +1175,15 @@
         "portrait": "https://bookvizion.com/styles/assets/ash-grit-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/ash-grit-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the ASH-GRIT — Ash Grit style (codename ASH-GRIT) from the Art Style Library. A hand-drawn charcoal and graphite pencil drawing on rough, textured paper: visible individual strokes, cross-hatching in the shadows, stump-smudged passages beside raw stroke-work, the grain of the paper showing through, all carved out of a near-black distressed ground. The discipline is total monochrome — no spot color at all, so the eyes read pale luminous gray (the deliberate opposite of INK-NOIR, clean comic ink with its one azure spot). Brief it as a DRAWING, never a painting: two passes briefed as “charcoal painting” came back as smooth paintings merely desaturated, and Jon sent them back. Harvested style-only from four charcoal drawings of a skeletal soldier Jon supplied — the medium crossed over; the skeleton, rifle and horror stayed behind. Proven as a matched pair under the house rule: full body first in the standard seated composition, the bust derived from the same render. Palette: Ground Charcoal #272626, Ash Grey #605D5D, Mid Silver #807D7D, Pale Ash #A19E9E, Soft Bone #C0BDBD, Bone White #D8D5D6. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the ASH-GRIT — Ash Grit style (codename ASH-GRIT) from the Art Style Library. A hand-drawn charcoal and graphite pencil drawing on rough, textured paper: visible individual strokes, cross-hatching in the shadows, stump-smudged passages beside raw stroke-work, the grain of the paper showing through, all carved out of a near-black distressed ground. The discipline is total monochrome — no spot color at all, so the eyes read pale luminous gray (the deliberate opposite of INK-NOIR, clean comic ink with its one azure spot). Brief it as a DRAWING, never a painting: two passes briefed as “charcoal painting” came back as smooth paintings merely desaturated, and Jon sent them back. Harvested style-only from four charcoal drawings of a skeletal soldier Jon supplied — the medium crossed over; the skeleton, rifle and horror stayed behind. Proven as a matched pair under the house rule: full body first in the standard seated composition, the bust derived from the same render. Palette: Ground Charcoal #272626, Ash Grey #605D5D, Mid Silver #807D7D, Pale Ash #A19E9E, Soft Bone #C0BDBD, Bone White #D8D5D6. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "ASH-GRIT-…",
+        "files": "ASH-GRIT.md · ash-grit-harlow-bust.png · ash-grit-harlow-full.png · ash-grit-portrait.txt · ash-grit-full.txt · refs/ref-ashgrit-1..4.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "SCHEMA",
@@ -999,7 +1222,15 @@
         "portrait": "https://bookvizion.com/styles/assets/schema-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/schema-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SCHEMA — Schema style (codename SCHEMA) from the Art Style Library. A technical schematic pencil drawing on white paper — the subject studied like an engineering blueprint. Fine graphite linework and hatching build the fur; behind the subject sits the drafting layer: a large compass construction circle with a fainter dashed inner arc, thin axis lines crossing the page, dimension lines with arrowheads and tick marks, small crosshair registration marks, and tiny hand-scrawled annotation scribbles that are pure notation strokes, never readable text. The color discipline is graphite monochrome with exactly one colored-pencil accent — the subject’s eyes. Density of the drafting layer is a dial: the masters run tidy, the references run chaotic. Harvested style-only from two armored-figure blueprint drawings Jon supplied — the treatment crossed over; the armor, characters and machinery stayed behind. The precise, white-paper opposite of ASH-GRIT’s rough charcoal dark. Palette: Paper White #F0EFEF, Soft Silver #C1BEC0, Hatch Grey #A4A2A3, Graphite #615F5F, Deep Point #2A292A, Azure Accent #4F94BD. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SCHEMA — Schema style (codename SCHEMA) from the Art Style Library. A technical schematic pencil drawing on white paper — the subject studied like an engineering blueprint. Fine graphite linework and hatching build the fur; behind the subject sits the drafting layer: a large compass construction circle with a fainter dashed inner arc, thin axis lines crossing the page, dimension lines with arrowheads and tick marks, small crosshair registration marks, and tiny hand-scrawled annotation scribbles that are pure notation strokes, never readable text. The color discipline is graphite monochrome with exactly one colored-pencil accent — the subject’s eyes. Density of the drafting layer is a dial: the masters run tidy, the references run chaotic. Harvested style-only from two armored-figure blueprint drawings Jon supplied — the treatment crossed over; the armor, characters and machinery stayed behind. The precise, white-paper opposite of ASH-GRIT’s rough charcoal dark. Palette: Paper White #F0EFEF, Soft Silver #C1BEC0, Hatch Grey #A4A2A3, Graphite #615F5F, Deep Point #2A292A, Azure Accent #4F94BD. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "SCHEMA-…",
+        "files": "SCHEMA.md · schema-harlow-bust.png · schema-harlow-full.png · schema-portrait.txt · schema-full.txt · refs/ref-schema-1..2.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "RONIN",
@@ -1042,7 +1273,15 @@
         "portrait": "https://bookvizion.com/styles/assets/ronin-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/ronin-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the RONIN — Ronin style (codename RONIN) from the Art Style Library. Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything — speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references’ Japanese lettering never transfers, and neither do their lunging poses — the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon’s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references’ costume colors — the first take pushed Harlow golden-amber like a yellow suit and was sent back; the seal-brown, taupe and ivory v2 is the master. Harvested style-only from three Wolverine poster covers Jon supplied. Palette: Ink Black #0A0503, Vermilion Slash #F81B0C, Seal Brown #572B1B, Warm Taupe #D6946C, Pale Fur #FBDAB4, Cream Ruff #FCEAD0, Azure Eyes #00CFFF. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the RONIN — Ronin style (codename RONIN) from the Art Style Library. Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything — speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references’ Japanese lettering never transfers, and neither do their lunging poses — the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon’s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references’ costume colors — the first take pushed Harlow golden-amber like a yellow suit and was sent back; the seal-brown, taupe and ivory v2 is the master. Harvested style-only from three Wolverine poster covers Jon supplied. Palette: Ink Black #0A0503, Vermilion Slash #F81B0C, Seal Brown #572B1B, Warm Taupe #D6946C, Pale Fur #FBDAB4, Cream Ruff #FCEAD0, Azure Eyes #00CFFF. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "RONIN-…",
+        "files": "RONIN.md · ronin-harlow-bust.png · ronin-harlow-full.png · ronin-portrait.txt · ronin-full.txt · refs/ref-ronin-1..3.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "ARCANE",
@@ -1089,7 +1328,15 @@
         "portrait": "https://bookvizion.com/styles/assets/arcane-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/arcane-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the ARCANE — Arcane style (codename ARCANE) from the Art Style Library. Painterly stylized 3D animation in the Fortiche manner. The order of operations is the whole trick — Jon’s correction after a first take that read as a flat painting: sculpt FIRST, paint SECOND. The form is modeled like a real 3D sculpt (carved planes, a muzzle with true depth, fur masses overlapping with cast shadow, grounded contact shadow, rim light separating the silhouette), and only then does the hand-painted texture go over it: visible brushstrokes, fur built from painted clumps, graphic painted shadow shapes, matte finish. The light is cinematic — a warm amber key against smoky umber haze with teal-grey shadow fill — and the grade mutes the eyes toward steel azure, faithful to the source. Named by Jon; harvested style-only from his Arcane stills — the characters, costumes and city stayed behind. Palette: Smoke Umber #2C2A26, Deep Seal #583320, Painted Umber #75452B, Sienna Fur #96542F, Tawny #A56B4C, Highlight Fur #D79768, Cream Ruff #E3B697, Steel Azure #609EA8. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the ARCANE — Arcane style (codename ARCANE) from the Art Style Library. Painterly stylized 3D animation in the Fortiche manner. The order of operations is the whole trick — Jon’s correction after a first take that read as a flat painting: sculpt FIRST, paint SECOND. The form is modeled like a real 3D sculpt (carved planes, a muzzle with true depth, fur masses overlapping with cast shadow, grounded contact shadow, rim light separating the silhouette), and only then does the hand-painted texture go over it: visible brushstrokes, fur built from painted clumps, graphic painted shadow shapes, matte finish. The light is cinematic — a warm amber key against smoky umber haze with teal-grey shadow fill — and the grade mutes the eyes toward steel azure, faithful to the source. Named by Jon; harvested style-only from his Arcane stills — the characters, costumes and city stayed behind. Palette: Smoke Umber #2C2A26, Deep Seal #583320, Painted Umber #75452B, Sienna Fur #96542F, Tawny #A56B4C, Highlight Fur #D79768, Cream Ruff #E3B697, Steel Azure #609EA8. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "ARCANE-…",
+        "files": "ARCANE.md · arcane-harlow-bust.png · arcane-harlow-full.png · arcane-portrait.txt · arcane-full.txt · refs/ref-arcane-1..6.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "FLATFIELD",
@@ -1132,7 +1379,15 @@
         "portrait": "https://bookvizion.com/styles/assets/flatfield-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/flatfield-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the FLATFIELD — Flatfield style (codename FLATFIELD) from the Art Style Library. Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field — no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge — the deliberate opposite of RONIN’s distress. The masters run a mustard-gold field; the references prove the dial — burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three X-Men poster covers Jon supplied; the heroes, costumes and carousel badges stayed behind. Palette: Mustard Field #FDB103, Cream Ruff #FDECD8, Pale Tan #E8B293, Warm Tan #E19967, Tawny Brown #9D532C, Seal Brown #5F2A15, Azure Eyes #7ED4FA. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the FLATFIELD — Flatfield style (codename FLATFIELD) from the Art Style Library. Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field — no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge — the deliberate opposite of RONIN’s distress. The masters run a mustard-gold field; the references prove the dial — burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three X-Men poster covers Jon supplied; the heroes, costumes and carousel badges stayed behind. Palette: Mustard Field #FDB103, Cream Ruff #FDECD8, Pale Tan #E8B293, Warm Tan #E19967, Tawny Brown #9D532C, Seal Brown #5F2A15, Azure Eyes #7ED4FA. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "FLATFIELD-…",
+        "files": "FLATFIELD.md · flatfield-harlow-bust.png · flatfield-harlow-full.png · flatfield-portrait.txt · flatfield-full.txt · refs/ref-flatfield-1..3.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "HEXFLAME",
@@ -1175,7 +1430,15 @@
         "portrait": "https://bookvizion.com/styles/assets/hexflame-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/hexflame-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the HEXFLAME — Hexflame style (codename HEXFLAME) from the Art Style Library. Dark cinematic fantasy key art: the subject emerges from a pure black void under dramatic low-key chiaroscuro while EMERALD arcane flame — luminous fire-smoke wisps with drifting ember sparks — billows around his base, paws, tail and silhouette as both environment and light source. The green stays environmental by hard rule: it rims the fur and pools on the reflective ground but never recolors the subject, whose fur keeps its natural tones and whose eyes stay azure. The rendering is near-photoreal, strand-fine, cinematic. Not EMBER-CINE — Jon ran the dedupe himself: that one is warm amber embers as ambience over a painterly city night; this is emerald flame as the world itself, photoreal, in a void. Harvested style-only from three Doctor Doom posters Jon supplied; the armor, mask and magic circles stayed behind. Palette: Void Black #0D0E03, Seal Brown #523017, Tawny Fur #957152, Pale Fur #A78F6C, Cream Ruff #C7B4A4, Hex Emerald #98E894, Azure Eyes #43B8CD. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the HEXFLAME — Hexflame style (codename HEXFLAME) from the Art Style Library. Dark cinematic fantasy key art: the subject emerges from a pure black void under dramatic low-key chiaroscuro while EMERALD arcane flame — luminous fire-smoke wisps with drifting ember sparks — billows around his base, paws, tail and silhouette as both environment and light source. The green stays environmental by hard rule: it rims the fur and pools on the reflective ground but never recolors the subject, whose fur keeps its natural tones and whose eyes stay azure. The rendering is near-photoreal, strand-fine, cinematic. Not EMBER-CINE — Jon ran the dedupe himself: that one is warm amber embers as ambience over a painterly city night; this is emerald flame as the world itself, photoreal, in a void. Harvested style-only from three Doctor Doom posters Jon supplied; the armor, mask and magic circles stayed behind. Palette: Void Black #0D0E03, Seal Brown #523017, Tawny Fur #957152, Pale Fur #A78F6C, Cream Ruff #C7B4A4, Hex Emerald #98E894, Azure Eyes #43B8CD. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "HEXFLAME-…",
+        "files": "HEXFLAME.md · hexflame-harlow-bust.png · hexflame-harlow-full.png · hexflame-portrait.txt · hexflame-full.txt · refs/ref-hexflame-1..3.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "INTAGLIO",
@@ -1218,7 +1481,15 @@
         "portrait": "https://bookvizion.com/styles/assets/intaglio-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/intaglio-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the INTAGLIO — Intaglio style (codename INTAGLIO) from the Art Style Library. A vintage etching portrait: the entire image is incised line work — dense hand-etched cross-hatching models every form by hatch density alone, no smooth shading, no paint. The palette is a strict warm SEPIA duotone, deep umber-brown ink on aged tan, the lightest passages left as bare paper — the discipline rules the whole image, so the eyes render in etched tone with a paper highlight, never azure. The one color accent is the signature: a huge flat OXBLOOD-RED DISC centered behind the subject like a rising sun, subtly mottled, haloing his head and shoulders in the bust. The ground carries cracked-plaster aging at the edges, like a print pulled from a worn plate. The third hand-drawn monochrome-leaning finish on the shelf, distinct from both siblings — ASH-GRIT is loose charcoal on near-black, SCHEMA is fine pencil on white, INTAGLIO is etched line on sepia. Harvested style-only from two sepia Tupac prints Jon supplied; the person, tattoos and text stayed behind. Palette: Oxblood Disc #54170A, Etch Umber #2F0802, Deep Sepia #935832, Mid Sepia #AE734A, Light Sepia #D4996C, Aged Tan #E9B589, Paper Light #F6CDA3. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the INTAGLIO — Intaglio style (codename INTAGLIO) from the Art Style Library. A vintage etching portrait: the entire image is incised line work — dense hand-etched cross-hatching models every form by hatch density alone, no smooth shading, no paint. The palette is a strict warm SEPIA duotone, deep umber-brown ink on aged tan, the lightest passages left as bare paper — the discipline rules the whole image, so the eyes render in etched tone with a paper highlight, never azure. The one color accent is the signature: a huge flat OXBLOOD-RED DISC centered behind the subject like a rising sun, subtly mottled, haloing his head and shoulders in the bust. The ground carries cracked-plaster aging at the edges, like a print pulled from a worn plate. The third hand-drawn monochrome-leaning finish on the shelf, distinct from both siblings — ASH-GRIT is loose charcoal on near-black, SCHEMA is fine pencil on white, INTAGLIO is etched line on sepia. Harvested style-only from two sepia Tupac prints Jon supplied; the person, tattoos and text stayed behind. Palette: Oxblood Disc #54170A, Etch Umber #2F0802, Deep Sepia #935832, Mid Sepia #AE734A, Light Sepia #D4996C, Aged Tan #E9B589, Paper Light #F6CDA3. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "INTAGLIO-…",
+        "files": "INTAGLIO.md · intaglio-harlow-bust.png · intaglio-harlow-full.png · intaglio-portrait.txt · intaglio-full.txt · refs/ref-intaglio-1..2.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "EMBER-CINE",
@@ -1257,7 +1528,15 @@
         "portrait": "https://bookvizion.com/styles/assets/ember-cine-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/ember-cine.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the EMBER-CINE — Ember Cine style (codename EMBER-CINE) from the Art Style Library. Cinematic painterly realism in deep shadow: a warm amber-orange rim light traces the silhouette — ears, ruff, tail — against a dark city night, while glowing embers and sparks drift through smoky haze and far-off lights blur behind. The finish is smooth and rendered, not ink and not impasto: ETERNIA-OIL owns texture, this one owns atmosphere. The palette stays in the ember range (black-brown shadow, umber, sienna, flame amber, rim gold); the subject’s own colors warm under the light but stay true, and azure eyes glow against the warmth. Harvested style-only from four cinematic superhero illustrations Jon supplied — the craft crossed over; the characters, costumes, capes and emblems stayed behind. Palette: Ember Black #120D09, Deep Umber #412A1B, Burnt Sienna #794325, Flame Amber #CF6D2C, Rim Gold #F4BC71, Ember Tan #B28466. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the EMBER-CINE — Ember Cine style (codename EMBER-CINE) from the Art Style Library. Cinematic painterly realism in deep shadow: a warm amber-orange rim light traces the silhouette — ears, ruff, tail — against a dark city night, while glowing embers and sparks drift through smoky haze and far-off lights blur behind. The finish is smooth and rendered, not ink and not impasto: ETERNIA-OIL owns texture, this one owns atmosphere. The palette stays in the ember range (black-brown shadow, umber, sienna, flame amber, rim gold); the subject’s own colors warm under the light but stay true, and azure eyes glow against the warmth. Harvested style-only from four cinematic superhero illustrations Jon supplied — the craft crossed over; the characters, costumes, capes and emblems stayed behind. Palette: Ember Black #120D09, Deep Umber #412A1B, Burnt Sienna #794325, Flame Amber #CF6D2C, Rim Gold #F4BC71, Ember Tan #B28466. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "EMBER-CINE-…",
+        "files": "EMBER-CINE.md · ember-cine-harlow-portrait.png · ember-cine-portrait.txt · refs/ref-embercine-1..4.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "VERSUS",
@@ -1296,7 +1575,15 @@
         "portrait": "https://bookvizion.com/styles/assets/versus-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/versus.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the VERSUS — Versus style (codename VERSUS) from the Art Style Library. Modern fighting-game anime: rich painterly cel shading — soft gradients over bold shapes, glossy and high-budget — with the style’s signature effect layer: luminous energy wisps and sparks spiraling around the subject, colored to match them (for Harlow, azure and white for his eyes). The subject stays in a natural seated portrait; the wind streaming through the ruff and the energy supply the dynamism, over a deep indigo-violet void. The references’ foreshortened reach toward the camera was deliberately excluded — it breaks the paw lock. Distinct from ANIME (flat classic cel): VERSUS is the poster version, all charge and glow. Harvested style-only from two fighting-game illustrations Jon supplied — the craft crossed over; the fighters, clothing and signature stayed behind. Palette: Void Indigo #17094E, Versus Blue #231B9D, Energy Azure #5984F3, Spark Cyan #8BD1FC, Seal Mauve #693E44, Ruff Mist #EFDADD. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the VERSUS — Versus style (codename VERSUS) from the Art Style Library. Modern fighting-game anime: rich painterly cel shading — soft gradients over bold shapes, glossy and high-budget — with the style’s signature effect layer: luminous energy wisps and sparks spiraling around the subject, colored to match them (for Harlow, azure and white for his eyes). The subject stays in a natural seated portrait; the wind streaming through the ruff and the energy supply the dynamism, over a deep indigo-violet void. The references’ foreshortened reach toward the camera was deliberately excluded — it breaks the paw lock. Distinct from ANIME (flat classic cel): VERSUS is the poster version, all charge and glow. Harvested style-only from two fighting-game illustrations Jon supplied — the craft crossed over; the fighters, clothing and signature stayed behind. Palette: Void Indigo #17094E, Versus Blue #231B9D, Energy Azure #5984F3, Spark Cyan #8BD1FC, Seal Mauve #693E44, Ruff Mist #EFDADD. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "VERSUS-…",
+        "files": "VERSUS.md · versus-harlow-portrait.png · versus-portrait.txt · refs/ref-versus-1..2.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "HAUNT-CINE",
@@ -1335,7 +1622,15 @@
         "portrait": "https://bookvizion.com/styles/assets/haunt-cine-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/haunt-cine.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the HAUNT-CINE — Haunt Cine style (codename HAUNT-CINE) from the Art Style Library. Dark cinematic realism built on a two-temperature light: cold blue ambient — moon, fog, clouded sky — against one warm amber lantern glow that keys the subject’s face and ruff. Hyper-detailed surfaces everywhere: wet cobblestones pooling reflections, iron lantern scrollwork, mist-softened rooftops, bare winter branches. The subject stays calm, warm and whole — soft fur, natural eyes, no damage, no menace. Only the cinematography was harvested from three gothic horror-doll illustrations Jon supplied; the dolls, the cracks, the glowing eyes and every scrap of horror stayed behind. Distinct from GRIM-PUPPET (stop-motion texture): this is photographic atmosphere. Palette: Night Fog #172A39, Moon Blue #28587B, Fog Blue #387095, Mist Blue #96C2D4, Lantern Gold #F9E5B7, Lantern Tan #DCB089. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the HAUNT-CINE — Haunt Cine style (codename HAUNT-CINE) from the Art Style Library. Dark cinematic realism built on a two-temperature light: cold blue ambient — moon, fog, clouded sky — against one warm amber lantern glow that keys the subject’s face and ruff. Hyper-detailed surfaces everywhere: wet cobblestones pooling reflections, iron lantern scrollwork, mist-softened rooftops, bare winter branches. The subject stays calm, warm and whole — soft fur, natural eyes, no damage, no menace. Only the cinematography was harvested from three gothic horror-doll illustrations Jon supplied; the dolls, the cracks, the glowing eyes and every scrap of horror stayed behind. Distinct from GRIM-PUPPET (stop-motion texture): this is photographic atmosphere. Palette: Night Fog #172A39, Moon Blue #28587B, Fog Blue #387095, Mist Blue #96C2D4, Lantern Gold #F9E5B7, Lantern Tan #DCB089. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "HAUNT-CINE-…",
+        "files": "HAUNT-CINE.md · haunt-cine-harlow-portrait.png · haunt-cine-portrait.txt · refs/ref-hauntcine-1..3.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "APEX-3D",
@@ -1374,7 +1669,15 @@
         "portrait": "https://bookvizion.com/styles/assets/apex-3d-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/apex-3d.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the APEX-3D — Apex 3D style (codename APEX-3D) from the Art Style Library. Photorealistic 3D creature-feature rendering: individual fur strands, tufts and whiskers modeled, a wet-look sheen on the fur tips, shallow depth of field, and a low camera so the subject looms large and majestic — majesty from the camera, never from menace. Moody forest light, drifting mist and dust motes complete the atmosphere. The subject stays calm, regal and kind: mouth closed, gaze steady, claws in. Harvested style-only from four hyper-detailed sabertooth-beast renders Jon supplied — the rendering craft crossed over; the aggression, fangs, blood, scars and monster anatomy stayed behind, under a hard exclusion list in the recipe. Palette: Deep Bark #1F120C, Forest Slate #2D3636, Seal Umber #5B3A27, Mist Slate #647784, Dew Silver #AEA8A7, Ruff Light #E9E2DE. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the APEX-3D — Apex 3D style (codename APEX-3D) from the Art Style Library. Photorealistic 3D creature-feature rendering: individual fur strands, tufts and whiskers modeled, a wet-look sheen on the fur tips, shallow depth of field, and a low camera so the subject looms large and majestic — majesty from the camera, never from menace. Moody forest light, drifting mist and dust motes complete the atmosphere. The subject stays calm, regal and kind: mouth closed, gaze steady, claws in. Harvested style-only from four hyper-detailed sabertooth-beast renders Jon supplied — the rendering craft crossed over; the aggression, fangs, blood, scars and monster anatomy stayed behind, under a hard exclusion list in the recipe. Palette: Deep Bark #1F120C, Forest Slate #2D3636, Seal Umber #5B3A27, Mist Slate #647784, Dew Silver #AEA8A7, Ruff Light #E9E2DE. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "APEX-3D-…",
+        "files": "APEX-3D.md · apex-3d-harlow-portrait.png · apex-3d-portrait.txt · refs/ref-apex3d-1..4.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "TOKEN",
@@ -1413,7 +1716,15 @@
         "portrait": "https://bookvizion.com/styles/assets/token-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/token.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the TOKEN — Token style (codename TOKEN) from the Art Style Library. The subject as a collectible game-token figurine: glossy chibi vinyl-toy 3D — big head, compact cute proportions, fur simplified into smooth sculpted shapes with a vinyl sheen — standing proud on a round two-tier display base (white rim, sky-blue top) against a soft pastel backdrop under a gentle spotlight. This is the library’s object format: merch, figurines, tokens and mascot assets that read instantly at tiny sizes, not a book-illustration style. Known dial, recorded in the recipe: the chibi gloss warms the coat toward caramel (markings exact, hue warm); a brief can pull it back to true seal brown on request. Harvested style-only from Monopoly GO token shelves Jon supplied — the format crossed over; every licensed character, the shelf and the game UI stayed behind. Palette: Deep Cocoa #411A0F, Caramel Seal #B15B33, Apricot Gloss #EB9059, Base Blue #70A5D3, Backdrop Blush #F4AFAC, Vinyl Cream #FEF7F3. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the TOKEN — Token style (codename TOKEN) from the Art Style Library. The subject as a collectible game-token figurine: glossy chibi vinyl-toy 3D — big head, compact cute proportions, fur simplified into smooth sculpted shapes with a vinyl sheen — standing proud on a round two-tier display base (white rim, sky-blue top) against a soft pastel backdrop under a gentle spotlight. This is the library’s object format: merch, figurines, tokens and mascot assets that read instantly at tiny sizes, not a book-illustration style. Known dial, recorded in the recipe: the chibi gloss warms the coat toward caramel (markings exact, hue warm); a brief can pull it back to true seal brown on request. Harvested style-only from Monopoly GO token shelves Jon supplied — the format crossed over; every licensed character, the shelf and the game UI stayed behind. Palette: Deep Cocoa #411A0F, Caramel Seal #B15B33, Apricot Gloss #EB9059, Base Blue #70A5D3, Backdrop Blush #F4AFAC, Vinyl Cream #FEF7F3. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "TOKEN-…",
+        "files": "TOKEN.md · token-harlow-portrait.png · token-portrait.txt · refs/ref-token-1..3.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "KEYART-COZY",
@@ -1452,7 +1763,15 @@
         "portrait": "https://bookvizion.com/styles/assets/keyart-cozy-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/keyart-cozy.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the KEYART-COZY — Keyart Cozy style (codename KEYART-COZY) from the Art Style Library. Cozy family-game key art: soft stylized 3D rendering with painterly fur and gentle rounded forms, bright warm sunlight pouring through windows into a soft-focus room of plants, rugs and cat furniture. The subject looks at the viewer with a gentle, welcoming expression — a game’s main character. Graphics are delivered clean: no logos, no title lettering, no rating boxes, no cover frames, so typography can be set on top later. Warmer and rounder than APEX-3D’s photoreal lane. Harvested style-only from two cozy cat-game graphics Jon supplied (a rescue-game cover and a stylized game still) — the finish crossed over; the other cats and cover furniture stayed behind. Chosen by Jon over its sibling test, the neon photoreal key-art direction, which was not banked. Palette: Seal Cocoa #5D2814, Warm Sienna #873F22, Honey Light #E9955C, Rug Tan #C58F71, Sun Cream #FDD79E, Window Cream #FDFAEB. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the KEYART-COZY — Keyart Cozy style (codename KEYART-COZY) from the Art Style Library. Cozy family-game key art: soft stylized 3D rendering with painterly fur and gentle rounded forms, bright warm sunlight pouring through windows into a soft-focus room of plants, rugs and cat furniture. The subject looks at the viewer with a gentle, welcoming expression — a game’s main character. Graphics are delivered clean: no logos, no title lettering, no rating boxes, no cover frames, so typography can be set on top later. Warmer and rounder than APEX-3D’s photoreal lane. Harvested style-only from two cozy cat-game graphics Jon supplied (a rescue-game cover and a stylized game still) — the finish crossed over; the other cats and cover furniture stayed behind. Chosen by Jon over its sibling test, the neon photoreal key-art direction, which was not banked. Palette: Seal Cocoa #5D2814, Warm Sienna #873F22, Honey Light #E9955C, Rug Tan #C58F71, Sun Cream #FDD79E, Window Cream #FDFAEB. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "KEYART-COZY-…",
+        "files": "KEYART-COZY.md · keyart-cozy-harlow-portrait.png · keyart-cozy-portrait.txt · refs/ref-keyartcozy-1..2.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "PLATFORMER",
@@ -1491,7 +1810,15 @@
         "portrait": "https://bookvizion.com/styles/assets/platformer-harlow-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/platformer.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the PLATFORMER — Platformer style (codename PLATFORMER) from the Art Style Library. The subject redesigned as a playable mascot character: bigger rounder head, larger expressive eyes, shorter chunkier body, simplified bold fur shapes and a clean readable silhouette, in a glossy stylized 3D game render — posed dynamic and mid-action, leaping with a paw reaching out. The design is the style; scenery stays minimal (sky gradient, a cloud, a distant block) so the character carries the image. Born from Jon’s correction of the first take: not the subject placed in a game background, but designed as the character who would be in the game. Everything stays generic platformer grammar — no costumes, no lettered blocks, no borrowed characters or logos. Palette: Seal Deep #34150F, Warm Umber #773D28, Leap Apricot #DC7C50, Sky Blue #32A9FD, Cloud Pale #A9D9F0, Blush Cream #F8E3E0. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the PLATFORMER — Platformer style (codename PLATFORMER) from the Art Style Library. The subject redesigned as a playable mascot character: bigger rounder head, larger expressive eyes, shorter chunkier body, simplified bold fur shapes and a clean readable silhouette, in a glossy stylized 3D game render — posed dynamic and mid-action, leaping with a paw reaching out. The design is the style; scenery stays minimal (sky gradient, a cloud, a distant block) so the character carries the image. Born from Jon’s correction of the first take: not the subject placed in a game background, but designed as the character who would be in the game. Everything stays generic platformer grammar — no costumes, no lettered blocks, no borrowed characters or logos. Palette: Seal Deep #34150F, Warm Umber #773D28, Leap Apricot #DC7C50, Sky Blue #32A9FD, Cloud Pale #A9D9F0, Blush Cream #F8E3E0. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "PLATFORMER-…",
+        "files": "PLATFORMER.md · platformer-harlow-portrait.png · platformer-portrait.txt",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "BIT-16",
@@ -1530,7 +1857,15 @@
         "portrait": "https://bookvizion.com/styles/assets/bit16-face.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/bit16.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the BIT-16 — Bit 16 style (codename BIT-16) from the Art Style Library. Authentic 16-bit pixel art: the subject as a chunky limited-palette game sprite with crisp visible pixels, pixel-cluster fur shapes and dithered shading, in a heroic three-quarter idle pose on a flat dark teal character-select backdrop with a soft pixel glow. The silhouette reads at sprite size. Known dial, recorded in the recipe: the limited palette pushes the body fur ginger-orange (markings pattern exact); a brief can hold the coat at cream and seal-brown on request. Part of Jon’s game character-design set with PLATFORMER and BIT-32. Palette: Dark Outline #190D0F, Select Teal #01374F, Pixel Glow #01607C, Ginger Pixel #C8612F, Highlight Peach #F59F60, Sprite Cream #FDEBD2. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the BIT-16 — Bit 16 style (codename BIT-16) from the Art Style Library. Authentic 16-bit pixel art: the subject as a chunky limited-palette game sprite with crisp visible pixels, pixel-cluster fur shapes and dithered shading, in a heroic three-quarter idle pose on a flat dark teal character-select backdrop with a soft pixel glow. The silhouette reads at sprite size. Known dial, recorded in the recipe: the limited palette pushes the body fur ginger-orange (markings pattern exact); a brief can hold the coat at cream and seal-brown on request. Part of Jon’s game character-design set with PLATFORMER and BIT-32. Palette: Dark Outline #190D0F, Select Teal #01374F, Pixel Glow #01607C, Ginger Pixel #C8612F, Highlight Peach #F59F60, Sprite Cream #FDEBD2. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "BIT-16-…",
+        "files": "BIT-16.md · bit16-harlow-portrait.png · bit16-portrait.txt",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "BIT-32",
@@ -1569,7 +1904,15 @@
         "portrait": "https://bookvizion.com/styles/assets/bit32-face.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/bit32.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the BIT-32 — Bit 32 style (codename BIT-32) from the Art Style Library. 32-bit pre-rendered sprite design: a glossy mid-1990s CGI character render with that soft rendered sheen and detail slightly softened, mascot proportions rounder and chunkier than real life but gentler than the modern PLATFORMER design, standing in a heroic three-quarter idle pose on a small soft drop shadow. Backdrop is a smooth dark blue-violet gradient — character-select grammar, minimal by design. Part of Jon’s game character-design set with PLATFORMER and BIT-16. Palette: Select Violet #1F155B, Render Violet #4E3FB0, Seal Shadow #451E14, Render Tan #B37358, Sprite Highlight #EEBFA6, Studio Cream #FEF5E5. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the BIT-32 — Bit 32 style (codename BIT-32) from the Art Style Library. 32-bit pre-rendered sprite design: a glossy mid-1990s CGI character render with that soft rendered sheen and detail slightly softened, mascot proportions rounder and chunkier than real life but gentler than the modern PLATFORMER design, standing in a heroic three-quarter idle pose on a small soft drop shadow. Backdrop is a smooth dark blue-violet gradient — character-select grammar, minimal by design. Part of Jon’s game character-design set with PLATFORMER and BIT-16. Palette: Select Violet #1F155B, Render Violet #4E3FB0, Seal Shadow #451E14, Render Tan #B37358, Sprite Highlight #EEBFA6, Studio Cream #FEF5E5. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 20, 2026",
+        "steward": "Trinity",
+        "prefix": "BIT-32-…",
+        "files": "BIT-32.md · bit32-harlow-portrait.png · bit32-portrait.txt",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "CB-LINE",
@@ -1592,7 +1935,22 @@
         "portrait": "https://bookvizion.com/styles/assets/cbline-cover.png",
         "fullBody": "https://bookvizion.com/styles/assets/cbline-full.png"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line style (codename CB-LINE) from the Art Style Library. A conversion style: it turns a finished color illustration — a book cover or spread — into a traditional hand-colorable coloring page. Pure black lines on white, every region closed and colorable, no gray shading anywhere. Tonal areas become line texture or stay open white. The conversion changes the rendering only — composition, character identity, markings and layout come from the source art, never re-composed. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line style (codename CB-LINE) from the Art Style Library. A conversion style: it turns a finished color illustration — a book cover or spread — into a traditional hand-colorable coloring page. Pure black lines on white, every region closed and colorable, no gray shading anywhere. Tonal areas become line texture or stay open white. The conversion changes the rendering only — composition, character identity, markings and layout come from the source art, never re-composed. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.1 · Dec 4, 2026 — S16 spread conversion added. v1.0 · Dec 4, 2026 — prototype-proven on the cover the same day.",
+        "model": "Codex lane · gpt-6.1-sol, medium effort — as of Dec 4, 2026",
+        "steward": "Trinity",
+        "prefix": "CB-LINE-…",
+        "print": "US Letter 8.5 × 11 in print-ready PDF · Master = thresholded pure B/W PNG · Trim/bleed n/a (home-print coloring page)"
+      },
+      "never": [
+        "No gray shading or tonal wash anywhere on the page — line texture or open white only.",
+        "No open regions: a shape that isn’t closed isn’t colorable.",
+        "No dropping source text: title/byline on the source = outline lettering on the page.",
+        "No unproofed lettering: glyph-by-glyph at native resolution, or re-run.",
+        "No shipping the raw generation as the master: threshold to pure B/W first.",
+        "No re-composing the scene: the source art governs composition and likeness exactly."
+      ]
     },
     {
       "codename": "CB-LINE-GPT",
@@ -1615,7 +1973,22 @@
         "portrait": "https://bookvizion.com/styles/assets/cbgpt-cover.png",
         "fullBody": "https://bookvizion.com/styles/assets/cbgpt-full.png"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line — ChatGPT Method style (codename CB-LINE-GPT) from the Art Style Library. The alternate lane to CB-LINE, from ChatGPT’s own documented recipe — a separate option to choose between, never merged with Trinity’s method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line — ChatGPT Method style (codename CB-LINE-GPT) from the Art Style Library. The alternate lane to CB-LINE, from ChatGPT’s own documented recipe — a separate option to choose between, never merged with Trinity’s method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "record": {
+        "version": "v1.1 · Dec 4, 2026 — trial run (fine-line cover + Edward spread) added. v1.0 · Dec 4, 2026 — recipe banked at Jon’s ask. If this card and the verbatim recipe ever disagree, the verbatim recipe wins.",
+        "model": "ChatGPT image generation, image-edit mode; Codex lane (gpt-6.1-sol, medium effort) stands in on Trinity’s desk — as of Dec 4, 2026 · Transparent background: false · No seed, no numerical line weights",
+        "steward": "Trinity · Method authority: ChatGPT’s recipe, supplied by Jon",
+        "prefix": "CB-LINE-GPT-…",
+        "print": "US Letter 8.5 × 11 in print-ready PDF · Master = the generated PNG exactly as returned · Trim/bleed n/a (home-print coloring page)"
+      },
+      "never": [
+        "No post-processing: no threshold, no grayscale conversion, no cleanup, no retouch — the PNG as returned is the master.",
+        "No swapping the reference order: color art first (composition), fine-line cover second (ink only).",
+        "No importing cover elements into spreads: no cover composition, title, typography or props via Image 2.",
+        "No paraphrasing the prompts: cover prompt, shared prompt and scene paragraphs are used verbatim from the banked recipe file.",
+        "No bold/simple density: this method is the detailed fine-line edition.",
+        "No gray wash, shading fills or solid dark fill beyond small features like pupils."
+      ]
     },
     {
       "codename": "DS-MOTION",
@@ -1660,10 +2033,29 @@
         }
       ],
       "images": {
-        "portrait": null,
-        "fullBody": null
+        "portrait": "https://bookvizion.com/styles/assets/vid-marmalade-poster.jpg",
+        "fullBody": null,
+        "poster": "https://bookvizion.com/styles/assets/vid-marmalade-poster.jpg",
+        "video": "https://bookvizion.com/styles/assets/vid-marmalade-storm.mp4"
       },
-      "promptTemplate": "Create a short cinematic video clip (16:9) of [YOUR SUBJECT — describe the character: species, colors, markings] in a warm storybook illustration style: [DESCRIBE THE ONE BEAT / ACTION, the setting, the light, and the camera move]. Keep the character's identity and markings consistent throughout. Sound: [describe the audio — ambience, weather, music]."
+      "promptTemplate": "Create a short cinematic video clip (16:9) of [YOUR SUBJECT — describe the character: species, colors, markings] in a warm storybook illustration style: [DESCRIBE THE ONE BEAT / ACTION, the setting, the light, and the camera move]. Keep the character's identity and markings consistent throughout. Sound: [describe the audio — ambience, weather, music].",
+      "record": {
+        "version": "v1.0 · Dec 16, 2026 — video section opened; first entry proven on the Marmalade storm test the same day.",
+        "model": "Muse Video (Meta native) — text brief, sound generated with picture; no outside video service",
+        "steward": "Trinity",
+        "prefix": "VID-MARMALADE-…",
+        "format": "12 sec · 1280 × 720 · 16:9 · MP4 (H.264 + AAC) · Web copy compressed from the 22 MB master, poster frame from the clip itself",
+        "still parent": "DS-MARMALADE — this style is that finish in motion; the still card’s palette and NEVER list carry over"
+      },
+      "never": [
+        "Don’t treat a test clip as book canon. Video takes live here as style proof; book spreads stay governed by their locked still keepers.",
+        "No frame-exact expectations: each generation is a fresh performance, not an animation of a specific spread. Brief the scene; judge the take whole.",
+        "No silent briefs: if a clip needs rain, thunder or music, name the sound in the brief — sound is generated, not added later.",
+        "No cramming: one beat per clip. A stand, a look, a dash each earn their own clip when a piece runs longer."
+      ],
+      "cardCodename": "VID-MARMALADE",
+      "cardAnchor": "#vid-marmalade",
+      "note": "Video style — images.portrait is the proven clip’s poster frame and images.video is the clip itself; there is no fullBody still. The style’s card on the page carries the codename VID-MARMALADE."
     },
     {
       "codename": "RETRO-CEL",
@@ -1706,7 +2098,15 @@
         "portrait": "https://bookvizion.com/styles/assets/retrocel-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/retrocel-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the RETRO-CEL — Retro Cel style (codename RETRO-CEL) from the Art Style Library. Gritty 1980s hand-drawn CEL ANIME at night, like a frame of vintage anime film photographed off a screen: heavy film grain, slight analog softness, flat cel shapes with minimal interior detail. Render the subject largely as a DEEP SHADOW MASS lit by one hard warm RIM LIGHT tracing its outline in pale ivory; its eyes are LUMINOUS in the dark but keep the subject's own natural eye color in BOTH eyes. Night palette: near-black shadows, desaturated teal-gray and rusty red-orange tones, muted and smoky; a simple dark backdrop with a faint warm rust glow low behind the subject and a hint of wet-pavement sheen. The subject keeps its natural coat colors read through the shadow and rim light, its markings legible where the rim light catches them. No text, letters or watermarks."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the RETRO-CEL — Retro Cel style (codename RETRO-CEL) from the Art Style Library. Gritty 1980s hand-drawn CEL ANIME at night, like a frame of vintage anime film photographed off a screen: heavy film grain, slight analog softness, flat cel shapes with minimal interior detail. Render the subject largely as a DEEP SHADOW MASS lit by one hard warm RIM LIGHT tracing its outline in pale ivory; its eyes are LUMINOUS in the dark but keep the subject's own natural eye color in BOTH eyes. Night palette: near-black shadows, desaturated teal-gray and rusty red-orange tones, muted and smoky; a simple dark backdrop with a faint warm rust glow low behind the subject and a hint of wet-pavement sheen. The subject keeps its natural coat colors read through the shadow and rim light, its markings legible where the rim light catches them. No text, letters or watermarks.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "RETRO-CEL-…",
+        "files": "RETRO-CEL.md · retrocel-harlow-bust.png · retrocel-harlow-full.png · retrocel-portrait.txt · retrocel-full.txt · refs/ref-retrocel-1..3.jpg (style only)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "UKIYO",
@@ -1749,7 +2149,15 @@
         "portrait": "https://bookvizion.com/styles/assets/ukiyo-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/ukiyo-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the UKIYO — Ukiyo style (codename UKIYO) from the Art Style Library. A traditional Japanese WOODBLOCK PRINT: bold black key-block outlines, completely flat unmodulated ink color blocks with visible wood-grain texture in the broad areas, printed on warm cream washi paper that shows at the edges. Background: the plain cream paper with a single flat indigo band low behind the subject, a subtle bokashi gradient in the band, and a few stylized flat wave curls at the base. The subject renders in its natural tones as flat ink blocks, with its own eye color as flat ink insets. No text, kanji, seals or stamps."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the UKIYO — Ukiyo style (codename UKIYO) from the Art Style Library. A traditional Japanese WOODBLOCK PRINT: bold black key-block outlines, completely flat unmodulated ink color blocks with visible wood-grain texture in the broad areas, printed on warm cream washi paper that shows at the edges. Background: the plain cream paper with a single flat indigo band low behind the subject, a subtle bokashi gradient in the band, and a few stylized flat wave curls at the base. The subject renders in its natural tones as flat ink blocks, with its own eye color as flat ink insets. No text, kanji, seals or stamps.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "UKIYO-…",
+        "files": "UKIYO.md · ukiyo-harlow-bust.png · ukiyo-harlow-full.png · ukiyo-portrait.txt · ukiyo-full.txt · no refs (Trinity original)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "NOUVEAU",
@@ -1792,7 +2200,15 @@
         "portrait": "https://bookvizion.com/styles/assets/nouveau-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/nouveau-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the NOUVEAU — Nouveau style (codename NOUVEAU) from the Art Style Library. An ART NOUVEAU lithograph poster in the manner of Alphonse Mucha: flowing whiplash contour lines, flat muted tones with fine lithographic grain, aged cream paper. Behind the subject's head, a decorative circular halo of stylized flat flowers and curling stems in ochre and dusty gold, and a tall arching decorative border in the same line — ornament in the frame only. The subject keeps its natural colors and its own eye color. No text or lettering."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the NOUVEAU — Nouveau style (codename NOUVEAU) from the Art Style Library. An ART NOUVEAU lithograph poster in the manner of Alphonse Mucha: flowing whiplash contour lines, flat muted tones with fine lithographic grain, aged cream paper. Behind the subject's head, a decorative circular halo of stylized flat flowers and curling stems in ochre and dusty gold, and a tall arching decorative border in the same line — ornament in the frame only. The subject keeps its natural colors and its own eye color. No text or lettering.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "NOUVEAU-…",
+        "files": "NOUVEAU.md · nouveau-harlow-bust.png · nouveau-harlow-full.png · nouveau-portrait.txt · nouveau-full.txt · no refs (Trinity original)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "BRICK",
@@ -1835,7 +2251,15 @@
         "portrait": "https://bookvizion.com/styles/assets/brick-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/brick-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the BRICK — The Toy-Brick Build style (codename BRICK) from the Art Style Library. The subject built from glossy interlocking toy bricks — visible studs and seams, slope pieces for long fur, translucent pieces for the eyes — standing on a flat baseplate, soft product-shot light, plain warm-gray backdrop. The subject keeps its natural colors and its own eye color. No text, no logos, no other objects."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the BRICK — The Toy-Brick Build style (codename BRICK) from the Art Style Library. The subject built from glossy interlocking toy bricks — visible studs and seams, slope pieces for long fur, translucent pieces for the eyes — standing on a flat baseplate, soft product-shot light, plain warm-gray backdrop. The subject keeps its natural colors and its own eye color. No text, no logos, no other objects.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s approval, anchoring the new final row.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "BRICK-…",
+        "files": "BRICK.md · brick-harlow-bust.png · brick-harlow-full.png · brick-portrait.txt · brick-full.txt · no refs (Trinity original)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "MOSAIC",
@@ -1878,7 +2302,15 @@
         "portrait": "https://bookvizion.com/styles/assets/mosaic-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/mosaic-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the MOSAIC — The Stone Tessera Mosaic style (codename MOSAIC) from the Art Style Library. An ancient Roman-Byzantine mosaic — thousands of small hand-cut stone-and-glass tesserae with visible grout lines, rows flowing with the form, polished blue-glass insets for the eyes, deep gold-ochre tiled ground, dark tile border band. The subject keeps its natural colors in stone tones and its own eye color. No text or lettering."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the MOSAIC — The Stone Tessera Mosaic style (codename MOSAIC) from the Art Style Library. An ancient Roman-Byzantine mosaic — thousands of small hand-cut stone-and-glass tesserae with visible grout lines, rows flowing with the form, polished blue-glass insets for the eyes, deep gold-ochre tiled ground, dark tile border band. The subject keeps its natural colors in stone tones and its own eye color. No text or lettering.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s word, completing the new final row.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "MOSAIC-…",
+        "files": "MOSAIC.md · mosaic-harlow-bust.png · mosaic-harlow-full.png · mosaic-portrait.txt · mosaic-full.txt · no refs (Trinity original)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     },
     {
       "codename": "FELTED",
@@ -1921,7 +2353,15 @@
         "portrait": "https://bookvizion.com/styles/assets/felted-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/felted-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the FELTED — The Needle-Felt Portrait style (codename FELTED) from the Art Style Library. A needle-felted wool sculpture photographed close — matte fibers, soft edge fuzz, layered roving tufts for long fur, glass-bead eyes — on woven linen with a warm blurred craft-room background. The subject keeps its natural colors and its own eye color. No tools, no hands, no text."
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the FELTED — The Needle-Felt Portrait style (codename FELTED) from the Art Style Library. A needle-felted wool sculpture photographed close — matte fibers, soft edge fuzz, layered roving tufts for long fur, glass-bead eyes — on woven linen with a warm blurred craft-room background. The subject keeps its natural colors and its own eye color. No tools, no hands, no text.",
+      "record": {
+        "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s word, completing the new final row.",
+        "model": "Codex Lane — as of Dec 21, 2026",
+        "steward": "Trinity",
+        "prefix": "FELTED-…",
+        "files": "FELTED.md · felted-harlow-bust.png · felted-harlow-full.png · felted-portrait.txt · felted-full.txt · no refs (Trinity original)",
+        "print": "Trim — · Bleed — · PPI — (slot left blank until a book adopts the style)"
+      }
     }
   ]
 }
