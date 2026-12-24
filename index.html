@@ -646,7 +646,14 @@
       .foot-links a { font-family: "Manrope", system-ui, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; color: var(--accent); text-decoration: none; }
       .foot-quiet { color: var(--muted); font-size: 12px; margin: 0; padding-bottom: 10px; }
       .foot-bv a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
-      #lb-cap { max-width: min(94vw, 660px); padding-right: 70px; box-sizing: border-box; }
+      #lb-cap { max-width: min(94vw, 660px); padding-right: 70px; box-sizing: border-box; min-height: 2.9em; }
+      .lb-stage { position: relative; width: min(92vw, 60vh, 900px); aspect-ratio: 4 / 5; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: #101013; flex: none; }
+      .lb-stage::before { content: ""; position: absolute; inset: 0; background-image: var(--fill, none); background-size: cover; background-position: center; filter: blur(26px) brightness(.42) saturate(1.2) sepia(.35); transform: scale(1.15); }
+      .lb-stage #lb-img { position: relative; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; border: 0; border-radius: 0; display: block; }
+      .lb-title { position: absolute; top: 18px; left: 20px; z-index: 2; text-align: left; pointer-events: none; }
+      .lb-title #lb-code { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .22em; color: var(--accent); }
+      .lb-title #lb-pos { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em; color: var(--muted); margin-left: 10px; }
+      .lb-title #lb-name { display: block; font-family: "Fraunces", serif; font-size: 16px; color: var(--ink); margin-top: 3px; }
       body #toTop { background: rgba(13,14,16,.52); backdrop-filter: blur(14px) saturate(1.5);
         -webkit-backdrop-filter: blur(14px) saturate(1.5); border-color: rgba(227,179,65,.5);
         box-shadow: 0 8px 28px rgba(0,0,0,.35); }
@@ -3715,7 +3722,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.51.7 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.52.0 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -3760,9 +3767,10 @@
     </script>
   
     <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+      <div class="lb-title"><span id="lb-code"></span><span id="lb-pos"></span><span id="lb-name"></span></div>
       <button class="lb-close" id="lb-close" aria-label="Close">&times;</button>
       <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous picture">&#8249;</button>
-      <img id="lb-img" src="" alt="" />
+      <div class="lb-stage" id="lb-stage"><img id="lb-img" src="" alt="" /></div>
       <button class="lb-btn lb-next" id="lb-next" aria-label="Next picture">&#8250;</button>
       <button class="lb-flip" id="lb-flip" aria-label="Flip between portrait and full body" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg></button>
       <p id="lb-cap"></p>
@@ -3884,6 +3892,9 @@
           });
         });
         var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap'), li = 0, lbLane = 'a';
+        var lbStage = document.getElementById('lb-stage'), lbCode = document.getElementById('lb-code'), lbName = document.getElementById('lb-name'), lbPos = document.getElementById('lb-pos');
+        var cardMeta = {};
+        document.querySelectorAll('article.entry').forEach(function (a) { var c = a.querySelector('.codename'), h = a.querySelector('h2'); cardMeta[a.id] = { code: c ? c.textContent.trim() : '', name: h ? h.textContent.trim() : '' }; });
         var lbReturn = null;
         if (lb.parentNode !== document.body) document.body.appendChild(lb); /* the lightbox markup sits inside the last card, where the recipe builder traps it in a hidden section — move it to body level so it can actually show */
         var lbFlip = document.getElementById('lb-flip');
@@ -3892,6 +3903,11 @@
           var it = laneArr()[li];
           if (!it) return;
           lbImg.src = it.src; lbImg.alt = it.alt; lbCap.textContent = it.cap;
+          var meta = cardMeta[it.card] || {};
+          if (lbCode) lbCode.textContent = meta.code || '';
+          if (lbName) lbName.textContent = meta.name || '';
+          if (lbPos) lbPos.textContent = (li + 1) + ' / ' + laneArr().length;
+          if (lbStage) lbStage.style.setProperty('--fill', 'url("' + it.src + '")');
           var p = cardLane[it.card];
           if (lbFlip) lbFlip.hidden = !(p && p.b !== null && p.b !== undefined);
         }
