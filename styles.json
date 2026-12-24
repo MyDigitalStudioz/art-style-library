@@ -1,6 +1,6 @@
 {
   "library": "Art Style Library — DigitalStudioz",
-  "version": "v1.49.3",
+  "version": "v1.50",
   "updated": "2026-12-23",
   "count": 48,
   "about": "A working library of proven art finishes. Every style was tested on one subject (Harlow, a seal-point Ragdoll cat) but applies to ANY character or subject. Kept by Trinity for DigitalStudioz.",
@@ -148,7 +148,7 @@
       "name": "SNOW-CINE — Cinematic Photorealism",
       "pageAnchor": "#snow-cine",
       "finishLine": "“Cinematic photorealism — the high-end figure-photography look.”",
-      "summary": "Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from Jon’s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces.",
+      "summary": "Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from a set of snowy figure-photography references, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces.",
       "palette": [
         {
           "name": "Storm Charcoal",
@@ -179,7 +179,7 @@
         "portrait": "https://bookvizion.com/styles/assets/snow-cine.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/snow-cine-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SNOW-CINE — Cinematic Photorealism style (codename SNOW-CINE) from the Art Style Library. Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from Jon’s stormtrooper-elf photos, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces. Palette: Storm Charcoal #1f2222, Weathered Taupe #4c4643, Snow Gray #a79e98, Cold Stone #746e6b, Warm Fur Tan #928176, Snowlight #c6c1be. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the SNOW-CINE — Cinematic Photorealism style (codename SNOW-CINE) from the Art Style Library. Cinematic photorealism — the high-end figure-photography look. The image pretends to be a real photograph: hyper-detailed macro texture (every fur strand, knit stitch and snowflake readable), heavy falling snow with bokeh orbs, shallow depth of field, weathered honest realism. The grade is the signature: the world goes cold and desaturated blue-gray, and ONE living color carries the frame. In the master that color is the subject himself — Harlow’s warm fur and azure eyes. A single saturated prop (the green scarf) is a per-image choice, proven in the showcase variant — props never bake into the style. Sourced from a set of snowy figure-photography references, 2026-12-20. Portrait-first style: posters, covers, seasonal pieces. Palette: Storm Charcoal #1f2222, Weathered Taupe #4c4643, Snow Gray #a79e98, Cold Stone #746e6b, Warm Fur Tan #928176, Snowlight #c6c1be. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
       "record": {
         "version": "v1.0 · Dec 20, 2026 — prototype-proven on Harlow (clean master + scarf showcase variant) and added to the library at Jon’s ask.",
         "model": "Codex Lane — as of Dec 20, 2026",
@@ -1238,7 +1238,7 @@
       "name": "RONIN — Ronin",
       "pageAnchor": "#ronin",
       "finishLine": "“Harlow as a comic-cover poster — heavy ink, worn edges, vermilion slashes on black.”",
-      "summary": "Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything — speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references’ Japanese lettering never transfers, and neither do their lunging poses — the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon’s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references’ costume colors — the first take pushed Harlow golden-amber like a yellow suit and was sent back; the seal-brown, taupe and ivory v2 is the master. Harvested style-only from three Wolverine poster covers Jon supplied.",
+      "summary": "Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything — speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references’ Japanese lettering never transfers, and neither do their lunging poses — the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon’s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references’ costume colors — an earlier version pushed Harlow golden-amber like a yellow suit and did not meet the standard; the seal-brown, taupe and ivory version shown here is the master. Harvested style-only from three comic poster covers.",
       "palette": [
         {
           "name": "Ink Black",
@@ -1273,7 +1273,7 @@
         "portrait": "https://bookvizion.com/styles/assets/ronin-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/ronin-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the RONIN — Ronin style (codename RONIN) from the Art Style Library. Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything — speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references’ Japanese lettering never transfers, and neither do their lunging poses — the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon’s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references’ costume colors — the first take pushed Harlow golden-amber like a yellow suit and was sent back; the seal-brown, taupe and ivory v2 is the master. Harvested style-only from three Wolverine poster covers Jon supplied. Palette: Ink Black #0A0503, Vermilion Slash #F81B0C, Seal Brown #572B1B, Warm Taupe #D6946C, Pale Fur #FBDAB4, Cream Ruff #FCEAD0, Azure Eyes #00CFFF. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the RONIN — Ronin style (codename RONIN) from the Art Style Library. Gritty modern comic-book cover art: heavy black ink outlines, dense pen hatching and cross-hatching, bold saturated color in strong flat shapes with hard cel shading steps, and battle-worn distress over everything — speckle, scratches, scuffs, debris flecks. The backdrop is solid black with giant distressed vermilion-red brushstroke slashes as pure abstract graphics; the references’ Japanese lettering never transfers, and neither do their lunging poses — the finish is aggressive, the subject stays calm in the standard seated pose. The palette discipline is Jon’s call: the subject wears his NATURAL coat tones rendered bolder and inkier, not the references’ costume colors — an earlier version pushed Harlow golden-amber like a yellow suit and did not meet the standard; the seal-brown, taupe and ivory version shown here is the master. Harvested style-only from three comic poster covers. Palette: Ink Black #0A0503, Vermilion Slash #F81B0C, Seal Brown #572B1B, Warm Taupe #D6946C, Pale Fur #FBDAB4, Cream Ruff #FCEAD0, Azure Eyes #00CFFF. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
       "record": {
         "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
         "model": "Codex Lane — as of Dec 21, 2026",
@@ -1344,7 +1344,7 @@
       "name": "FLATFIELD — Flatfield",
       "pageAnchor": "#flatfield",
       "finishLine": "“Harlow on one perfect color — a poster, not a picture.”",
-      "summary": "Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field — no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge — the deliberate opposite of RONIN’s distress. The masters run a mustard-gold field; the references prove the dial — burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three X-Men poster covers Jon supplied; the heroes, costumes and carousel badges stayed behind.",
+      "summary": "Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field — no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge — the deliberate opposite of RONIN’s distress. The masters run a mustard-gold field; the references prove the dial — burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three comic poster covers; the heroes, costumes and carousel badges stayed behind.",
       "palette": [
         {
           "name": "Mustard Field",
@@ -1379,7 +1379,7 @@
         "portrait": "https://bookvizion.com/styles/assets/flatfield-bust.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/flatfield-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the FLATFIELD — Flatfield style (codename FLATFIELD) from the Art Style Library. Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field — no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge — the deliberate opposite of RONIN’s distress. The masters run a mustard-gold field; the references prove the dial — burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three X-Men poster covers Jon supplied; the heroes, costumes and carousel badges stayed behind. Palette: Mustard Field #FDB103, Cream Ruff #FDECD8, Pale Tan #E8B293, Warm Tan #E19967, Tawny Brown #9D532C, Seal Brown #5F2A15, Azure Eyes #7ED4FA. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the FLATFIELD — Flatfield style (codename FLATFIELD) from the Art Style Library. Bold modern comic-poster portraiture: the subject heroically lit against a SINGLE unbroken flat saturated color field — no gradient, no scenery, no texture. Clean ink linework, smooth cel shading with fine hatched accents only in the deepest shadows, rich saturated color, and a bright rim light tracing the silhouette so the subject pops off the field. Polished and graphic, with zero grunge — the deliberate opposite of RONIN’s distress. The masters run a mustard-gold field; the references prove the dial — burnt orange and oxblood red fields work identically, one color per portrait, never mixed. Harvested style-only from three comic poster covers; the heroes, costumes and carousel badges stayed behind. Palette: Mustard Field #FDB103, Cream Ruff #FDECD8, Pale Tan #E8B293, Warm Tan #E19967, Tawny Brown #9D532C, Seal Brown #5F2A15, Azure Eyes #7ED4FA. Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
       "record": {
         "version": "v1.0 · Dec 21, 2026 — prototype-proven on Harlow as a matched pair and banked on Space + site at Jon’s ask.",
         "model": "Codex Lane — as of Dec 21, 2026",
@@ -1955,11 +1955,11 @@
     {
       "codename": "CB-LINE-2",
       "formerly": "CB-LINE-GPT",
-      "recipeCodename": "COLORING-BOOK-LINE-GPT",
+      "recipeCodename": "COLORING-BOOK-LINE-2",
       "name": "Coloring Book Line II",
       "pageAnchor": "#cb-line-2",
       "finishLine": "The fine-line edition — crisp contours, tapered strokes, open white, used as returned.",
-      "summary": "The alternate lane to CB-LINE, from a second documented recipe — a separate option to choose between, never merged with Trinity’s method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched.",
+      "summary": "The alternate lane to CB-LINE, from a second documented recipe — a separate option to choose between, and distinct from the CB-LINE method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched.",
       "palette": [
         {
           "name": "Line Black",
@@ -1974,7 +1974,7 @@
         "portrait": "https://bookvizion.com/styles/assets/cbgpt-cover.jpg",
         "fullBody": "https://bookvizion.com/styles/assets/cbgpt-full.jpg"
       },
-      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line II style (codename CB-LINE-2) from the Art Style Library. The alternate lane to CB-LINE, from a second documented recipe — a separate option to choose between, never merged with Trinity’s method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
+      "promptTemplate": "Create an image of [YOUR SUBJECT — describe the character: species, colors, markings, pose] in the Coloring Book Line II style (codename CB-LINE-2) from the Art Style Library. The alternate lane to CB-LINE, from a second documented recipe — a separate option to choose between, and distinct from the CB-LINE method. Where CB-LINE targets a mid density and thresholds its master, this method is the detailed fine-line edition and keeps the generated PNG untouched. Palette: . Preserve the subject's identity, markings and natural proportions; apply the style's finish, lighting and backdrop exactly as described.",
       "record": {
         "version": "v1.1 · Dec 4, 2026 — trial run (fine-line cover + Edward spread) added. v1.0 · Dec 4, 2026 — recipe banked at Jon’s ask. If this card and the verbatim recipe ever disagree, the verbatim recipe wins.",
         "model": "Image generation, image-edit mode; Codex lane (gpt-6.1-sol, medium effort) stands in on Trinity’s desk — as of Dec 4, 2026 · Transparent background: false · No seed, no numerical line weights",
@@ -1986,7 +1986,7 @@
         "No post-processing: no threshold, no grayscale conversion, no cleanup, no retouch — the PNG as returned is the master.",
         "No swapping the reference order: color art first (composition), fine-line cover second (ink only).",
         "No importing cover elements into spreads: no cover composition, title, typography or props via Image 2.",
-        "No paraphrasing the prompts: cover prompt, shared prompt and scene paragraphs are used verbatim from the banked recipe file.",
+        "No paraphrasing the prompts: cover prompt, shared prompt and scene paragraphs are used verbatim from the recipe file.",
         "No bold/simple density: this method is the detailed fine-line edition.",
         "No gray wash, shading fills or solid dark fill beyond small features like pupils."
       ]
@@ -2115,7 +2115,7 @@
       "name": "UKIYO — Ukiyo",
       "pageAnchor": "#ukiyo",
       "finishLine": "“A woodblock-print Harlow — bold key-block line, flat ink color, washi paper, one indigo band.”",
-      "summary": "A traditional Japanese WOODBLOCK PRINT: bold black key-block outlines, completely flat unmodulated ink color blocks with visible wood-grain texture in the broad areas, a subtle bokashi gradient band in the background ink, printed on warm cream washi paper that shows at the edges. The house backdrop is one flat INDIGO band low behind the subject with a few stylized flat wave curls at the base. The subject renders in its natural tones as flat ink blocks, azure as the one accent — for Harlow, flat azure ink insets for the eyes. No text, no kanji, no seals. The shelf's second printmaking finish, distinct from its sibling — INTAGLIO is etched line and cross-hatch on sepia; UKIYO is flat ink blocks and key-line on washi. A Trinity original, invented at Jon's invitation; no harvested references.",
+      "summary": "A traditional Japanese WOODBLOCK PRINT: bold black key-block outlines, completely flat unmodulated ink color blocks with visible wood-grain texture in the broad areas, a subtle bokashi gradient band in the background ink, printed on warm cream washi paper that shows at the edges. The house backdrop is one flat INDIGO band low behind the subject with a few stylized flat wave curls at the base. The subject renders in its natural tones as flat ink blocks, azure as the one accent — for Harlow, flat azure ink insets for the eyes. No text, no kanji, no seals. The shelf's second printmaking finish, distinct from its sibling — INTAGLIO is etched line and cross-hatch on sepia; UKIYO is flat ink blocks and key-line on washi. An original finish created for this library; no harvested references.",
       "palette": [
         {
           "name": "Washi Cream",
