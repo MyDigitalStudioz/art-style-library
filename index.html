@@ -862,8 +862,8 @@
       html[data-theme="light"] .tb-caret { color: #856008; }
 
       /* styles panel: glass + search + foot links */
-      .tb-panel { background: rgba(14,14,16,.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-      html[data-theme="light"] .tb-panel { background: rgba(250,242,222,.98); border-color: rgba(156,116,16,.4); box-shadow: 0 24px 48px rgba(90,45,10,.22); }
+      .tb-panel { background: #121316; }
+      html[data-theme="light"] .tb-panel { background: #faf2de; border-color: rgba(156,116,16,.4); box-shadow: 0 24px 48px rgba(90,45,10,.22); }
       html[data-theme="light"] .tb-group h4 { color: #856008; }
       html[data-theme="light"] .tb-group a { color: #3a2413; border-bottom-color: rgba(58,36,19,.10); }
       html[data-theme="light"] .tb-group a:hover { color: #856008; }
@@ -877,7 +877,12 @@
       .tb-search input:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
       .tb-search input::placeholder { color: var(--muted); }
       html[data-theme="light"] .tb-search input { border-bottom-color: rgba(156,116,16,.55); }
-      .tb-panel-foot { display: flex; gap: 22px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
+      .tb-panel-foot { display: flex; gap: 22px; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
+      .tb-panel-close { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+      .tb-panel-close:hover { color: var(--accent); border-color: rgba(227,179,65,.5); }
+      .tb-panel.anim-in { animation: tbSlide .18s ease-out; }
+      @keyframes tbSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) { .tb-panel.anim-in { animation: none; } }
       .tb-panel-foot a { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em; color: var(--ink); text-decoration: none; }
       .tb-panel-foot a:hover { color: var(--accent); }
 
@@ -1003,7 +1008,7 @@
             <a href="#ukiyo">UKIYO</a>
             <a href="#nouveau">NOUVEAU</a>
             <a href="#mosaic">MOSAIC</a></div></div><div class="tb-col"><div class="tb-group"><h4>TOON & FLAT</h4><a href="#digital-toon">DIGITAL-TOON</a><a href="#digital-toon-soft">DIGITAL-TOON-SOFT</a><a href="#neon-gloss">NEON-GLOSS</a><a href="#flatvec">FLATVEC</a><a href="#anime">ANIME</a><a href="#softstory">SOFTSTORY</a><a href="#deco-noir">DECO-NOIR</a><a href="#grim-puppet">GRIM-PUPPET</a><a href="#graff-drip">GRAFF-DRIP</a><a href="#retro-cel">RETRO-CEL</a><a href="#felted">FELTED</a></div><div class="tb-group"><h4>GAME & OBJECT</h4><a href="#versus">VERSUS</a><a href="#token">TOKEN</a><a href="#keyart-cozy">KEYART-COZY</a><a href="#platformer">PLATFORMER</a><a href="#bit-16">BIT-16</a><a href="#bit-32">BIT-32</a><a href="#brick">BRICK</a></div></div></div>
-          <div class="tb-panel-foot"><a href="#fonts">FONTS</a><a href="#board-standard">BOARD STANDARD</a></div>
+          <div class="tb-panel-foot"><a href="#fonts">FONTS</a><a href="#board-standard">BOARD STANDARD</a><button type="button" class="tb-panel-close" id="stylesPanelClose" aria-label="Close the styles directory">CLOSE \u25B4</button></div>
         </div>
       </div>
 
@@ -3708,7 +3713,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.51.4 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.51.5 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -4044,7 +4049,10 @@
           var open = panel.hidden;
           panel.hidden = !open;
           btn.setAttribute('aria-expanded', String(open));
+          if (open) { panel.classList.remove('anim-in'); void panel.offsetWidth; panel.classList.add('anim-in'); }
         });
+        var closeBtn = document.getElementById('stylesPanelClose');
+        if (closeBtn) closeBtn.addEventListener('click', closePanel);
         panel.addEventListener('click', function (e) { if (e.target.closest('a')) closePanel(); });
         document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target)) closePanel(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
