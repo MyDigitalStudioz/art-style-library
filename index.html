@@ -650,6 +650,7 @@
       .lb-stage { position: relative; width: 480px; height: 600px; max-width: 92vw; max-height: 68vh; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: #101013; flex: none; transition: width .28s ease, height .28s ease; }
       @media (prefers-reduced-motion: reduce) { .lb-stage { transition: none; } }
       .lb-stage::before { content: ""; position: absolute; inset: 0; background-image: var(--fill, none); background-size: cover; background-position: center; filter: blur(26px) brightness(.42) saturate(1.2) sepia(.35); transform: scale(1.15); }
+      .lb-stage.fading #lb-img { opacity: 0; }
       .lb-stage #lb-img { position: relative; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; border: 0; border-radius: 0; display: block; }
       .lb-title { position: absolute; top: 18px; left: 20px; z-index: 2; text-align: left; pointer-events: none; }
       .lb-title #lb-code { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .22em; color: var(--accent); }
@@ -3723,7 +3724,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.53.2 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.53.3 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -3923,6 +3924,16 @@
           var p = cardLane[it.card];
           if (lbFlip) lbFlip.hidden = !(p && p.b !== null && p.b !== undefined);
         }
+        var lbSwapT = null, lbFadeT = null;
+        function transitionLb() {
+          if (!lbStage) { renderLb(); return; }
+          lbStage.classList.add('fading');
+          clearTimeout(lbSwapT); clearTimeout(lbFadeT);
+          lbSwapT = setTimeout(function () {
+            renderLb();
+            lbFadeT = setTimeout(function () { lbStage.classList.remove('fading'); }, 210);
+          }, 150);
+        }
         var lbInerted = [];
         function aslInertBg(on) {
           if (on) {
@@ -3942,6 +3953,7 @@
           var arr = laneArr();
           if (!arr.length) return;
           li = ((n % arr.length) + arr.length) % arr.length;
+          clearTimeout(lbSwapT); clearTimeout(lbFadeT); if (lbStage) lbStage.classList.remove('fading');
           renderLb();
           lbReturn = document.activeElement;
           lb.hidden = false; document.body.style.overflow = 'hidden'; document.body.classList.add('lb-open'); aslInertBg(true);
@@ -3951,20 +3963,16 @@
           var arr = laneArr();
           if (!arr.length) return;
           li = ((li + d) % arr.length + arr.length) % arr.length;
-          renderLb();
+          transitionLb();
         }
         function flipLb() {
           var it = laneArr()[li];
           var p = it && cardLane[it.card];
           if (!p || p.b === null || p.b === undefined) return;
-          lbImg.classList.add('flip-out');
-          setTimeout(function () {
-            if (lbLane === 'a') { lbLane = 'b'; li = p.b; } else { lbLane = 'a'; li = p.a; }
-            renderLb();
-            lbImg.classList.remove('flip-out');
-          }, 170);
+          if (lbLane === 'a') { lbLane = 'b'; li = p.b; } else { lbLane = 'a'; li = p.a; }
+          transitionLb();
         }
-        function closeLb() { lb.hidden = true; aslInertBg(false); document.body.style.overflow = ''; document.body.classList.remove('lb-open'); if (lbReturn && document.body.contains(lbReturn) && lbReturn.focus) lbReturn.focus(); }
+        function closeLb() { clearTimeout(lbSwapT); clearTimeout(lbFadeT); if (lbStage) lbStage.classList.remove('fading'); lb.hidden = true; aslInertBg(false); document.body.style.overflow = ''; document.body.classList.remove('lb-open'); if (lbReturn && document.body.contains(lbReturn) && lbReturn.focus) lbReturn.focus(); }
         lbImg.addEventListener('load', function () {
           if (!lbImg.naturalWidth) return;
           lbArMap[lbImg.src] = lbImg.naturalWidth / lbImg.naturalHeight;
