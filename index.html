@@ -656,7 +656,10 @@
          now carry the same dark glass + gold trim as the flip/copy buttons, so
          they read the same on every picture. (The ivory theme keeps its own
          chips — its overrides sit later in the sheet.) */
-      .lb-btn { background: rgba(13,14,16,.52); border-color: rgba(227,179,65,.45); color: #e3b341; }
+      .lb-btn { background: rgba(13,14,16,.88); border-color: rgba(227,179,65,.45); color: #e3b341; }
+      /* v1.53.7: at .52 the art behind still repainted the chips (amber on orange
+         art, grey on white) — all three lightbox chips (arrows, flip, copy) now
+         sit at .88 dark glass: the frost blur stays, the colour popping goes. */
       .lb-stage { position: relative; width: 480px; height: 600px; max-width: 92vw; max-height: 68vh; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: #101013; flex: none; transition: width .28s ease, height .28s ease; }
       @media (prefers-reduced-motion: reduce) { .lb-stage { transition: none; } }
       .lb-stage::before { content: ""; position: absolute; inset: 0; background-image: var(--fill, none); background-size: cover; background-position: center; filter: blur(26px) brightness(.42) saturate(1.2) sepia(.35); transform: scale(1.15); }
@@ -673,7 +676,7 @@
       #lb-img { transition: transform .17s ease; }
       #lb-img.flip-out { transform: rotateY(84deg); }
       .lb-flip { position: absolute; right: 18px; bottom: 86px; width: 48px; height: 48px; border-radius: 10px;
-        border: 1px solid rgba(227,179,65,.65); background: rgba(16,17,19,.72); color: #e3b341; z-index: 5;
+        border: 1px solid rgba(227,179,65,.65); background: rgba(16,17,19,.88); color: #e3b341; z-index: 5;
         display: flex; align-items: center; justify-content: center; cursor: pointer;
         backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
       .lb-flip[hidden] { display: none; }
@@ -3733,7 +3736,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.53.6 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.53.7 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -4443,7 +4446,7 @@
 .crest{width:84px;height:84px}
 html[data-theme="light"] .copy-img-btn{background:rgba(247,238,218,.55);color:#8a6a1d;border-color:rgba(138,106,29,.4)}
 html[data-theme="light"] .copy-img-btn:hover{background:#E3B341;color:#141414}
-#lb-copy{position:absolute;right:18px;bottom:28px;z-index:8;width:48px;height:48px;border-radius:10px;display:none;align-items:center;justify-content:center;background:rgba(13,14,16,.52);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(227,179,65,.45);color:#E3B341;cursor:pointer;padding:0}
+#lb-copy{position:absolute;right:18px;bottom:28px;z-index:8;width:48px;height:48px;border-radius:10px;display:none;align-items:center;justify-content:center;background:rgba(13,14,16,.88);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(227,179,65,.45);color:#E3B341;cursor:pointer;padding:0}
 body.lb-open #lb-copy{display:flex}
 #lb-copy:hover{background:#E3B341;color:#141414}
 #lb-copy svg{width:20px;height:20px;display:block}
