@@ -823,8 +823,9 @@
       .tb-group a { display: block; font-family: "Manrope", system-ui, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: .02em; color: #F3EFE6;
         text-decoration: none; padding: 4px 0; border-bottom: 1px solid rgba(243,239,230,.07); }
       .tb-group a:hover { color: #E3B341; }
-      @media (max-width: 720px) { .tb-cols { grid-template-columns: repeat(2, 1fr); } .tb-brand { display: none; } }
-      @media (max-width: 460px) { .tb-cols { grid-template-columns: 1fr; } }
+      /* v1.53.9: the phone column rules used to sit here, ABOVE the .tb-cols
+         base rule — equal specificity, later rule wins, so they never applied
+         and phones got 3 cramped columns. They now live after the base rule. */
 
       .fonts-band { background: transparent; clip-path: inset(0 -100vmax); position: relative; z-index: 0;
         padding: 34px 0 42px; margin-top: 34px; }
@@ -897,6 +898,9 @@
       html[data-theme="light"] .tb-group { background: rgba(58,36,19,.05); border-color: rgba(122,84,32,.28); }
       .tb-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
       .tb-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+      /* v1.53.9: two across on phones (Jon's pick) — every style name fits on
+         one line instead of shredding at the hyphens. */
+      @media (max-width: 720px) { .tb-cols { grid-template-columns: repeat(2, 1fr); } }
       .tb-search { margin-bottom: 14px; }
       .tb-search input { width: 100%; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .08em;
         background: transparent; border: none; border-bottom: 1px solid rgba(227,179,65,.5); color: var(--ink);
@@ -3741,7 +3745,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.53.8 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.53.9 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
