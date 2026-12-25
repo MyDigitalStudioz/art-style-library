@@ -647,6 +647,10 @@
       .foot-quiet { color: var(--muted); font-size: 12px; margin: 0; padding-bottom: 10px; }
       .foot-bv a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
       #lb-cap { position: absolute; left: 50%; transform: translateX(-50%); bottom: 3.5vh; width: min(94vw, 660px); max-width: min(94vw, 660px); padding-right: 70px; box-sizing: border-box; margin-top: 0; }
+      /* v1.53.5: the nav/close buttons must paint above the stage — the stage follows
+         the prev button in the DOM, so without a z-index it covered the prev button
+         (and swallowed its taps) on any picture wide enough to reach it. */
+      .lb-btn, .lb-close { z-index: 6; }
       .lb-stage { position: relative; width: 480px; height: 600px; max-width: 92vw; max-height: 68vh; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: #101013; flex: none; transition: width .28s ease, height .28s ease; }
       @media (prefers-reduced-motion: reduce) { .lb-stage { transition: none; } }
       .lb-stage::before { content: ""; position: absolute; inset: 0; background-image: var(--fill, none); background-size: cover; background-position: center; filter: blur(26px) brightness(.42) saturate(1.2) sepia(.35); transform: scale(1.15); }
@@ -3723,7 +3727,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.53.4 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.53.5 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
@@ -3901,6 +3905,18 @@
           var maxW = Math.min(window.innerWidth * 0.92, 900), maxH = window.innerHeight * 0.68;
           var w = maxW, h = w / ar;
           if (h > maxH) { h = maxH; w = h * ar; }
+          /* v1.53.5: the caption is pinned to the bottom of the screen and a long
+             caption grows upward into the frame's space — cap the frame height so
+             its bottom edge always clears the caption's real top edge by 12px.
+             (The frame is centred, so its bottom edge sits at (height + h) / 2.) */
+          var capEl = document.getElementById('lb-cap');
+          if (capEl && capEl.textContent) {
+            var capTop = capEl.getBoundingClientRect().top;
+            if (capTop > 0) {
+              var hCap = 2 * (capTop - 12) - window.innerHeight;
+              if (hCap > 0 && h > hCap) { h = hCap; w = h * ar; }
+            }
+          }
           lbStage.style.width = Math.round(w) + 'px';
           lbStage.style.height = Math.round(h) + 'px';
         }
