@@ -902,7 +902,9 @@
          one line instead of shredding at the hyphens. */
       @media (max-width: 720px) { .tb-cols { grid-template-columns: repeat(2, 1fr); } }
       .tb-search { margin-bottom: 14px; }
-      .tb-search input { width: 100%; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .08em;
+      /* v1.53.10: 16px input text — under 16px, iPhone browsers auto-zoom the
+         page when the filter field is tapped. */
+      .tb-search input { width: 100%; font-family: "IBM Plex Mono", monospace; font-size: 16px; letter-spacing: .08em;
         background: transparent; border: none; border-bottom: 1px solid rgba(227,179,65,.5); color: var(--ink);
         padding: 6px 2px 8px; outline: none; border-radius: 0; }
       .tb-search input:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -3745,7 +3747,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.53.9 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.53.10 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
