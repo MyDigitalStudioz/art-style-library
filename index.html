@@ -651,6 +651,12 @@
          the prev button in the DOM, so without a z-index it covered the prev button
          (and swallowed its taps) on any picture wide enough to reach it. */
       .lb-btn, .lb-close { z-index: 6; }
+      /* v1.53.6: the arrows were 6% white glass, so they took on the colour of the
+         art behind them and the pale chevron washed out on bright pictures. They
+         now carry the same dark glass + gold trim as the flip/copy buttons, so
+         they read the same on every picture. (The ivory theme keeps its own
+         chips — its overrides sit later in the sheet.) */
+      .lb-btn { background: rgba(13,14,16,.52); border-color: rgba(227,179,65,.45); color: #e3b341; }
       .lb-stage { position: relative; width: 480px; height: 600px; max-width: 92vw; max-height: 68vh; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: #101013; flex: none; transition: width .28s ease, height .28s ease; }
       @media (prefers-reduced-motion: reduce) { .lb-stage { transition: none; } }
       .lb-stage::before { content: ""; position: absolute; inset: 0; background-image: var(--fill, none); background-size: cover; background-position: center; filter: blur(26px) brightness(.42) saturate(1.2) sepia(.35); transform: scale(1.15); }
@@ -3727,7 +3733,7 @@
           <a href="#fonts">THE FONTS</a>
           <a href="#top">BACK TO TOP</a>
         </nav>
-        <p class="foot-quiet">Art Style Library &middot; v1.53.5 &middot; Kept by Trinity for DigitalStudioz</p>
+        <p class="foot-quiet">Art Style Library &middot; v1.53.6 &middot; Kept by Trinity for DigitalStudioz</p>
       </footer>
 
     </div>
